@@ -15,7 +15,7 @@ Three ideas run through all of it:
 3. A **statistic without context is meaningless**. Always report the effect size,
    the interval, the baseline, and the sample you measured.
 
-Statistics is less about memorising formulas. It is the habit of asking, of every number: *how confident can I be, and why?*
+Statistics is less about memorising formulas than about the habit of asking, of every number: *how confident can I be, and why?*
 
 ---
 

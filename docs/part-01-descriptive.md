@@ -179,7 +179,7 @@ Q3 = 75th percentile
 IQR = Q3 - Q1, the middle half lives here
 ```
 
-Example: marks 50, 60, 65, 70, 75, 80, 90. Q1 = 65, median = 70, Q3 = 80, IQR = 15.
+Example: marks 50, 60, 65, 70, 75, 80, 90. Q1 = 62.5, median = 70, Q3 = 77.5, IQR = 15.
 
 The IQR ignores the ends, so outliers cannot move it. That helps with income, house rent, server latency.
 
@@ -298,7 +298,7 @@ Rough guide:
 | 0.5 to 0.7 | 25 to 49% | strong |
 | above 0.7 | above 49% | very strong, check for leakage |
 
-When Pearson struggles (ranks, skew, outliers, curved but steady climb), use Spearman. It works on order, so one wild point cannot break it.
+When Pearson struggles (ranks, skew, outliers, curved but steady climb), use Spearman. It works on order, so one wild point moves it far less.
 
 Link is not cause. More ice cream sales and more drownings move together because summer drives both. Full story is in 6.6.
 

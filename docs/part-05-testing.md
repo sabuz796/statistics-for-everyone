@@ -20,7 +20,7 @@ A test picks between the two while keeping mistakes in check.
 
 > The trick: assume the opposite of your hope (the null), then ask "if the null were true, how surprising is my data?" Very surprising means reject the null.
 
-This is proof by contradiction. You never prove the new claim, you only reject the old default or fail to.
+This looks like proof by contradiction, but it is not. You never prove the null false. You only find the data unlikely under it, or fail to.
 
 ---
 
@@ -69,15 +69,16 @@ Judges accept some risk of a wrongful verdict. So must you.
 
 Note the direction: it is the probability of the **error given the null**, i.e.
 `P(reject H0 | H0 true) = alpha`. It is **not** the probability that the null is
-true, and **not** the probability your result is a fluke (that is
-approximately the p-value, with subtle differences).
+true. It is also **not** the probability that your result is a fluke. That
+phrase sounds simple, but it has no precise meaning here.
 
 Power analysis (choosing n):
 
 - Power rises with a **larger effect size**, a **larger alpha**, a **larger n**,
   or a **lower sigma**.
-- To reach 80% power for a medium effect you typically need roughly **n = 100**
-  per group (very rough, and it depends entirely on the effect size).
+- To reach 80% power for a medium effect (Cohen's d = 0.5) you typically need
+  about **64 per group** before dropouts. That number moves with the effect
+  size, so plan it for your own smallest useful effect.
 - If your experiment is underpowered, a non-significant result tells you almost
   nothing. It does not prove "no effect".
 
@@ -101,7 +102,8 @@ The p-value is the chance of data this extreme or more, assuming the null is tru
 
 ```text
   Under H0, the probability of getting 40 or more heads, or 10 or fewer:
-  P(X >= 40) + P(X <= 10) = 0.0004 + 0.0004 = 0.0008 approx  (two-tailed)
+  P(X >= 40) = P(X <= 10) = 0.0000119
+  Two-tailed p = 2 x 0.0000119 = 0.0000239   -> about 0.000024
 ```
 
 That is very unlikely if the coin were fair. So we reject fairness.
@@ -123,10 +125,9 @@ That is very unlikely if the coin were fair. So we reject fairness.
 **Report the p-value honestly:** `p < 0.001` is better than `p = 0.000`, which
 is better than `p < 0.05`. Rounding a p-value to 0 or 1 is bad practice.
 
-**A nice analogy for significance thresholds:** p-values relate to significance
-levels the way they do in a *reproducibility crisis*. With 20 comparisons at the
-0.05 level you expect **1 false positive by pure chance**, even when nothing is
-really happening.
+**Multiple comparisons inflate false positives.** With 20 independent tests at
+the 0.05 level, you expect **1 false positive by pure chance**, even when nothing
+is really happening.
 
 ---
 
@@ -162,9 +163,9 @@ compensates for the extra uncertainty of estimating sigma from a small sample.
 > **In words:** The t-distribution has fatter tails than the normal, which is why small samples need it.
 
 ```text
-  As n grows,  t -> normal.
-  n = 30+  ->  use z, t is nearly identical
-  n < 30    ->  must use t
+  As n grows, t -> normal.
+  Use t whenever sigma is unknown, at any n.
+  There is no magic n = 30 cutoff.
 ```
 
 #### The general form of a t-statistic
@@ -203,13 +204,12 @@ different from 75?
 
 ```python
 from scipy import stats
-x = [78]
-# real one-sample test:
 import numpy as np
-rng = np.random.default_rng(0)
-x = rng.normal(78, 10, 25)
-t, p = stats.ttest_1samp(x, 75)
-print(t, p)
+
+# the worked example above: mean 78, sd 10, n 25
+t = (78 - 75) / (10 / np.sqrt(25))
+p = 2 * stats.t.sf(abs(t), df=24)
+print(f"t = {t:.2f}, p = {p:.4f}")   # t = 1.50, p = 0.1467
 ```
 
 #### 5.5.2 Two-sample (independent) t-test
@@ -222,19 +222,25 @@ who did not.
 
                         x1-bar - x2-bar
   t = ------------------------------------
-        sqrt( s1^2/n1 + s2^2/n2 )        df = n1 + n2 - 2
+        sqrt( s1^2/n1 + s2^2/n2 )
+
+  Welch df = (s1^2/n1 + s2^2/n2)^2 /
+             [ (s1^2/n1)^2/(n1-1) + (s2^2/n2)^2/(n2-1) ]
+
+  Pooled version: sp * sqrt(1/n1 + 1/n2), df = n1 + n2 - 2.
 ```
 
 **Two variants you must know:**
 
-| Test | When to use | Equal variances? |
-|---|---|---|
-| **Student's** (pooled) | variances are similar | yes, assumed |
-| **Welch's** | variances differ or sample sizes differ | no (the safe default) |
+| Test | When to use | Equal variances? | df |
+|---|---|---|---|
+| **Student's** (pooled) | variances are similar | yes, assumed | n1 + n2 - 2 |
+| **Welch's** | variances differ or sample sizes differ | no (the safe default) | Welch-Satterthwaite |
 
 **Always use Welch's in practice.** It is barely less powerful and it removes an
-assumption you usually cannot verify. (`stats.ttest_ind(a, b, equal_var=False)`
-in modern `scipy` is the default.)
+assumption you usually cannot verify. Pass `equal_var=False`:
+`stats.ttest_ind(a, b, equal_var=False)`. SciPy's default is still
+`equal_var=True`, so do not rely on the default.
 
 The important warning: this test is sensitive to **skewness and outliers**.
 If the data is strongly skewed or has extreme outliers, use the Mann-Whitney
@@ -259,7 +265,9 @@ print(t_manual)
 
 # confidence interval for the difference -- usually MORE useful than the p-value
 diff = a.mean() - b.mean()
-crit = stats.t.ppf(0.975, df=na+nb-2)
+welch_df = (a.var(ddof=1)/na + b.var(ddof=1)/nb)**2 / (
+    (a.var(ddof=1)/na)**2/(na-1) + (b.var(ddof=1)/nb)**2/(nb-1))
+crit = stats.t.ppf(0.975, df=welch_df)
 print(f"difference = {diff:.2f}  95% CI = ({diff-crit*se:.2f}, {diff+crit*se:.2f})")
 ```
 
@@ -304,9 +312,9 @@ For **categorical** data in a contingency table.
 Expected counts under independence are all well above 5, so the chi-square test applies.
 
 ```text
-                Observed
-  chi^2 = SUM  ---------^2
-                Expected
+                (Observed - Expected)^2
+  chi^2 = SUM  -------------------------
+                       Expected
 ```
 
 where `Expected = (row total * column total) / grand total`.
@@ -351,9 +359,9 @@ at least one group must genuinely differ.
   Between-group variation: differences AMONG the group means
   Within-group variation:  differences WITHIN each group
 
-                 SS_between
-  F  =  ------------------------ ,  df_between = k-1,  df_within = N-k
-              SS_within
+                 SS_between / (k-1)
+  F  =  -------------------------------- ,  df_between = k-1,  df_within = N-k
+                 SS_within / (N-k)
 ```
 
 - **H0:** all group means are equal
@@ -368,8 +376,9 @@ control the family-wise error rate. Software usually reports them automatically
 
 ANOVA also assumes the residuals are normally distributed and the variances are
 similar across groups. With wildly unequal variances or strong skewness, use
-Welch's ANOVA (`stats.f_oneway(..., equal_var=False)`) or the Kruskal-Wallis
-test (Part 7).
+Welch's ANOVA
+(`statsmodels.stats.oneway.anova_oneway(..., use_var="unequal")`) or the
+Kruskal-Wallis test (Part 7).
 
 **The visual intuition, and why ANOVA exists:**
 
@@ -409,11 +418,11 @@ ss_total = ((df["value"] - df["value"].mean())**2).sum()
 ss_between = ss_total - ss_within
 print(f"eta^2 = {ss_between / ss_total:.3f}")
 
-# Welch's ANOVA (needs scipy 1.11+; else use Kruskal-Wallis below)
-try:
-    print(stats.f_oneway(*[g["value"] for _, g in df.groupby("group")], equal_var=False))
-except TypeError:
-    print("old scipy: skip Welch, use Kruskal-Wallis in 7.2")
+# Welch's ANOVA -- statsmodels handles unequal variances
+from statsmodels.stats.oneway import anova_oneway
+res = anova_oneway([g["value"].to_numpy() for _, g in df.groupby("group")],
+                   use_var="unequal")
+print(f"Welch F = {res.statistic:.2f}, p = {res.pvalue:.3g}")
 ```
 
 ---
@@ -444,7 +453,6 @@ r, p = stats.pearsonr(x1, x2)
 t = r * np.sqrt((len(x1)-2)/(1-r**2))
 print(r, p, t)
 # or the confidence interval for r:
-print(stats.pearsonr.__doc__.split("confidence_interval")[0][:0] or "")
 z = np.arctanh(r); se = 1/np.sqrt(len(x1)-3)
 print(np.tanh([z-1.96*se, z+1.96*se]))
 ```
@@ -502,13 +510,13 @@ print("reject? ", rej)
 
 | Situation | Test | Statistic | df | Assumes |
 |---|---|---|---|---|
-| 1 mean vs a value | one-sample t | t | n-1 | ~normal or n>=30 |
-| 2 independent means | independent t (Welch) | t | n1+n2-2 | similar variances |
+| 1 mean vs a value | one-sample t | t | n-1 | roughly normal, or large n |
+| 2 independent means | independent t (Welch) | t | Welch-Satterthwaite | unequal variances allowed |
 | 2 matched measurements | paired t | t | n-1 | differences ~normal |
 | 3+ group means | one-way ANOVA | F | k-1, N-k | normal residuals, equal var |
 | 2 categorical variables | chi-square | chi^2 | (r-1)(c-1) | expected counts >= 5 |
 | 2 proportions | 2x2 chi-square / z | z | 1 | counts large enough |
 | Correlation is real? | t on r | t | n-2 | bivariate normal |
-| Non-normal / ordinal | Mann-Whitney, Kruskal-Wallis | U, H | -- | none (rank-based) |
+| Non-normal / ordinal | Mann-Whitney, Kruskal-Wallis | U, H | -- | independence; similar shapes for location |
 
 Always report: test statistic, df, p-value, effect size, and a confidence interval. A bare p-value is not enough.

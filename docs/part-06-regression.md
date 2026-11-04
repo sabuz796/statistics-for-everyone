@@ -86,7 +86,8 @@ b1  =  ---------  =   --------------
 Worth noting:
 
 ```text
-  - If b1 = 0  then  r = 0.    Slope and correlation are the same thing here.
+  - If b1 = 0  then  r = 0.    The slope and r share a sign and a zero,
+                               but they are not the same number.
   - If s_x = s_y  then  b1 = r.  With standardised X and Y, slope = correlation.
   - The SIGN of b1 is always the sign of r.
 ```
@@ -113,9 +114,12 @@ print(res)    # slope, intercept, r, r^2, p, stderr
 ### 6.3 Understanding R-Squared
 
 ```text
-                SSR          sum of squares of the regression (explained)
+                SSR                    SSE
   R^2  =  -------------  =  1  -  --------------
-                SST            sum of squares total (unexplained + explained)
+                SST                    SST
+
+  SSR = explained sum of squares, SSE = error sum of squares,
+  SST = total sum of squares.
 ```
 
 It is the share of the swing in y that the model explains.
@@ -188,18 +192,18 @@ standard errors** (`statsmodels` `cov_type="HC3"`), or switch to quantile
 regression. Never ignore it if your residual-vs-fitted plot shows a funnel,
 because your confidence intervals will be too narrow.
 
-**Use and influential points:**
+**Leverage and influential points:**
 
-- Use = how *unusual* a point is in x (does it sit alone at the edge?).
+- Leverage = how *unusual* a point is in x (does it sit alone at the edge?).
 - Influence = how much the point *changes* the fitted line if removed.
   (There is a technical definition based on hat values and residuals; the
   practical test is simple: **delete it, refit, and see if the coefficients
   change much.**)
 
-![A scatter with a fitted line and two highlighted points, one with a large residual and one isolated in x with high use](statistics-figures/leverage-influence.svg)
+![A scatter with a fitted line and two highlighted points, one with a large residual and one isolated in x with high leverage](statistics-figures/leverage-influence.svg)
 
-> **In words:** Use is how isolated a point is in x; influence is how much the
-> fit moves if you delete it.
+> **In words:** Leverage is how isolated a point is in x; influence is how much
+> the fit moves if you delete it.
 
 Outliers and influential points differ. An odd y with normal x is often noise. A point far out in x can drag the whole slope.
 
@@ -218,7 +222,7 @@ For confidence intervals and p-values on the coefficients to be valid:
      Observations are independent of each other.
      Check: think about the data collection.
      *** This is the assumption most often violated in real datasets ***
-     Time-series data (one row per day) is ALWAYS dependent.
+     Time-series data (one row per day) is almost always dependent.
      Fix: time-series models, GEE / mixed models, clustered standard errors.
 
   3. HOMOSCEDASTICITY
@@ -248,7 +252,7 @@ Four ways a correlation can mislead:
 
 1. A lurking third variable
 
-![A triangle diagram where cold weather causes both ice-cream sales and drownings, producing a spurious correlation between the two](statistics-figures/confounding-ice-cream.svg)
+![A triangle diagram where hot weather causes both ice-cream sales and drownings, producing a spurious correlation between the two](statistics-figures/confounding-ice-cream.svg)
 
 > **In words:** A lurking third variable can manufacture a perfect fake correlation.
 
@@ -344,7 +348,7 @@ the overall fit barely changes.
 Detection:
 
 ```text
-                 r                1
+                    1                 1
   VIF_i  =  ----------------  = --------
               1 - r_i^2         (1 - R^2_i)
 ```

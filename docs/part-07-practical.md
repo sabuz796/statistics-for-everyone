@@ -81,8 +81,8 @@ information even if you do not know the exact amounts.
 
 Why ranking helps: ranks have no outliers, no skew and no units. A
 billionaire's salary and a student's salary become merely the 500th and 12th
-places. The test is therefore immune to exactly the problems that broke your
-parametric assumption.
+places. The test is therefore far less sensitive to exactly the problems that
+broke your parametric assumption.
 
 The cost: you throw away real information, namely the actual magnitudes.
 Non-parametric tests are typically a little **less powerful** when the parametric
@@ -267,11 +267,9 @@ distance from the centre". That is the SD's job, but computed robustly.
 Getting a normal-consistent scale estimate from the MAD:
 
 ```text
-                        MAD
-  sigma_hat  =  1.4826 x ----
-                        median(|x|)
+  sigma_hat  =  1.4826 x MAD
 
-  (because for normal data, median(|x - mean|) = 0.6745 * sigma,
+  (because for normal data, median(|x - median(x)|) = 0.6745 * sigma,
    so dividing by 0.6745 -- i.e. multiplying by 1.4826 -- recovers sigma)
 ```
 
@@ -364,7 +362,7 @@ The difference between RR and OR, which is the single most important thing here:
   RR and OR tell you DIFFERENT stories whenever the outcome is not rare.
 
   risk:      1%  ->  2%        RR = 2.0   "risk DOUBLED"
-             odds: 1%  ->  2.02%     OR = 2.05   "odds roughly doubled"
+             odds: 1.01% -> 2.04%   OR = 2.02   "odds roughly doubled"
 
   risk:     50%  ->  60%       RR = 1.2   "risk rose 20%"
              odds: 50%  ->  60%     OR = 1.5   "odds rose 50% !"
@@ -420,8 +418,8 @@ number. This is the single best lesson in effect-size reporting.
 
   Absolute lift = +1.47 percentage points
   Relative lift = 13.51/12.04 - 1 = +12.2%     <- the number marketers quote
-  95% CI for the difference: (+0.31pp, +2.63pp)
-  p = 0.012                                       <- significant
+  95% CI for the difference: (+0.54pp, +2.40pp)
+  p = 0.0018  (two-proportion z-test)             <- significant
   NNT-equivalent: to gain 1 extra conversion you need ~68 extra visitors
 
   Verdict: ship it. The effect is small but real, and the CI excludes zero.
@@ -430,29 +428,36 @@ number. This is the single best lesson in effect-size reporting.
 ```python
 import numpy as np
 from scipy import stats
-import statsmodels.api as sm
+from statsmodels.stats.proportion import proportion_confint
 from statsmodels.stats.contingency_tables import Table2x2
 
 # --- A/B test on two proportions -------------------------------------------
-conv = np.array([1351, 1204])       # conversions
-visits = np.array([10000, 10000])    # visitors per variant
-p1, p2 = conv[0]/visits[0], conv[1]/visits[1]
+conv_a, n_a = 1204, 10000
+conv_b, n_b = 1351, 10000
+p_a, p_b = conv_a/n_a, conv_b/n_b
 
-print(f"A: {p1:.4f}   B: {p2:.4f}")
-print(f"absolute lift = {(p2-p1)*100:.2f} percentage points")
-print(f"relative lift = {(p2/p1-1)*100:.1f} %")
+print(f"A: {p_a:.4f}   B: {p_b:.4f}")
+print(f"absolute lift = {(p_b-p_a)*100:.2f} percentage points")
+print(f"relative lift = {(p_b/p_a-1)*100:.1f} %")
 
-# difference in proportions + CI, via the standard 2x2 table
-table = np.array([[conv[0], visits[0]-conv[0]],
-                  [conv[1], visits[1]-conv[1]]])
-chi2, p, dof, expected = stats.chi2_contingency(table)
-print(f"chi2={chi2:.3f} p={p:.4f}  expected={expected.ravel()}")
+# difference in proportions + CI
+diff = p_b - p_a
+se = np.sqrt(p_a*(1-p_a)/n_a + p_b*(1-p_b)/n_b)
+z = diff / se
+pval = 2 * stats.norm.sf(abs(z))
+ci = (diff - 1.96*se, diff + 1.96*se)
+print(f"z = {z:.2f}  p = {pval:.4f}")
+print(f"95% CI for the difference: ({ci[0]*100:.2f}pp, {ci[1]*100:.2f}pp)")
 
-ci = sm.stats.proportion_confint(conv[0], visits[0], method="wilson")
-print("B conversion 95% CI:", (round(ci[0],4), round(ci[1],4)))
+# 2x2 check: the same test as a chi-square
+table = np.array([[conv_a, n_a-conv_a], [conv_b, n_b-conv_b]])
+chi2, p_chi, dof, expected = stats.chi2_contingency(table, correction=False)
+print(f"chi2={chi2:.3f} p={p_chi:.4f}  expected={expected.ravel()}")
+
+print("B conversion 95% CI:", proportion_confint(conv_b, n_b, method="wilson"))
 
 # relative risk, odds ratio, and their CIs
-t2x2 = Table2x2(np.array([[1351, 8649], [1204, 8796]]))
+t2x2 = Table2x2(np.array([[conv_b, n_b-conv_b], [conv_a, n_a-conv_a]]))
 print("risk ratio :", t2x2.riskratio, " CI:", t2x2.riskratio_confint())
 print("odds ratio :", t2x2.oddsratio, " CI:", t2x2.oddsratio_confint())
 
@@ -521,7 +526,7 @@ The consequences in practice:
   is NOT the same problem as random train/test split, because
   training on the future and testing on the past is impossible in production.
 
-  NEVER use a random split on time-ordered data. ALWAYS split by time:
+  Do not use a random split when the rows are time-ordered. Split by time:
       train = oldest, test = newest.
   This is called a "walk-forward" or "rolling-origin" evaluation.
 ```
@@ -563,9 +568,9 @@ short-term memory and yesterday helps predict today. If there is a spike at, say
 lag 7, there is a **weekly** pattern, a strong clue about your business.
 
 ```text
-  spike at lag 7   -> weekly seasonality
-  spike at lag 12  -> monthly
-  spike at lag 24  -> hourly, or a 2-year cycle
+  spike at lag 7   -> weekly (daily data)
+  spike at lag 12  -> monthly (daily data)
+  spike at lag 24  -> daily (hourly data), or 2 years (monthly data)
   slow decay       -> trend / non-stationary
   oscillating      -> seasonality
   all near zero    -> white noise (unpredictable)
@@ -609,7 +614,7 @@ print("ADF after 1st difference p =", round(adfuller(d)[1], 4))
 
 # autocorrelation
 acf = sm.tsa.acf(s.dropna(), nlags=21, fft=True)
-print("ACF lags 0-7:", np.round(acf[:8], 2))    # spike at lag 7 = weekly
+print("ACF lags 0-7:", np.round(acf[:8], 2))    # lag 7 is elevated: weekly cycle
 
 # decomposition
 from statsmodels.tsa.seasonal import seasonal_decompose
@@ -761,8 +766,8 @@ print(df.groupby("plan")["churn"].mean().round(3))
 fig, axes = plt.subplots(1, 3, figsize=(15, 4))
 sns.histplot(df["monthly"], kde=True, ax=axes[0], bins=40)
 axes[0].set_title("monthly_charges (right-skewed)")
-sns.boxplot(x="contract", y="churn", data=df, ax=axes[1])
-axes[1].set_title("churn by contract")
+sns.barplot(x="contract", y="churn", data=df, errorbar=None, ax=axes[1])
+axes[1].set_title("churn rate by contract")
 sns.scatterplot(x="tenure", y="churn", data=df, alpha=0.1, ax=axes[2])
 axes[2].set_title("churn vs tenure")
 plt.tight_layout(); plt.show()
@@ -795,18 +800,17 @@ u, p = stats.mannwhitneyu(churned, retained, alternative="two-sided")
 print(f"Mann-Whitney p = {p:.3g}  "
       f"medians: churned {churned.median():.2f} vs retained {retained.median():.2f}")
 
-# tenure is roughly normal-ish -> t-test is fine, and we report the CI
-t, p = stats.ttest_ind(df.loc[df.churn==1,"tenure"], df.loc[df.churn==0,"tenure"],
-                       equal_var=False)
+# tenure is roughly normal-ish -> Welch t-test, and we report its CI
+res = stats.ttest_ind(df.loc[df.churn==1,"tenure"], df.loc[df.churn==0,"tenure"],
+                      equal_var=False)
 d = df.loc[df.churn==1,"tenure"].mean() - df.loc[df.churn==0,"tenure"].mean()
-se = np.sqrt(df.loc[df.churn==1,"tenure"].var(ddof=1)/ (df.churn==1).sum()
-             + df.loc[df.churn==0,"tenure"].var(ddof=1)/(df.churn==0).sum())
-crit = stats.t.ppf(0.975, df=len(df)-2)
-print(f"tenure difference = {d:.2f} months  95% CI = ({d-crit*se:.2f}, {d+crit*se:.2f})  p = {p:.3g}")
+ci = res.confidence_interval()
+print(f"tenure difference = {d:.2f} months  95% CI = ({ci.low:.2f}, {ci.high:.2f})  p = {res.pvalue:.3g}")
 ```
 
-The honest summary of Step 3: churners differ significantly in tenure, plan,
-contract and support calls. We have shown **association**. To say contract type
+The honest summary of Step 3: churners differ significantly in tenure and
+contract. Plan and support look different in the tables, but they were not
+tested here. We have shown **association**. To say contract type
 *causes* churn you would need a randomised experiment, and you cannot randomly
 assign contract terms.
 
@@ -817,15 +821,29 @@ assign contract terms.
 import numpy as np
 import pandas as pd
 import statsmodels.formula.api as smf
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import roc_auc_score, confusion_matrix
 
+# fit on 75% of the rows, keep 25% for an honest check
+train, test = train_test_split(df, test_size=0.25, random_state=42,
+                               stratify=df["churn"])
 model = smf.logit("churn ~ tenure + np.log(monthly) + support + C(contract) + C(plan)",
-                  data=df).fit()
+                  data=train).fit()
 print(model.summary())
 
 # interpret as odds ratios
 params = pd.DataFrame({"coef": model.params, "odds_ratio": np.exp(model.params),
                        "p_value": model.pvalues})
 print(params.round(4))
+
+# score the held-out rows, not the rows the model saw
+pred = model.predict(test)
+auc = roc_auc_score(test["churn"], pred)
+print(f"held-out AUC = {auc:.3f}")
+
+# one threshold, for a concrete decision
+label = (pred >= 0.5).astype(int)
+print("confusion matrix at 0.5:\n", confusion_matrix(test["churn"], label))
 
 # predicted probabilities for a business decision
 new = pd.DataFrame({"tenure": [2, 2, 60, 60],
@@ -834,9 +852,11 @@ new = pd.DataFrame({"tenure": [2, 2, 60, 60],
                     "contract": ["Month-to-month", "One year",
                                  "Month-to-month", "Two year"],
                     "plan": ["Basic"]*4})
-pred = model.predict(new)
-print(new.assign(p_churn=pred.round(4)))
+new_pred = model.predict(new)
+print(new.assign(p_churn=new_pred.round(4)))
 ```
+
+The held-out AUC is about 0.73. AUC is the chance the model ranks a churner above a non-churner: 0.5 is a coin flip, 1.0 is perfect. The confusion matrix at 0.5 shows the trade-off: 144 churners caught, 278 missed, and 100 false alarms. Lower the threshold if a missed churner costs more than a wasted offer.
 
 **Why log-odds?** The outcome is binary, so the model predicts a **probability**,
 which must sit between 0 and 1. A straight line has no such guarantee; the
@@ -868,14 +888,14 @@ non-technical stakeholder.
 
 ```text
   A month-to-month, 2-month-tenure, Basic-plan customer
-      -> predicted churn probability ~ 79%
+      -> predicted churn probability ~ 77%
   A two-year, 60-month-tenure, Basic-plan customer
-      -> predicted churn probability ~ 24%
+      -> predicted churn probability ~ 25%
 
   ACTION: target retention offers at the high-risk segment.
 
   BUT ALSO REPORT:
-    - the model's performance on held-out data (AUC, and the AUC curve)
+    - the ROC curve and its AUC
     - the confidence interval on each estimate
     - the expected VALUE of the campaign:
           (customers saved) x (their value) - (cost of the offer)
@@ -901,7 +921,7 @@ data science.
 4. "I reported **effect sizes and confidence intervals**, alongside p-values."
 5. "I reported the **baseline rate** next to every relative measure."
 6. "I fit a model, then **checked its assumptions** (residuals, VIF, influence)
-   and validated it on **held-out data** with a **time-ordered split**.
+   and validated it on **held-out data** with a **stratified split**.
 7. "I compared it to a **naive baseline**. If the model cannot beat 'most
    customers do not churn', it is not worth shipping."
 8. "I am careful about **causal claims**: this is observational data, so I

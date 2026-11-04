@@ -60,9 +60,7 @@ This is the building block of yes/no models. Logistic regression predicts `P(Y =
 ```text
 X ~ Binomial(n, p)
 
-         n    n
-P(X = k) = C   p  (1-p)     k = 0, 1, ... n
-         k    k
+P(X = k) = C(n, k) * p^k * (1-p)^(n-k)     k = 0, 1, ... n
 
 E[X] = np        Var(X) = np(1-p)        SD = sqrt(np(1-p))
 ```
@@ -75,7 +73,7 @@ Toss a coin 10 times, count heads. Trials must be independent and share the same
 **Worked example:** what is the probability of exactly 3 heads in 10 fair tosses?
 
 ```text
-C(10,3) * 0.5^3 * 0.5^7 = 120 * 0.001953125 = 0.2343750   -> about 23.4%
+C(10,3) * 0.5^3 * 0.5^7 = 120 * 0.0009765625 = 0.1171875   -> about 11.7%
 ```
 
 Mean np and variance np(1-p) mark out the binomial.
@@ -212,7 +210,7 @@ f(x) = --------------- * exp( - ------------- )
 
 A symmetric bell. Mean, median and mode sit together at the centre.
 
-![Bell curve of the normal distribution with mean 70 and standard deviation 10, showing the 95% interval from 51.4 to 88.6 shaded](statistics-figures/normal-bell.svg)
+![Bell curve of the normal distribution with mean 70 and standard deviation 10, showing the 95% interval from 50.4 to 89.6 shaded](statistics-figures/normal-bell.svg)
 
 > **In words:** A symmetric bell centred on the mean; 95% of values lie within mu ± 1.96 sigma.
 
@@ -224,15 +222,16 @@ Why the normal distribution is so important:
    population is approximately normal, which is why it appears everywhere.
 2. It is fully described by just two numbers, mu and sigma.
 3. Sum and average of independent normals are normal (a "stable" distribution).
-4. It is closed under linear transformations, which is what makes linear
-   regression work.
+4. Linear combinations of normals stay normal. That makes sums, averages and
+   linear predictors tractable. Regression itself needs normal residuals for
+   small-sample tests, not normal x or y.
 
 **The Empirical Rule (68-95-99.7):**
 
 | Share of data | Range | Real-world use |
 |---|---|---|
 | 68% | mu ± 1 sigma | the bulk of a normal distribution |
-| 95% | mu ± 2 sigma | a typical 95% confidence interval |
+| 95% | mu ± 1.96 sigma | 95% of observations, not a CI for the mean |
 | 99.7% | mu ± 3 sigma | a range you can call 'almost certain' |
 
 Do not assume normality for income, house prices, city sizes, waiting times, most engagement counts. They skew right. Try `np.log1p` first, or a rank method from Part 7.
@@ -356,7 +355,7 @@ They are two views of the same underlying process.
 | Normal | bell, symmetric | (-inf, inf) | mu | sigma^2 | the default continuous model |
 | Exponential | decaying, right-skewed | [0, inf) | 1/lambda | 1/lambda^2 | waiting times |
 | Beta | U-shape or bell on [0,1] | [0, 1] | a/(a+b) | ab/[(a+b)^2(a+b+1)] | unknown probabilities |
-| (t) Student | bell, fatter tails | (-inf, inf) | mu | sigma^2(n-1)/(n-2) | small samples, unknown sigma |
+| (t) Student | bell, fatter tails | (-inf, inf) | mu | sigma^2 * df/(df-2) for df > 2 | small samples, unknown sigma |
 
 ---
 

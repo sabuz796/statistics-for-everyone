@@ -98,12 +98,13 @@ mean of A, B, AB and O is nonsense.
 | Scale | Examples | Can you add? | Can you average? |
 |---|---|---|---|
 | **Nominal** | gender, city, eye colour | No | No |
-| **Ordinal** | satisfaction rating, class rank | Yes, but gaps are not equal | Risky |
+| **Ordinal** | satisfaction rating, class rank | No, gaps are not equal | No; use the median |
 | **Interval** | temperature in C, calendar year | Yes | Yes |
 | **Ratio** | height, weight, income, time | Yes | Yes, meaningful zero |
 
-Only *interval* and *ratio* data support means and standard deviations. An
-average satisfaction score of 4.1 is acceptable; an average of "which car brand"
-is nonsense.
+Only *interval* and *ratio* data support means and standard deviations in the
+strict sense. An average satisfaction score of 4.1 is common, but treat it as a
+rough summary and prefer the median for ordinal data. An average of "which car
+brand" is nonsense.
 
 ---

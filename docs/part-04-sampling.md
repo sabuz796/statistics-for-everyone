@@ -146,8 +146,8 @@ It is far more dangerous than random sampling error.
 > **In words:** Random error shrinks with more data. Bias does not, which needs a
 > better study design.
 
-*(Axes: horizontal = bias, vertical = variance. The bottom-left is the best,
-top-right the worst.)*
+*(Axes: horizontal = bias; vertical = precision, so low variance is at the top.
+The top-left is the best. The bottom-right is the worst.)*
 
 #### Types of bias you must know
 
@@ -164,13 +164,14 @@ top-right the worst.)*
 | **Data leakage** | the model sees future/other info | a feature that only exists after the outcome |
 
 **Abraham Wald's survivorship story:** during World War II, Wald examined
-returning planes and advised reinforcing the parts with many bullet holes:
-engines, wings, and so on. The naive reading is "bullets hit the wings". The
-correct reading is that **planes with engines hit and that still flew back were
-absent from the data.** You must reinforce where the planes *did not* return. The
-insight generalises: **your dataset contains only the cases that survived the
-process you are trying to understand.** Always ask: *who or what is missing from
-this data, and would they look different?*
+planes that returned from missions. The wings and fuselage had many bullet
+holes. The engines had few. A naive reading says "reinforce the wings, that is
+where the damage is." Wald read it the other way: **planes hit in the engines
+did not come back.** The holes you see are the damage a plane survived. You must
+reinforce where the returning planes have *few* holes. The insight generalises:
+**your dataset contains only the cases that survived the process you are trying
+to understand.** Always ask: *who or what is missing from this data, and would
+they look different?*
 
 #### Missing data matters too
 
@@ -206,9 +207,7 @@ similar numbers even though individual opinions are scattered and polarised.
   Let X1, X2, ... Xn be i.i.d. random variables with mean mu and
   finite variance sigma^2. Then:
 
-                 X-bar - mu
-  X-bar  ~  N(  --------- ,  sigma^2/n )     for large n
-                   sigma/sqrt(n)
+  X-bar  ~  N( mu ,  sigma^2/n )     for large n
 
   Equivalently:  (X-bar - mu) / (sigma/sqrt(n))  ~  N(0, 1)
 ```
@@ -335,13 +334,11 @@ print("sample var (n-1):", round(float(x.var(ddof=1)), 2))  # a touch larger
 
 **A confidence interval is a range of plausible values for the true parameter.**
 
-**The 95% confidence interval, three equivalent forms:**
+**The 95% confidence interval, two equivalent forms:**
 
 ```text
   (1)  x-bar  +/-  1.96 * (s / sqrt(n))                  (large n, z)
   (2)  x-bar  +/-  t(alpha/2, n-1) * (s / sqrt(n))       (small n, t)
-  (3)  Any range containing 95% of the probability of the
-       statistic under the null hypothesis
 ```
 
 **Step by step:**
@@ -453,8 +450,7 @@ from statsmodels.stats.proportion import proportion_confint
 successes, total = 47, 100
 print("wilson:", proportion_confint(successes, total, method="wilson"))
 print("wald  :", proportion_confint(successes, total, method="normal"))
-print(stats.binom.ppf(0.025, total, successes/total),
-      stats.binom.ppf(0.975, total, successes/total))   # exact (Clopper-Pearson)
+print(proportion_confint(successes, total, method="beta"))   # exact (Clopper-Pearson)
 ```
 
 ---

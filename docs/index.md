@@ -1,6 +1,7 @@
 # Basic Statistics for Data Science
 
-> A plain guide to statistics for data science. Each idea comes with a picture from daily life, a real use, the formula, and short Python you can run.
+> A plain guide to statistics for data science. Each idea gets what it needs:
+> a plain sentence, a picture from daily life, the formula, and Python where it helps.
 
 ![Python](https://img.shields.io/badge/python-3.9%2B-3776AB?logo=python&logoColor=white)
 ![NumPy](https://img.shields.io/badge/numpy-013243?logo=numpy&logoColor=white)
@@ -10,7 +11,7 @@
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikit-learn&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-**~26,000 words · 8 parts + 5 appendices · 32 runnable Python examples · Beginner → Interview-ready**
+**~26,000 words · 8 parts + 5 appendices · 32 runnable Python examples · Beginner → Confident**
 
 **This book is free, open source, and ad-free forever. No account, no tracking, no paywall.**
 If it helps you, give the repository a ⭐ so more students find it.
@@ -36,7 +37,7 @@ Read Parts 1 and 2 first. Everything else builds on them.
 pip install -r requirements.txt
 ```
 
-Every Python block is self-contained (or notes which earlier block it continues). All 32 were executed during review — the printed output in the book is the real output.
+Every Python block is self-contained (or notes which earlier block it continues). All 32 run in CI; inline comments show the expected values.
 
 ## Contribute
 

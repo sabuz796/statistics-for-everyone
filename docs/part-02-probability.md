@@ -46,10 +46,13 @@ P(A or B) = P(A) + P(B)     only if A and B are mutually exclusive
 ```
 
 ```text
-  Two dice, roll a 6 on either:
-    6 on die 1  -> P = 1/6
-    6 on die 2  -> P = 1/6
-    (they cannot both be 6 in one roll, so: total = 1/6 + 1/6 = 2/6 = 1/3)
+  One die, roll a 5 or a 6:
+    5  -> P = 1/6
+    6  -> P = 1/6
+    (one roll cannot be both, so: total = 1/6 + 1/6 = 2/6 = 1/3)
+
+  Two dice are different: both can show 6, so "at least one 6" is
+  1/6 + 1/6 - 1/36 = 11/36, not 1/3.
 ```
 
 #### The subtraction rule (complement)
@@ -162,7 +165,7 @@ Memory hook: combination means order does not count, permutation means it does.
 | Number of features subsets in a model | 2^p |
 | Sampling without replacement | hypergeometric (Part 3) |
 
-Note: C(50000, 10) has about 274 digits. Do not run `factorial()` on it. Use `scipy.special.comb` or work with logs.
+Note: C(50000, 10) has about 41 digits. Do not run `factorial()` on it. Use `scipy.special.comb` or work with logs.
 
 ```python
 from math import factorial, comb, perm
@@ -208,32 +211,33 @@ A tree makes it easy:
 ```mermaid
 flowchart TD
     S["Bag: 3 red, 2 blue<br/>draw 2 without replacement"] --> D1{"First draw?"}
-    D1 -->|"RED (3 left)"| D2{"Second draw?"}
-    D1 -->|"BLUE (2 left)"| D3{"Second draw?"}
-    D2 -->|"RED — 2 red, 2 blue left"| R["path (3/5)(2/4) = 6/20"]
-    D2 -->|"BLUE — 2 red, 3 blue left"| S2["path (3/5)(2/4) = 6/20"]
-    D3 -->|"RED — 1 red, 2 blue left"| S3["path (2/5)(1/4) = 2/20"]
-    D3 -->|"BLUE — 1 red, 1 blue left"| S4["path (2/5)(1/4) = 2/20"]
-    R --> Q["P(second RED | first RED)<br/>= (6/20 + 4/20) / (3/5 + 2/5)<br/>= 10/20 = 1/2"]
-    S2 --> Q
-    S3 --> Q
-    S4 --> Q
-    Q --> CHK["Sanity check: 2 red and 2 blue remain,<br/>so 2/4 = 1/2. The formula agrees."]:::note
+    D1 -->|"RED 3/5"| R1["2 red, 2 blue left"]
+    D1 -->|"BLUE 2/5"| B1["3 red, 1 blue left"]
+    R1 -->|"RED 2/4"| RR["P = 3/5 x 2/4 = 6/20"]
+    R1 -->|"BLUE 2/4"| RB["P = 3/5 x 2/4 = 6/20"]
+    B1 -->|"RED 3/4"| BR["P = 2/5 x 3/4 = 6/20"]
+    B1 -->|"BLUE 1/4"| BB["P = 2/5 x 1/4 = 2/20"]
+    RR --> Q["P(second RED given first RED)<br/>= (6/20) / (3/5)<br/>= 1/2"]:::note
+    RB --> Q2["P(second BLUE given first RED)<br/>= (6/20) / (3/5)<br/>= 1/2"]:::note
     classDef note font-size:11px,fill:#f6f8fa,stroke:#d0d7de
     style S fill:#f6e8ff,stroke:#8250df,stroke-width:2px
+    style R1 fill:#dbeafe,stroke:#0969da
+    style B1 fill:#dbeafe,stroke:#0969da
+    style RR fill:#dcfce7,stroke:#1a7f37
+    style RB fill:#dcfce7,stroke:#1a7f37
+    style BR fill:#dcfce7,stroke:#1a7f37
+    style BB fill:#dcfce7,stroke:#1a7f37
     style Q fill:#dcfce7,stroke:#1a7f37,stroke-width:2px
-    style R fill:#dbeafe,stroke:#0969da
-    style S2 fill:#dbeafe,stroke:#0969da
-    style S3 fill:#dbeafe,stroke:#0969da
-    style S4 fill:#dbeafe,stroke:#0969da
+    style Q2 fill:#dcfce7,stroke:#1a7f37,stroke-width:2px
 ```
 
-Add the paths that end with second red and first red:
+The conditional probability is the both-red path divided by the first-red path:
 
 ```text
-              (3/5 x 2/4) + (2/5 x 2/4)      =  6/20 + 4/20  =  10/20
-P(second red | first red) = ------------------------------  =  1/2
-                                  (3/5 + 2/5)
+P(second red | first red) = P(both red) / P(first red)
+                         = (3/5 x 2/4) / (3/5)
+                         = (6/20) / (12/20)
+                         = 1/2
 ```
 
 Check by thinking: after one red is out, 2 red and 2 blue stay in the bag. So red next is 2/4 = 1/2. The formula agrees. Run this kind of check every time.
@@ -331,7 +335,7 @@ P_pos_given_healthy  = 0.05
 
 numerator   = P_pos_given_disease * P_disease
 denominator = P_pos_given_disease * P_disease + P_pos_given_healthy * (1 - P_disease)
-print(f"P(disease | positive) = {numerator/denominator:.4f}")   # ~0.0196
+print(f"P(disease | positive) = {numerator/denominator:.4f}")   # ~0.0194
 ```
 
 ---

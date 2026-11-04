@@ -91,9 +91,9 @@ Beta(a,b)        f(x) = x^(a-1)(1-x)^(b-1)/B(a,b)   E = a/(a+b)       Var = ab/[
 **Useful critical values (z):**
 
 ```text
-90% CI  ->  z = 1.645      90th percentile
-95% CI  ->  z = 1.96       95th percentile
-99% CI  ->  z = 2.576      99th percentile
+90% CI  ->  z = 1.645      95th percentile (one tail)
+95% CI  ->  z = 1.96       97.5th percentile (one tail)
+99% CI  ->  z = 2.576      99.5th percentile (one tail)
 (one-sided 95% threshold -> z = 1.645)
 ```
 
@@ -120,9 +120,7 @@ sample size for a proportion  = 1.96^2 * p(1-p) / E^2
 **Central Limit Theorem:**
 
 ```text
-                 X-bar - mu
-X-bar  ~  N(  --------- ,  sigma^2/n  )
-                 sigma/sqrt(n)
+X-bar  ~  N( mu ,  sigma^2/n )
 ```
 
 #### A.6 Hypothesis Testing
@@ -131,9 +129,9 @@ X-bar  ~  N(  --------- ,  sigma^2/n  )
 p-value = P(data this extreme or more | H0 is true)
 
 one-sample t      t = (x-bar - mu0)/(s/sqrt(n))                  df = n-1
-two-sample t (W)  t = (x1-bar - x2-bar)/sqrt(s1^2/n1 + s2^2/n2)   df = n1+n2-2
+two-sample t (W)  t = (x1-bar - x2-bar)/sqrt(s1^2/n1 + s2^2/n2)   df = Welch-Satterthwaite (pooled: n1+n2-2)
 paired t          t = mean(d)/(s_d/sqrt(n))                      df = n-1
-ANOVA             F = (SS_between/k-1) / (SS_within/N-k)         df = k-1, N-k
+ANOVA             F = (SS_between/(k-1)) / (SS_within/(N-k))     df = k-1, N-k
 chi-square        chi^2 = SUM (O-E)^2 / E                        df = (r-1)(c-1)
 correlation       t = r*sqrt((n-2)/(1-r^2))                       df = n-2
 critical z        = (observed - null) / (s/sqrt(n))   ~  N(0,1) for large n
@@ -190,7 +188,7 @@ log-loss (cross-entropy) = -SUM [y*log(p) + (1-y)*log(1-p)]
 | Exponential | Exp(lambda) | 1/lambda | 1/lambda^2 | right-skewed | `stats.expon` |
 | Gamma | Gam(a, rate) | a/rate | a/rate^2 | right-skewed | `stats.gamma` |
 | Beta | Beta(a,b) | a/(a+b) | ab/[(a+b)^2(a+b+1)] | on [0,1] | `stats.beta` |
-| Student t | t(df) | 0 (or mu) | n/(n-2) | bell, fat tails | `stats.t` |
+| Student t | t(df) | 0 (or mu) | df/(df-2) for df > 2 | bell, fat tails | `stats.t` |
 | Chi-square | chi2(df) | df | 2*df | right-skewed | `stats.chi2` |
 | F | F(d1,d2) | d2/(d2-2) | ... | right-skewed | `stats.f` |
 
@@ -281,7 +279,7 @@ s   = sqrt(59.83) = 7.74
 better for reporting the "typical" salary, the mean or the median?
 
 > **Median** (= 51). The mean is 874.9, which no employee earns. The outlier
-> destroys the mean. Always pair a centre with a spread: "median 51, IQR 4.5".
+> destroys the mean. Always pair a centre with a spread: "median 51, IQR 6.5".
 
 **Q3.** Is it possible for the standard deviation to be negative?
 
@@ -330,9 +328,9 @@ people. A person tests positive. What is the probability they are sick?
 > ```
 >                    | Disease  | No disease |  Total
 >  Positive          |    990   |      990   |   1,980
->  Negative          |     10   |    98,990  |  99,000
+>  Negative          |     10   |    98,010  |  98,020
 >  ------------------+----------+------------+--------
->  Total             |  1,000   |   99,990   | 100,000
+>  Total             |  1,000   |   99,000   | 100,000
 > ```
 >
 > `P(disease | positive) = 990/1980 = 0.50`.
@@ -342,14 +340,9 @@ people. A person tests positive. What is the probability they are sick?
 
 **Q10.** Give an example of two mutually exclusive but not independent events.
 
-> Two fair dice: A = "die 1 shows 6", B = "die 2 shows 6". They cannot both occur
-> (P(A and B) = 0), so they are mutually exclusive. But P(A) = 1/6 and
-> P(A|B) = 1/6, so B tells you nothing about A. Actually they *are* independent
-> here, so this pair does not work.
->
-> **A working example:** A = "the die shows an even number", B = "the die shows
-> exactly 3". Mutually exclusive (P(A and B) = 0), but P(A|B) = 0, not 1/2, so
-> knowing B changes everything. **Not independent.**
+> One fair die. A = "the roll is even", B = "the roll is exactly 3". They cannot
+> both happen, so P(A and B) = 0: mutually exclusive. But P(A) = 1/2, while
+> P(A|B) = 0. Knowing B changes everything, so they are **not independent**.
 
 #### C.3 Distributions
 
@@ -365,11 +358,11 @@ Poisson: P(X=0) = e^-4 * 4^0/0! = e^-4 = 0.0183   -> about 1.8%
 > Binomial(n=12, p=1/6). E[X] = 12/6 = 2. Var[X] = 12 * (1/6) * (5/6) = 1.667.
 
 **Q13.** A random variable is Normal with mean 100 and variance 25. What is its SD,
-and what is the 95% CI for a single observation?
+and what interval covers 95% of single observations?
 
 ```text
 sigma = sqrt(25) = 5
-95% of a single observation:  100 +/- 1.96*5 = (90.2, 109.8)
+95% prediction interval:  100 +/- 1.96*5 = (90.2, 109.8)
 ```
 
 **Q14.** Which is bigger, E[X] for a Poisson(3) or for a Poisson(8)? Why do their
@@ -423,8 +416,8 @@ better?
 
 ```text
 difference = 0.2 pp
-SE approx = sqrt(0.05*0.95/50000 + 0.052*0.948/50000) = 0.00194
-z = 0.002/0.00194 = 1.03   ->  p ~ 0.30.   NOT significant.
+SE approx = sqrt(0.05*0.95/50000 + 0.052*0.948/50000) = 0.00139
+z = 0.002/0.00139 = 1.44   ->  p ~ 0.15.   NOT significant.
 ```
 This is a real lesson: with a large enough n you can detect tiny differences,
 and with a small n you can miss real ones. Always state the effect size and the CI.
@@ -601,7 +594,7 @@ influence one another.
 **Kurtosis**: how heavy-tailed a distribution is relative to a normal
 distribution.
 
-**Use**: how extreme a point's predictor value is. A high-use point
+**Leverage**: how extreme a point's predictor value is. A high-leverage point
 sits alone at the edge of the x range.
 
 **Linear regression**: modelling y as a linear function of one or more
@@ -616,7 +609,7 @@ t-test; compares ranks.
 **Margin of error**: `critical value x standard error`; the half-width of a
 confidence interval.
 
-**Mean absolute deviation (MAD)**: the median of the absolute deviations from
+**Median absolute deviation (MAD)**: the median of the absolute deviations from
 the median; a robust measure of spread.
 
 **Mean (average)**: the sum of values divided by their count.

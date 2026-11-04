@@ -1,7 +1,8 @@
 # 📊 Basic Statistics for Data Science
 
-> A plain-English guide to statistics for data science. Every idea comes with a picture
-> from daily life, a real-world use, the formula, and short Python you can actually run.
+> A plain-English guide to statistics for data science. Each idea gets what it
+> needs: a plain sentence, a picture from daily life, the formula, and Python
+> where it helps.
 
 ![Python](https://img.shields.io/badge/python-3.9%2B-3776AB?logo=python&logoColor=white)
 ![NumPy](https://img.shields.io/badge/numpy-013243?logo=numpy&logoColor=white)
@@ -11,7 +12,7 @@
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikit-learn&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-**~26,000 words · 8 parts + 5 appendices · 32 runnable Python examples · Beginner → Interview-ready**
+**~26,000 words · 8 parts + 5 appendices · 32 runnable Python examples · Beginner → Confident**
 
 **This book is free, open source, and ad-free forever. No account, no tracking, no paywall.**
 If it helps you, give the repository a ⭐ so more students find it.
@@ -26,13 +27,13 @@ Most statistics material for data science is written in one of two unhelpful way
 - **Blog posts** — short and friendly, but they leave gaps you only discover during an interview
   or when your analysis collapses in review.
 
-This book walks the middle. Every concept is built the same way, in this order:
+This book walks the middle. Most concepts are built the same way, in this order:
 
 1. **What it says** — one or two plain sentences first
 2. **A picture from daily life** — dice, buses, sugar pills, ice-cream and sunburn
 3. **Where you meet it in real work** — the data-science situation that forces you to care
 4. **The formula** — with every term translated into words
-5. **Short Python** — copy, run, tweak, break it
+5. **Short Python** — where the idea needs it
 
 If you can write a for-loop but go quiet when someone says *"p-value"*, this book is for you.
 
@@ -91,7 +92,7 @@ then work through Parts 0–7 in order and finish with the [Closing](docs/closin
 ## Run the code
 
 Every Python block in this book is self-contained (or clearly marked as continuing an earlier
-block). **All 32 examples were executed and produce the printed output shown.**
+block). **All 32 examples run in CI; inline comments show the expected values.**
 
 ```bash
 # 1. Get the book
