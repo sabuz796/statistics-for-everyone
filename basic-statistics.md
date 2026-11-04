@@ -10,7 +10,7 @@
 ![scikit--learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikit-learn&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-**~26,700 words**  ·  **8 parts + 5 appendices**  ·  **32 Python examples**  ·  **Beginner → Confident**
+**8 parts + 5 appendices**  ·  **32 Python examples**  ·  **Beginner → Confident**
 
 ---
 
