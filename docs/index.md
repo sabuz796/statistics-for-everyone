@@ -11,7 +11,7 @@
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikit-learn&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-**~26,000 words · 8 parts + 5 appendices · 32 runnable Python examples · Beginner → Confident**
+**~26,700 words · 8 parts + 5 appendices · 32 runnable Python examples · Beginner → Confident**
 
 **This book is free, open source, and ad-free forever. No account, no tracking, no paywall.**
 If it helps you, give the repository a ⭐ so more students find it.
