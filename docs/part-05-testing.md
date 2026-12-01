@@ -193,7 +193,7 @@ different from 75?
 
 ```text
   t = (78 - 75) / (10 / sqrt(25)) = 3 / 2 = 1.5,   df = 24
-  p = 0.1464  (two-tailed)   ->  fail to reject H0
+  p = 0.1467  (two-tailed)   ->  fail to reject H0
 ```
 
 ```text
@@ -370,9 +370,9 @@ at least one group must genuinely differ.
 
 ANOVA only tells you "at least one is different". It does not tell you *which*.
 For that you use **post-hoc tests** (Tukey's HSD, Bonferroni, Scheffe), which
-control the family-wise error rate. Software usually reports them automatically
-(`statsmodels.stats.anova_lm` with `typ=2`, or
-`statsmodels.stats.multicomp.pairwise_tukeyhsd`).
+control the family-wise error rate. You run them as a separate step after the
+ANOVA table (`statsmodels.stats.anova.anova_lm`), for example with
+`statsmodels.stats.multicomp.pairwise_tukeyhsd`.
 
 ANOVA also assumes the residuals are normally distributed and the variances are
 similar across groups. With wildly unequal variances or strong skewness, use
@@ -488,11 +488,12 @@ Other ways people fool themselves:
   on fresh data.
 - **Optional stopping**: peeking at results daily and stopping the moment
   p < 0.05. This inflates the false-positive rate far above alpha. Use a
-  pre-planned sample size, or sequential methods (always-valid inference,
-  Bayesian A/B testing).
+  pre-planned sample size, or a sequential method built for peeking
+  (group-sequential designs, always-valid p-values).
 - **Garden of forking paths**: every analytic choice (bin boundaries, outlier
-  rules, variable transformations) is a fork. Even one "wrong" choice invalidates
-  the pre-registration.
+  rules, variable transformations) is a fork. Even if you only run one analysis,
+  choosing it *after* seeing the data inflates false positives. Fix the choices
+  in advance (pre-registration) or confirm on fresh data.
 
 ```python
 from statsmodels.stats.multitest import multipletests

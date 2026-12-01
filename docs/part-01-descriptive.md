@@ -106,7 +106,7 @@ Sometimes there are two peaks. That usually means two groups got mixed. Put men 
 | Always exists | yes | yes | sometimes there is no clear winner |
 | Stays inside min to max | yes | yes | yes |
 
-Exam rule that helps: if the shape is symmetric, all three sit together. If the tail stretches right, as with income, mean comes first, then median, then mode. If the tail stretches left, the order flips.
+Exam rule that helps (it usually holds, though not always): if the shape is symmetric, all three sit together. If the tail stretches right, as with income, mean comes first, then median, then mode. If the tail stretches left, the order flips.
 
 ---
 
@@ -204,8 +204,8 @@ Right skew means a few very large values. Income, house prices, spend per custom
 Left skew means a few very small values. Exam scores when most score near 95 is a common one.
 
 ```text
-right skew: mean > median > mode
-left skew: mean < median < mode
+right skew: usually mean > median > mode
+left skew: usually mean < median < mode
 ```
 
 Code:
@@ -222,9 +222,11 @@ print(s.skew())  # large positive means right tail
 
 Take data 2, 4, 4, 4, 5, 5, 7, 9. Five numbers sum it up: min 2, Q1 4, median 4.5, Q3 5.5, max 9.
 
-![Box plot labelled min, Q1, median, Q3 and max, with the interquartile range highlighted](statistics-figures/boxplot-anatomy.svg)
+The IQR is 1.5, so the fences sit at 4 - 2.25 = 1.75 and 5.5 + 2.25 = 7.75. The upper whisker stops at 7, the last value inside the fence, and 9 is drawn as a separate dot.
 
-In words: the box runs Q1 to Q3, the line inside is the median, whiskers reach about 1.5 times IQR.
+![Box plot labelled min, Q1, median and Q3, with the upper whisker stopping at 7 and the value 9 drawn as an outlier dot](statistics-figures/boxplot-anatomy.svg)
+
+In words: the box runs Q1 to Q3, the line inside is the median, and each whisker reaches the furthest value still inside the 1.5 × IQR fence.
 
 How to read it: wide box means spread out. Line inside is the middle. Dots past the whiskers deserve a look. Long top whisker often means right tail. Long bottom means left tail.
 

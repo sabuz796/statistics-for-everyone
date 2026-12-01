@@ -93,7 +93,7 @@
   - [4.5 Point Estimate vs Interval Estimate](#45-point-estimate-vs-interval-estimate)
     - [Finding point estimates: maximum likelihood in five minutes](#finding-point-estimates-maximum-likelihood-in-five-minutes)
   - [4.6 Confidence Intervals](#46-confidence-intervals)
-    - [Confident intervals for other quantities](#confident-intervals-for-other-quantities)
+    - [Confidence intervals for other quantities](#confidence-intervals-for-other-quantities)
 - [🧪 PART 5, Hypothesis Testing](#-part-5-hypothesis-testing)
   - [5.1 The Core Logic](#51-the-core-logic)
   - [5.2 The Hypotheses](#52-the-hypotheses)
@@ -195,9 +195,8 @@ statistics. Every idea is presented the same way:
 ### 0.1 Statistics = Decision-Making Under Uncertainty
 
 Imagine a medicine that "works" for 8 out of 10 patients. Sounds great, right?
-But what if it works for 90 out of 100 people, and works for 9 out of 10 for a
-harmless sugar pill? Is the medicine doing anything, or did the patients get
-better by luck?
+But what if 8 out of 10 people who took a harmless sugar pill also got better?
+Is the medicine doing anything, or did the patients get better on their own?
 
 That question is statistics.
 
@@ -402,7 +401,7 @@ Sometimes there are two peaks. That usually means two groups got mixed. Put men 
 | Always exists | yes | yes | sometimes there is no clear winner |
 | Stays inside min to max | yes | yes | yes |
 
-Exam rule that helps: if the shape is symmetric, all three sit together. If the tail stretches right, as with income, mean comes first, then median, then mode. If the tail stretches left, the order flips.
+Exam rule that helps (it usually holds, though not always): if the shape is symmetric, all three sit together. If the tail stretches right, as with income, mean comes first, then median, then mode. If the tail stretches left, the order flips.
 
 ---
 
@@ -500,8 +499,8 @@ Right skew means a few very large values. Income, house prices, spend per custom
 Left skew means a few very small values. Exam scores when most score near 95 is a common one.
 
 ```text
-right skew: mean > median > mode
-left skew: mean < median < mode
+right skew: usually mean > median > mode
+left skew: usually mean < median < mode
 ```
 
 Code:
@@ -518,9 +517,11 @@ print(s.skew())  # large positive means right tail
 
 Take data 2, 4, 4, 4, 5, 5, 7, 9. Five numbers sum it up: min 2, Q1 4, median 4.5, Q3 5.5, max 9.
 
-![Box plot labelled min, Q1, median, Q3 and max, with the interquartile range highlighted](statistics-figures/boxplot-anatomy.svg)
+The IQR is 1.5, so the fences sit at 4 - 2.25 = 1.75 and 5.5 + 2.25 = 7.75. The upper whisker stops at 7, the last value inside the fence, and 9 is drawn as a separate dot.
 
-In words: the box runs Q1 to Q3, the line inside is the median, whiskers reach about 1.5 times IQR.
+![Box plot labelled min, Q1, median and Q3, with the upper whisker stopping at 7 and the value 9 drawn as an outlier dot](statistics-figures/boxplot-anatomy.svg)
+
+In words: the box runs Q1 to Q3, the line inside is the median, and each whisker reaches the furthest value still inside the 1.5 × IQR fence.
 
 How to read it: wide box means spread out. Line inside is the middle. Dots past the whiskers deserve a look. Long top whisker often means right tail. Long bottom means left tail.
 
@@ -642,9 +643,9 @@ Report a pair: centre with spread.
 
 ### 2.1 The Three Axioms (the rules everything must obey)
 
-Start from a single definition and everything else follows.
+Three rules, and everything else follows from them.
 
-What probability means:
+One common way to read a probability, as a long-run share:
 
 ```text
              number of times the outcome occurred
@@ -917,13 +918,13 @@ In words: prior times likelihood, divided by total chance of seeing this evidenc
 
 ```text
 A disease affects 1 in 1000 people.              P(D)      = 0.001
-A test is 99% accurate:                          P(+|D)    = 0.99
+It catches 99% of real cases (sensitivity):      P(+|D)    = 0.99
 It also flags 5% of healthy people (false alarms) P(+|notD) = 0.05
 
 Q: A person tests positive. What is P(disease | positive)?
 ```
 
-First guess many people make: 99%, because the test is 99% right. That guess is wrong. It ignores how rare the disease is.
+First guess many people make: 99%, because the test catches 99% of cases. That guess is wrong. It ignores how rare the disease is.
 
 Count it out with 100,000 people:
 
@@ -939,8 +940,8 @@ Count it out with 100,000 people:
 P(D | +) = 99 / 5094 = 0.0194 = about 2%
 ```
 
-Despite a 99%-accurate test, a positive result means only about a **2% chance of
-disease**. The disease is so rare that the 5% false-alarm rate generates a *flood*
+Even though the test catches 99% of real cases, a positive result means only
+about a **2% chance of disease**. The disease is so rare that the 5% false-alarm rate generates a *flood*
 of false positives next to the few real cases.
 
 A needle in a haystack, with a detector that also beeps on some straw. When straw is huge and needles are few, most beeps are straw.
@@ -953,10 +954,10 @@ why fraud detection needs such careful threshold design.
 - The **Naive Bayes classifier** assumes features are conditionally independent
   given the class. Surprisingly strong for text classification and spam
   detection, even though the assumption is almost always false in practice.
-- **Bayesian A/B testing** is the correct way to decide between two variants
-  *without* repeatedly peeking and stopping when the result looks good.
-- **Markov-chain Monte Carlo**, used in Bayesian stats and modern generative
-  models, is built entirely on this formula.
+- **Bayesian A/B testing** reports "the probability that B beats A" directly,
+  which many teams find easier to act on. It does not make peeking free; see 5.9.
+- **Markov-chain Monte Carlo** is the workhorse for fitting Bayesian models: it
+  draws samples from the posterior that this formula defines.
 - **Posterior distributions** in Bayesian modelling: your belief before seeing
   data (prior), updated by the data, giving your belief after (posterior).
 
@@ -1001,7 +1002,7 @@ Mutually exclusive versus independent, a very common confusion:
 Mutually exclusive: the two CANNOT both happen.
 Independent:        knowing one tells you NOTHING about the other.
 
-Can two events be both? Only if P(A and B) = 0.
+Can two events be both? Only if one of them has probability 0.
   Mutually exclusive and P(A)>0 and P(B)>0  ->  NOT independent.
 ```
 
@@ -1036,8 +1037,9 @@ flowchart LR
 
 | Mistake | Truth |
 |---|---|
-| "A 1% chance event happens every 100 tries" | No, random events have long gaps. This is the **gambler's fallacy**. |
-| "Two 50% events are more likely together than separately" | No. Independence means P(both) = 0.5 x 0.5 = 0.25. |
+| "A 1% chance event happens once every 100 tries" | Only on average. It can happen twice in a row, or not at all in 300 tries (about a 5% chance). |
+| "After five heads, tails is due" | No. A fair coin has no memory. This is the **gambler's fallacy**. |
+| "Two 50% events are more likely together than separately" | No. If they are independent, P(both) = 0.5 x 0.5 = 0.25. |
 | "P-value = probability the null hypothesis is true" | **No.** See Part 5. |
 | "High correlation proves causation" | **No.** See 6.6. |
 | "If the test is 99% accurate, a positive means 99%" | **No.** Base-rate fallacy, see 2.5. |
@@ -1294,8 +1296,7 @@ Z = (X - mu) / sigma        ~  Normal(0, 1)
 
 > **In words:** About 68% of data lies within 1 sigma, 95% within 2, and 99.7% within 3.
 
-Example: scores follow `N(70, 10^2)`. Chance above 85? Scores of
-above 85?
+Example: scores follow `N(70, 10^2)`. What is the chance of a score above 85?
 
 ```text
 z = (85 - 70)/10 = 1.5
@@ -1375,9 +1376,10 @@ E[X] = a/(a+b)      Var(X) = ab / [ (a+b)^2 (a+b+1) ]
 **What it models:** an *unknown probability*. a and b encode how much you
 believe success is and how confident you are.
 
-Think of it this way: before seeing any data, you might guess a coin is fair, that is,
-uniform on [0, 1] = `Beta(1, 1)`. After 7 heads and 3 tails, your updated
-belief about the coin's bias is `Beta(8, 4)`, tightly centred near 0.7. This is
+Think of it this way: before seeing any data, you might have no idea what the
+coin's bias is, so every value from 0 to 1 is equally plausible. That flat belief
+is `Beta(1, 1)`. After 7 heads and 3 tails, your updated belief is `Beta(8, 4)`:
+centred near 0.67, but still wide (SD about 0.13) because 10 tosses is not much. This is
 exactly the machinery behind **Bayesian A/B testing** and behind the sampling
 distributions used in bandits and Bayesian optimisation.
 
@@ -1410,32 +1412,29 @@ They are two views of the same underlying process.
 ```mermaid
 flowchart TD
     S{"Is the outcome<br/>a COUNT?"}
-    S -->|Yes| T{"A fixed number<br/>of trials?"}
-    S -->|No| C{"Is it a rate<br/>per unit time?"}
-    S -->|No| W{"Is it a<br/>WAITING TIME?"}
-    S -->|No| U{"An unknown probability<br/>on 0 to 1?"}
-    S -->|No| N{"Roughly bell-shaped<br/>and symmetric?"}
-    T -->|Yes| I{"Trials independent,<br/>same p?"}
-    T -->|No| HY["HYPERGEOMETRIC<br/>sampling without replacement"]
-    I -->|Yes| BI["BINOMIAL"]
-    I -->|"p tiny, n large"| PO["POISSON (approx.)"]
-    C -->|Yes| PO2["POISSON"]
+    S -->|Yes| T{"Successes out of a<br/>fixed number of trials?"}
+    S -->|No| W{"Is it a WAITING TIME<br/>until an event?"}
+    T -->|Yes| R{"Drawing without replacement<br/>from a small population?"}
+    R -->|Yes| HY["HYPERGEOMETRIC"]
+    R -->|No| BI["BINOMIAL<br/>(p tiny, n large: Poisson approx.)"]
+    T -->|No| K{"Events in a fixed time<br/>or space, no upper limit?"}
+    K -->|Yes| PO["POISSON"]
+    K -->|"No: trials until<br/>the first success"| GE["GEOMETRIC"]
     W -->|Yes| EX["EXPONENTIAL"]
+    W -->|No| U{"A probability or share<br/>between 0 and 1?"}
     U -->|Yes| BE["BETA"]
+    U -->|No| N{"Roughly bell-shaped<br/>and symmetric?"}
     N -->|Yes| NO["NORMAL"]
-    N -->|No| H{"Check the histogram"}
-    H --> G["right-skewed, non-negative<br/>-> LOG-NORMAL or GAMMA"]
-    H --> BO["bounded on 0 to 1 -> BETA"]
+    N -->|"No: right-skewed,<br/>non-negative"| G["LOG-NORMAL or GAMMA"]
     style S fill:#f6e8ff,stroke:#8250df,stroke-width:2px
     style BI fill:#dbeafe,stroke:#0969da,stroke-width:2px
     style PO fill:#dbeafe,stroke:#0969da
-    style PO2 fill:#dbeafe,stroke:#0969da
+    style GE fill:#dbeafe,stroke:#0969da
     style EX fill:#dbeafe,stroke:#0969da
     style BE fill:#dbeafe,stroke:#0969da
     style NO fill:#dbeafe,stroke:#0969da
     style HY fill:#dcfce7,stroke:#1a7f37
     style G fill:#fff4e5,stroke:#bc4c00
-    style BO fill:#fff4e5,stroke:#bc4c00
 ```
 
 ```python
@@ -1633,8 +1632,9 @@ they look different?*
   Missing Completely At Random (MCAR)  -> data vanishes for no reason related
                                           to anything. Rare in practice.
   Missing At Random (MAR)              -> missingness depends on other
-                                          OBSERVED variables. Usually fine to
-                                          drop or impute carefully.
+                                          OBSERVED variables. Dropping rows can
+                                          bias results; impute using those
+                                          variables (e.g. multiple imputation).
   Missing Not At Random (MNAR)         -> missingness depends on the value
                                           itself. e.g. rich people do not
                                           report income.  -> BIASED
@@ -1788,7 +1788,7 @@ print("sample var (n-1):", round(float(x.var(ddof=1)), 2))  # a touch larger
 
 **A confidence interval is a range of plausible values for the true parameter.**
 
-**The 95% confidence interval, two equivalent forms:**
+**The 95% confidence interval, two versions:**
 
 ```text
   (1)  x-bar  +/-  1.96 * (s / sqrt(n))                  (large n, z)
@@ -1853,7 +1853,7 @@ Why 95% and not 99%? Because 95% gives a *useful* precision at a *reasonable*
 error rate. There is nothing magic about 0.95; it is a convention that balances
 precision against the risk of a false conclusion.
 
-#### Confident intervals for other quantities
+#### Confidence intervals for other quantities
 
 ```text
   Proportion (p-hat):   p-hat  +/-  z * sqrt( p-hat(1-p-hat)/n )
@@ -1864,7 +1864,7 @@ precision against the risk of a false conclusion.
 
 **Proportion CI note:** a **Wald interval** (`p +/- 1.96*SE`) performs badly for
 small n or p near 0 or 1. Use the **Wilson score interval** instead
-(`statsmodels.proportion_confint(..., method="wilson")`). This is a real,
+(`statsmodels.stats.proportion.proportion_confint(..., method="wilson")`). This is a real,
 practical gotcha: for a dataset with 3 successes out of 20, the Wald interval
 can even extend below 0, which is impossible.
 
@@ -2100,7 +2100,7 @@ different from 75?
 
 ```text
   t = (78 - 75) / (10 / sqrt(25)) = 3 / 2 = 1.5,   df = 24
-  p = 0.1464  (two-tailed)   ->  fail to reject H0
+  p = 0.1467  (two-tailed)   ->  fail to reject H0
 ```
 
 ```text
@@ -2277,9 +2277,9 @@ at least one group must genuinely differ.
 
 ANOVA only tells you "at least one is different". It does not tell you *which*.
 For that you use **post-hoc tests** (Tukey's HSD, Bonferroni, Scheffe), which
-control the family-wise error rate. Software usually reports them automatically
-(`statsmodels.stats.anova_lm` with `typ=2`, or
-`statsmodels.stats.multicomp.pairwise_tukeyhsd`).
+control the family-wise error rate. You run them as a separate step after the
+ANOVA table (`statsmodels.stats.anova.anova_lm`), for example with
+`statsmodels.stats.multicomp.pairwise_tukeyhsd`.
 
 ANOVA also assumes the residuals are normally distributed and the variances are
 similar across groups. With wildly unequal variances or strong skewness, use
@@ -2395,11 +2395,12 @@ Other ways people fool themselves:
   on fresh data.
 - **Optional stopping**: peeking at results daily and stopping the moment
   p < 0.05. This inflates the false-positive rate far above alpha. Use a
-  pre-planned sample size, or sequential methods (always-valid inference,
-  Bayesian A/B testing).
+  pre-planned sample size, or a sequential method built for peeking
+  (group-sequential designs, always-valid p-values).
 - **Garden of forking paths**: every analytic choice (bin boundaries, outlier
-  rules, variable transformations) is a fork. Even one "wrong" choice invalidates
-  the pre-registration.
+  rules, variable transformations) is a fork. Even if you only run one analysis,
+  choosing it *after* seeing the data inflates false positives. Fix the choices
+  in advance (pre-registration) or confirm on fresh data.
 
 ```python
 from statsmodels.stats.multitest import multipletests
@@ -2442,9 +2443,9 @@ Simple linear regression fits the best straight line through a cloud of points.
 
 > **In words:** The line is chosen to make the sum of the squared residuals as small as possible.
 
-You step on a scale each morning while dieting. You
-know that on average every extra kilo you carry costs about 0.5 extra
-kilograms per month of dieting. That is a regression line.
+A delivery app notices that each extra kilometre adds about 3 minutes to the
+delivery time, on average. That is a regression line: a straight-line summary
+of how one number moves with another.
 
 **The model:**
 
@@ -2483,7 +2484,7 @@ The line must keep the squared vertical gaps to the points as small as possible.
 Why square the errors?
 
 1. Squaring removes the sign. Without it, errors above and below the line cancel, and every line looks equally good.
-2. Squaring punishes large errors more. One wild miss ruins the fit, which is what you want.
+2. Squaring punishes large errors more, so the line works hard to avoid big misses. The flip side: one wild point can drag the whole line toward it (robust alternatives are in 7.3).
 
 Aiming at a dartboard: mean absolute error is your average distance from the bullseye. Mean squared error punishes one dart far from the centre more than a few darts slightly off. It is the standard choice because it is smooth and easy to optimise.
 
@@ -2608,7 +2609,7 @@ Plots worth checking:
 
 ![Two residual plots, one with even spread and one with a funnel showing variance growing with the fitted value](statistics-figures/homoscedastic-vs-funnel.svg)
 
-> **In words:** A funnel breaks the constant-variance assumption, so standard errors are too narrow and p-values too small.
+> **In words:** A funnel breaks the constant-variance assumption, so the usual standard errors and p-values are wrong, often too optimistic.
 
 A $20 error on a $20 purchase is not the same as a $20 error on a
 $20,000 house. Predicting a large number is naturally less precise in absolute
@@ -2617,7 +2618,8 @@ terms.
 The fix: use a **log transformation** on y, or use **heteroscedasticity-robust
 standard errors** (`statsmodels` `cov_type="HC3"`), or switch to quantile
 regression. Never ignore it if your residual-vs-fitted plot shows a funnel,
-because your confidence intervals will be too narrow.
+because your confidence intervals can no longer be trusted (they are often too
+narrow).
 
 **Leverage and influential points:**
 
@@ -2681,7 +2683,7 @@ Four ways a correlation can mislead:
 
 ![A triangle diagram where hot weather causes both ice-cream sales and drownings, producing a spurious correlation between the two](statistics-figures/confounding-ice-cream.svg)
 
-> **In words:** A lurking third variable can manufacture a perfect fake correlation.
+> **In words:** A lurking third variable can manufacture a strong fake correlation.
 
 Ice cream sales and drownings both rise in summer. The temperature causes both,
 and there is no link between ice cream and drowning.
@@ -2690,21 +2692,19 @@ and there is no link between ice cream and drowning.
 
 ```mermaid
 flowchart LR
-    A["Popularity"] -->|"causes"| B["more followers"]
-    B -->|"causes"| C["more content"]
-    C -->|"feedback"| A
-    A -.->|"equally consistent<br/>with the reverse"| D["more content<br/>causes more followers"]
-    N["Correlation alone cannot tell these apart.<br/>Only a randomised experiment can."]:::note
+    A["more inbound links"] -->|"story 1: causes"| B["more traffic"]
+    C["more traffic"] -->|"story 2: causes"| D["more inbound links"]
+    N["Both stories produce the same correlation.<br/>The data alone cannot tell them apart."]:::note
     style A fill:#dbeafe,stroke:#0969da
     style B fill:#dbeafe,stroke:#0969da
-    style C fill:#dbeafe,stroke:#0969da
+    style C fill:#fee2e2,stroke:#cf222e
     style D fill:#fee2e2,stroke:#cf222e
     classDef note font-size:11px,fill:#fff4e5,stroke:#bc4c00
 ```
 
 "Blogs with more links get more traffic" and "more traffic gets you more links"
-both look identical in the data. A/B tests or careful design are the only way to
-tell them apart.
+both look identical in the data. An experiment, or a careful study design (see
+the list below), is needed to tell them apart.
 
 3. Selection bias (Part 4.3, the returning airplanes).
 
@@ -2752,12 +2752,12 @@ House price:
   price = b0
         + b1 * area
         + b2 * bedrooms
-        + b3 * distance_to_c metro
+        + b3 * distance_to_metro
         + ...
 ```
 
 The challenge is that each coefficient means something only if the others are
-held constant. "Holding bedrooms and age constant, each extra square metre adds
+held constant. "Holding bedrooms and distance constant, each extra square metre adds
 b1." Coefficient interpretation in multiple regression is therefore harder and
 always conditional.
 
@@ -2848,10 +2848,11 @@ Overfitting works the same way. Too many parameters memorise training rows plus 
 Learning the noise looks like this:
 
 ```text
-   y = 3.1 x + 0.23 + random noise
+   true pattern:  y = 3.1 x + 0.23 + random noise
+   (illustrative numbers)
 
-   Fit 1:  y = 3.0 x + 0.2      R^2 = 0.90   -> good, generalises
-   Fit 2:  y = 7.5 x - 2.1      R^2 = 0.92   -> better on THIS data, WORSE on new data
+   Fit 1: straight line         train R^2 = 0.90   test R^2 = 0.89   -> generalises
+   Fit 2: degree-9 polynomial   train R^2 = 0.97   test R^2 = 0.71   -> learned the noise
 ```
 
 The remedies:
@@ -2864,28 +2865,31 @@ The remedies:
 | **Cross-validation** | estimate generalisation *before* touching the test set |
 | **Early stopping** | stop training when validation error starts rising |
 | **Dropout / batch norm** (deep learning) | the neural-network equivalents |
-| **Pruning / depth limits** (trees) | stop splitting too early |
+| **Pruning / depth limits** (trees) | stop splitting before the tree memorises single rows |
 | **Feature selection** | remove useless predictors |
 
 **Cross-validation in one picture:**
 
 ```mermaid
 flowchart TD
-    D["Data points"] --> F1["Fold 1: TEST block 2<br/>train on 1, 3, 4, 5"]
-    D --> F2["Fold 2: TEST block 3<br/>train on 1, 2, 4, 5"]
-    D --> F3["Fold 3: TEST block 4<br/>train on 1, 2, 3, 5"]
-    D --> F4["Fold 4: TEST block 5<br/>train on 1, 2, 3, 4"]
-    F1 --> AVG["Average the 4 scores<br/>= robust estimate of<br/>generalisation error"]
+    D["Data split into 5 blocks"] --> F1["Fold 1: TEST block 1<br/>train on 2, 3, 4, 5"]
+    D --> F2["Fold 2: TEST block 2<br/>train on 1, 3, 4, 5"]
+    D --> F3["Fold 3: TEST block 3<br/>train on 1, 2, 4, 5"]
+    D --> F4["Fold 4: TEST block 4<br/>train on 1, 2, 3, 5"]
+    D --> F5["Fold 5: TEST block 5<br/>train on 1, 2, 3, 4"]
+    F1 --> AVG["Average the 5 scores<br/>= robust estimate of<br/>generalisation error"]
     F2 --> AVG
     F3 --> AVG
     F4 --> AVG
-    AVG --> NOTE["Every point was tested exactly once.<br/>No data is wasted on training."]:::note
+    F5 --> AVG
+    AVG --> NOTE["Every point is tested exactly once,<br/>and helps train the other four folds."]:::note
     classDef note font-size:11px,fill:#f6f8fa,stroke:#d0d7de
     style D fill:#f6e8ff,stroke:#8250df,stroke-width:2px
     style F1 fill:#dbeafe,stroke:#0969da
     style F2 fill:#dbeafe,stroke:#0969da
     style F3 fill:#dbeafe,stroke:#0969da
     style F4 fill:#dbeafe,stroke:#0969da
+    style F5 fill:#dbeafe,stroke:#0969da
     style AVG fill:#dcfce7,stroke:#1a7f37,stroke-width:2px
 ```
 
@@ -2993,7 +2997,7 @@ assumptions *do* hold. That is the trade-off, robustness for power.
 
 ```text
   Values:            12   5000   15    9000   13
-  Their ranks:        3      4    2      5    1
+  Their ranks:        1      4    3      5    2
   ---------------------- the whole test works on this row only
 ```
 
@@ -3051,7 +3055,7 @@ rng = np.random.default_rng(7)
 a = np.array([12, 15, 14, 13, 900, 14, 12, 13, 15, 14])
 b = np.array([20, 22, 21, 19, 23, 21, 20, 22, 21, 23])
 
-# --- parametric (misleading here: two "outliers" dominate the means) ---
+# --- parametric (misleading here: one outlier, 900, dominates the mean of a) ---
 print("t-test   :", stats.ttest_ind(a, b, equal_var=False))
 
 # --- non-parametric (only ranks matter) ---
@@ -3071,9 +3075,9 @@ print("Kruskal  :", stats.kruskal(g1, g2, g3))
 f1 = rng.normal(10, 1, 20); f2 = rng.normal(11, 1, 20); f3 = rng.normal(12, 1, 20)
 print("Friedman :", stats.friedmanchisquare(f1, f2, f3))
 
-# the ultra-safe sign test -- assumes literally nothing
+# the ultra-safe sign test -- only counts how many values went down
 d = after - before
-print("sign test:", stats.binomtest((d > 0).sum(), len(d), 0.5, alternative="greater").pvalue)
+print("sign test:", stats.binomtest((d < 0).sum(), len(d), 0.5, alternative="greater").pvalue)  # 0.0078
 ```
 
 **Which one to reach for, quickly:**
@@ -3123,8 +3127,8 @@ sims = np.array([(lambda q: q[:n].mean() - q[n:].mean())(rng.permutation(pool))
                  for _ in range(10000)])
 p_perm = (np.abs(sims) >= abs(obs)).mean()
 print(f"observed gap = {obs:.2f}, permutation p = {p_perm:.4f}")
-print("t-test p     =", round(float(stats.ttest_ind(a, b, equal_var=False).pvalue), 4))
-print("Mann-Whitney =", round(float(stats.mannwhitneyu(a, b, alternative='two-sided').pvalue), 4))
+print(f"t-test p     = {stats.ttest_ind(a, b, equal_var=False).pvalue:.2g}")
+print(f"Mann-Whitney = {stats.mannwhitneyu(a, b, alternative='two-sided').pvalue:.2g}")
 ```
 
 ---
@@ -3143,8 +3147,8 @@ formal vocabulary for it.
 
 > **In words:** The mean has a breakdown point of 0%; the median has 50%. That is the formal reason the median survives outliers.
 
-**The intuition is exactly the "mean vs the CEO salary" story from Part 1,
-now written down as a number.** A 50% breakdown point means the median can
+**The intuition is exactly the salary story from Part 1 (one salary of 2000
+thousand dragged the mean to 430), now written down as a number.** A 50% breakdown point means the median can
 absorb an astonishing amount of corruption.
 
 #### The robust toolkit
@@ -3154,9 +3158,9 @@ absorb an astonishing amount of corruption.
 | mean | **median** | 50% | the champion |
 | mean | **trimmed mean** (10% trimmed) | ~10% | a compromise: keeps some efficiency, gains robustness |
 | SD | **MAD** (median absolute deviation) | 50% | like the SD, but for the median |
-| SD | **IQR / IQRN** | 50% | Q3 - Q1, scaled by 1.349 for normality |
-| min/max | **5th and 95th percentile** |, | for display |
-| straight least squares | **robust regression** (Huber, RANSAC) |, | for modelling, see 7.6 |
+| SD | **IQR / IQRN** | 25% | Q3 - Q1, scaled by 1.349 for normality |
+| min/max | **5th and 95th percentile** | 5% | for display |
+| straight least squares | **robust regression** (Huber, RANSAC) | varies | for modelling (`sklearn.linear_model.HuberRegressor`) |
 
 **MAD, Median Absolute Deviation:**
 
@@ -3268,16 +3272,18 @@ The difference between RR and OR, which is the single most important thing here:
              odds: 1.01% -> 2.04%   OR = 2.02   "odds roughly doubled"
 
   risk:     50%  ->  60%       RR = 1.2   "risk rose 20%"
-             odds: 50%  ->  60%     OR = 1.5   "odds rose 50% !"
+             odds: 1.0  ->  1.5     OR = 1.5   "odds rose 50% !"
 
              ^ the 50% case is why "odds" and "risk" are not
-               interchangeable, and why oversampling can distort ORs.
+               interchangeable. (Odds are p/(1-p): 0.5/0.5 = 1.0, 0.6/0.4 = 1.5.)
 ```
 
 **Rule of thumb:** if you can compute the risk directly (a cohort or randomised
 design, that is an A/B test), **report the relative risk**. Odds ratios are needed
-only when you cannot follow people over time, which is what a case-control
-design forces on you.
+when you pick people *by their outcome*, as a case-control study does (say, 100
+churners and 100 non-churners). That sampling distorts the risks and the RR, but
+the OR comes out the same as in the full population, which is why case-control
+studies report it.
 
 **Absolute risk, the number to actually tell a decision-maker:**
 
@@ -3290,7 +3296,7 @@ design forces on you.
   Suppose a treatment reduces the risk of a complication from 10% to 9%.
     RR   = 0.9          -> "a 10% relative reduction"
     ARR  = 0.01         -> "an absolute reduction of 1 percentage point"
-    NNT  = 1/0.01 = 100 -> "you must treat 100 patients to save ONE life"
+    NNT  = 1/0.01 = 100 -> "you must treat 100 patients to prevent ONE complication"
 
   The NNT is the number a hospital, a manager or a government actually cares
   about. It is honest, absolute, and free of framing tricks.
@@ -3450,7 +3456,7 @@ behind confidence intervals) require stationarity. The standard fix is to
 
 ```text
   level:   100, 103, 101, 108, 112
-  diff:      ,  +3,  -2,  +7,  +4      <- the trend is gone
+  diff:      -,  +3,  -2,  +7,  +4     <- the trend is gone
 ```
 
 #### Autocorrelation (ACF), "does today predict tomorrow?"
@@ -3472,7 +3478,7 @@ lag 7, there is a **weekly** pattern, a strong clue about your business.
 
 ```text
   spike at lag 7   -> weekly (daily data)
-  spike at lag 12  -> monthly (daily data)
+  spike at lag 12  -> yearly (monthly data)
   spike at lag 24  -> daily (hourly data), or 2 years (monthly data)
   slow decay       -> trend / non-stationary
   oscillating      -> seasonality
@@ -3560,26 +3566,30 @@ distribution" problems. Learn it and you can analyse almost anything.
 **simulate** it by resampling.
 
 ```text
-  The population
+  Your ONE sample of n values (not the population)
   |  o o o o o o o o o o o o o o o o o o o o o o o o o o o o o |
   |  ^ ^  ^   ^  ^   ^ ^  ^  ^  ^   ^ ^  ^   ^  ^  ^  ^  ^  ^   |
   +----------------------------------------------------------------->
 
-  Step 1: DRAW a sample of n items WITH replacement
+  Step 1: DRAW n values from your sample WITH replacement
+          (some values appear twice, some not at all)
   Step 2: compute the statistic (e.g. the mean)
-  Step 3: put the items back, and REPEAT B times
+  Step 3: REPEAT B times
 
   Step 4: the distribution of those B means IS the bootstrap
           sampling distribution. Its spread is your standard error.
 ```
 
-Think of it this way: you cannot read every card in the deck, so you shuffle, deal
-`n` cards, note the total, put them back, shuffle again, deal again, a thousand
-times. The pattern of totals tells you how uncertain your first estimate was.
+Think of it this way: you only have one hand of `n` cards, not the whole deck.
+Write each card on a slip, put the slips in a hat, draw `n` slips with
+replacement, note the total, and repeat a thousand times. How much those totals
+wobble tells you how uncertain your one real hand is.
 
 Why it works: the empirical distribution of your data is your best estimate
 of the population, so resampling from it approximates drawing from the
-population. It makes no normality assumption at all.
+population. It makes no normality assumption. It does still assume the rows are
+independent and the sample is representative, and it struggles with very small
+samples or extreme statistics like the maximum.
 
 ```python
 import numpy as np
@@ -3597,14 +3607,15 @@ lo, hi = np.percentile(boot_means, [2.5, 97.5])
 print(f"mean          = {x.mean():.3f}")
 print(f"bootstrap 95% CI = ({lo:.3f}, {hi:.3f})")
 
-# the naive approach assumes normality -- badly biased here
+# the textbook CI leans on the CLT; with n = 500 it lands close to the bootstrap,
+# but for small skewed samples the two can disagree a lot
 from scipy import stats
 se_naive = x.std(ddof=1) / np.sqrt(len(x))
 print(f"naive (normal) CI = ({x.mean()-1.96*se_naive:.3f}, {x.mean()+1.96*se_naive:.3f})")
 
 # --- bootstrap the DIFFERENCE between two groups (the A/B test) -----------
 a = rng.lognormal(10, 1.0, 300)
-b = rng.lognormal(10.2, 1.0, 300)      # b is genuinely ~2% higher
+b = rng.lognormal(10.2, 1.0, 300)      # b's true mean is ~22% higher (e^0.2)
 
 obs_diff = b.mean() - a.mean()
 boot_diff = np.array([rng.choice(b, len(b), replace=True).mean()
@@ -3618,7 +3629,8 @@ print("significant?" , "YES" if lo > 0 else "NO -- CI includes zero")
 
 **Bootstrap rule of thumb:** you need roughly `B >= 1000` to `10000` resamples
 for a stable 95% interval. The bootstrap is a **computational** method, so it is
-slow for big data, but it requires no assumptions, which is a very good trade.
+slow for big data, but it needs far fewer assumptions than a formula, which is
+usually a very good trade.
 
 #### Step 1, Load and inspect
 
@@ -3703,7 +3715,7 @@ u, p = stats.mannwhitneyu(churned, retained, alternative="two-sided")
 print(f"Mann-Whitney p = {p:.3g}  "
       f"medians: churned {churned.median():.2f} vs retained {retained.median():.2f}")
 
-# tenure is roughly normal-ish -> Welch t-test, and we report its CI
+# tenure is not skewed and n is large -> Welch t-test is fine, and we report its CI
 res = stats.ttest_ind(df.loc[df.churn==1,"tenure"], df.loc[df.churn==0,"tenure"],
                       equal_var=False)
 d = df.loc[df.churn==1,"tenure"].mean() - df.loc[df.churn==0,"tenure"].mean()
@@ -3823,13 +3835,14 @@ data science.
    was not. I checked the assumptions rather than assuming them."
 4. "I reported **effect sizes and confidence intervals**, alongside p-values."
 5. "I reported the **baseline rate** next to every relative measure."
-6. "I fit a model, then **checked its assumptions** (residuals, VIF, influence)
-   and validated it on **held-out data** with a **stratified split**.
-7. "I compared it to a **naive baseline**. If the model cannot beat 'most
+6. "I validated the model on **held-out data** with a **stratified split**, and
+   before trusting individual coefficients I would check VIF and influential
+   points."
+7. "I would compare it to a **naive baseline**. If the model cannot beat 'most
    customers do not churn', it is not worth shipping."
 8. "I am careful about **causal claims**: this is observational data, so I
    would propose an **A/B test** to confirm the campaign actually reduces churn."
-9. "I know the **limitations**: selection bias in who was surveyed, no
+9. "I know the **limitations**: selection bias in which customers are in the data, no
    information on unobserved confounders such as income or competitor offers,
    and drift over time."
 
@@ -3873,8 +3886,8 @@ z for a raw value            = (x - mu) / sigma
 covariance                   = (1/(n-1)) SUM (xi - x-bar)(yi - y-bar)
 Pearson r                    = cov(x,y) / (s_x * s_y)
 r^2                          = (explained variation) / (total variation)
-r^2 for simple regression     = r^2
-adjusted r^2                 = 1 - (1 - r^2)(n-1)/(n-p-1)
+R^2 for simple regression     = r^2
+adjusted R^2                 = 1 - (1 - R^2)(n-1)/(n-p-1)
 regression slope (b1)        = cov(x,y) / var(x)
 regression intercept (b0)    = y-bar - b1 * x-bar
 line                         = y = b0 + b1*x + e
@@ -3887,7 +3900,7 @@ odds ratio                   = exp(coefficient)
 #### A.3 Probability
 
 ```text
-P(A)                         = number of favourable / total outcomes
+P(A), equally likely outcomes = number of favourable / total outcomes
 P(A or B)  disjoint          = P(A) + P(B)
 P(A or B)  overlapping        = P(A) + P(B) - P(A and B)
 P(not A)                     = 1 - P(A)
@@ -3973,7 +3986,7 @@ paired t          t = mean(d)/(s_d/sqrt(n))                      df = n-1
 ANOVA             F = (SS_between/(k-1)) / (SS_within/(N-k))     df = k-1, N-k
 chi-square        chi^2 = SUM (O-E)^2 / E                        df = (r-1)(c-1)
 correlation       t = r*sqrt((n-2)/(1-r^2))                       df = n-2
-critical z        = (observed - null) / (s/sqrt(n))   ~  N(0,1) for large n
+z statistic       z = (x-bar - mu0)/(s/sqrt(n))   ~  N(0,1) for large n
 
 expected count in a cell = (row total * column total) / grand total
 ```
@@ -4015,7 +4028,7 @@ log-loss (cross-entropy) = -SUM [y*log(p) + (1-y)*log(1-p)]
 | Binomial | Bin(n,p) | n, p | 0..n | np | np(1-p) | n independent yes/no trials | `stats.binom` |
 | Poisson | Poi(lambda) | lambda | 0,1,2,... | lambda | lambda | rare events per interval | `stats.poisson` |
 | Geometric | Geo(p) | p | 1,2,3,... | 1/p | (1-p)/p^2 | trials to first success | `stats.geom` |
-| Hypergeometric | Hyper(N,K,n) | N,K,n | 0..min(K,n) | nK/N | see below | sampling without replacement | `stats.hypergeom` |
+| Hypergeometric | Hyper(N,K,n) | N,K,n | max(0, n-N+K)..min(K,n) | nK/N | nK/N (1-K/N)(N-n)/(N-1) | sampling without replacement | `stats.hypergeom` |
 
 #### B.2 Continuous distributions at a glance
 
@@ -4082,8 +4095,8 @@ makes the error rate meaningful.
 
 | Measure | Value | Interpretation |
 |---|---|---|
-| Pearson r | 0.10 | negligible |
-| | 0.30 | moderate |
+| Pearson r (Cohen) | 0.10 | small |
+| | 0.30 | medium |
 | | 0.50 | large |
 | Cohen's d | 0.2 | small |
 | | 0.5 | medium |
@@ -4117,7 +4130,7 @@ s   = sqrt(59.83) = 7.74
 **Q2.** Salaries in a company: 45, 47, 50, 52, 55, 5000 (in thousands). Which is
 better for reporting the "typical" salary, the mean or the median?
 
-> **Median** (= 51). The mean is 874.9, which no employee earns. The outlier
+> **Median** (= 51). The mean is 874.8, which no employee earns. The outlier
 > destroys the mean. Always pair a centre with a spread: "median 51, IQR 6.5".
 
 **Q3.** Is it possible for the standard deviation to be negative?
@@ -4154,10 +4167,10 @@ changes the probabilities. (This is why the hypergeometric exists.)
 
 **Q8.** Is `P(A) * P(B) = P(A and B)` always true?
 
-> No. Only when A and B are **independent**. For a fair coin, P(H) * P(H) = 0.25
-> but P(two heads) = 0.25 by chance. That matches here, but the *reason* is
-> independence, not the formula always holding. In general, use
-> `P(A and B) = P(A) * P(A given B)`.
+> No. Only when A and B are **independent**. Two tosses of a fair coin are
+> independent, so P(two heads) = 0.5 * 0.5 = 0.25. But on one die,
+> P(even) * P(roll is 2) = 1/2 * 1/6 = 1/12, while P(even and 2) = 1/6.
+> In general, use `P(A and B) = P(A) * P(B given A)`.
 
 **Q9.** A test is 99% sensitive and 99% specific for a disease affecting 1% of
 people. A person tests positive. What is the probability they are sick?
@@ -4192,7 +4205,7 @@ probability of 0 calls in a minute?
 Poisson: P(X=0) = e^-4 * 4^0/0! = e^-4 = 0.0183   -> about 1.8%
 ```
 
-**Q12.** Dice are rolled 12 times. Which distribution, and what are E[X] and Var(X)?
+**Q12.** A die is rolled 12 times and X counts the sixes. Which distribution, and what are E[X] and Var(X)?
 
 > Binomial(n=12, p=1/6). E[X] = 12/6 = 2. Var[X] = 12 * (1/6) * (5/6) = 1.667.
 
@@ -4207,9 +4220,9 @@ sigma = sqrt(25) = 5
 **Q14.** Which is bigger, E[X] for a Poisson(3) or for a Poisson(8)? Why do their
 means and variances being equal matter?
 
-> E[X] = lambda, so 8 is bigger. The equality of mean and variance is not
-> accidental. It is the defining property that makes the Poisson the natural
-> model for rare, independent, constant-rate events.
+> E[X] = lambda, so 8 is bigger. Mean equal to variance is the Poisson's
+> signature, so it gives you a quick check: if your counts have a variance far
+> above their mean (overdispersion), a plain Poisson model is the wrong choice.
 
 #### C.4 Estimation and Testing
 
@@ -4258,17 +4271,18 @@ difference = 0.2 pp
 SE approx = sqrt(0.05*0.95/50000 + 0.052*0.948/50000) = 0.00139
 z = 0.002/0.00139 = 1.44   ->  p ~ 0.15.   NOT significant.
 ```
-This is a real lesson: with a large enough n you can detect tiny differences,
-and with a small n you can miss real ones. Always state the effect size and the CI.
+This is a real lesson: even 50,000 users per arm is not enough to reliably
+detect a 0.2 pp lift. Small effects need very large samples, so plan n with a
+power analysis before the test. Always state the effect size and the CI.
 
 #### C.5 Correlation and Regression
 
-**Q21.** A correlation of r = 0.85 between screen time and exam marks. Can you
+**Q21.** A correlation of r = -0.85 between screen time and exam marks. Can you
 conclude that screen time reduces marks?
 
 > **No.** Three reasons: correlation is not causation; there may be a confounder
 > (a student who sleeps badly might both scroll more and score lower); and it
-> could even be reverse causation. Also, r = 0.85 explains 72% of variance, not 85%.
+> could even be reverse causation. Also, r = -0.85 explains 72% of variance, not 85%.
 
 **Q22.** In a simple regression, y = 3 + 2x. What is the y-value when x = 5? What
 does the slope mean?
@@ -4440,7 +4454,8 @@ sits alone at the edge of the x range.
 predictors.
 
 **Logistic regression**: modelling the probability of a binary outcome using a
-sigmoid of the linear predictor. Returns odds ratios.
+sigmoid of the linear predictor. Its coefficients are log-odds; exponentiate
+them to get odds ratios.
 
 **Mann-Whitney U test**: the non-parametric alternative to the independent
 t-test; compares ranks.
@@ -4487,16 +4502,22 @@ variable that affects both x and y.
 
 **Parameter**: a numerical characteristic of a population (mu, sigma, p).
 
+**Percentile**: the value below which a given percentage of the data falls. The
+90th percentile has 90% of values below it.
+
 **Poisson distribution**: the count of rare events in a fixed interval.
 
 **Population**: the entire group under study.
 
 **Power**: `1 - beta`, the probability of correctly rejecting a false null.
 
+**Precision**: how close repeated measurements are to each other, whether or not
+they are close to the truth. (See *accuracy*.)
+
 **Predictor / independent variable**: the input x in a model.
 
-**Probability**: a number between 0 and 1 expressing the likelihood of an event,
-defined as a long-run frequency.
+**Probability**: a number between 0 and 1 expressing the likelihood of an event.
+Read as a long-run frequency, or (in Bayesian work) as a degree of belief.
 
 **Proportion**: a count divided by its total.
 
@@ -4513,10 +4534,11 @@ comparisons.
 **Range**: `max - min`.
 
 **Regression to the mean**: the statistical phenomenon where extreme
-measurements tend to be followed by less extreme ones. Also applies to
-improvement after a deliberately bad first attempt.
+measurements tend to be followed by less extreme ones, because part of any
+extreme result is luck that does not repeat. It explains why the worst
+performers often "improve" with no intervention at all.
 
-**Relative risk**: the ratio of two risks. An A/B test's "lift".
+**Relative risk**: the ratio of two risks. An A/B test's relative "lift" is RR - 1.
 
 **Residual**: the difference between observed and predicted values.
 
@@ -4534,8 +4556,8 @@ samples. The basis of all inference.
 
 **Spread**: how dispersed the data is. (See *dispersion*.)
 
-**Standard deviation**: the square root of the variance; the average distance
-from the mean, in the data's own units.
+**Standard deviation**: the square root of the variance; roughly the typical
+distance from the mean, in the data's own units.
 
 **Standard error**: the SD of a statistic, not of the data:
 `SD / sqrt(n)`. Shrinks with the square root of n.

@@ -6,9 +6,8 @@
 ### 0.1 Statistics = Decision-Making Under Uncertainty
 
 Imagine a medicine that "works" for 8 out of 10 patients. Sounds great, right?
-But what if it works for 90 out of 100 people, and works for 9 out of 10 for a
-harmless sugar pill? Is the medicine doing anything, or did the patients get
-better by luck?
+But what if 8 out of 10 people who took a harmless sugar pill also got better?
+Is the medicine doing anything, or did the patients get better on their own?
 
 That question is statistics.
 

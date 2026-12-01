@@ -34,8 +34,8 @@ z for a raw value            = (x - mu) / sigma
 covariance                   = (1/(n-1)) SUM (xi - x-bar)(yi - y-bar)
 Pearson r                    = cov(x,y) / (s_x * s_y)
 r^2                          = (explained variation) / (total variation)
-r^2 for simple regression     = r^2
-adjusted r^2                 = 1 - (1 - r^2)(n-1)/(n-p-1)
+R^2 for simple regression     = r^2
+adjusted R^2                 = 1 - (1 - R^2)(n-1)/(n-p-1)
 regression slope (b1)        = cov(x,y) / var(x)
 regression intercept (b0)    = y-bar - b1 * x-bar
 line                         = y = b0 + b1*x + e
@@ -48,7 +48,7 @@ odds ratio                   = exp(coefficient)
 #### A.3 Probability
 
 ```text
-P(A)                         = number of favourable / total outcomes
+P(A), equally likely outcomes = number of favourable / total outcomes
 P(A or B)  disjoint          = P(A) + P(B)
 P(A or B)  overlapping        = P(A) + P(B) - P(A and B)
 P(not A)                     = 1 - P(A)
@@ -134,7 +134,7 @@ paired t          t = mean(d)/(s_d/sqrt(n))                      df = n-1
 ANOVA             F = (SS_between/(k-1)) / (SS_within/(N-k))     df = k-1, N-k
 chi-square        chi^2 = SUM (O-E)^2 / E                        df = (r-1)(c-1)
 correlation       t = r*sqrt((n-2)/(1-r^2))                       df = n-2
-critical z        = (observed - null) / (s/sqrt(n))   ~  N(0,1) for large n
+z statistic       z = (x-bar - mu0)/(s/sqrt(n))   ~  N(0,1) for large n
 
 expected count in a cell = (row total * column total) / grand total
 ```
@@ -176,7 +176,7 @@ log-loss (cross-entropy) = -SUM [y*log(p) + (1-y)*log(1-p)]
 | Binomial | Bin(n,p) | n, p | 0..n | np | np(1-p) | n independent yes/no trials | `stats.binom` |
 | Poisson | Poi(lambda) | lambda | 0,1,2,... | lambda | lambda | rare events per interval | `stats.poisson` |
 | Geometric | Geo(p) | p | 1,2,3,... | 1/p | (1-p)/p^2 | trials to first success | `stats.geom` |
-| Hypergeometric | Hyper(N,K,n) | N,K,n | 0..min(K,n) | nK/N | see below | sampling without replacement | `stats.hypergeom` |
+| Hypergeometric | Hyper(N,K,n) | N,K,n | max(0, n-N+K)..min(K,n) | nK/N | nK/N (1-K/N)(N-n)/(N-1) | sampling without replacement | `stats.hypergeom` |
 
 #### B.2 Continuous distributions at a glance
 
@@ -243,8 +243,8 @@ makes the error rate meaningful.
 
 | Measure | Value | Interpretation |
 |---|---|---|
-| Pearson r | 0.10 | negligible |
-| | 0.30 | moderate |
+| Pearson r (Cohen) | 0.10 | small |
+| | 0.30 | medium |
 | | 0.50 | large |
 | Cohen's d | 0.2 | small |
 | | 0.5 | medium |
@@ -278,7 +278,7 @@ s   = sqrt(59.83) = 7.74
 **Q2.** Salaries in a company: 45, 47, 50, 52, 55, 5000 (in thousands). Which is
 better for reporting the "typical" salary, the mean or the median?
 
-> **Median** (= 51). The mean is 874.9, which no employee earns. The outlier
+> **Median** (= 51). The mean is 874.8, which no employee earns. The outlier
 > destroys the mean. Always pair a centre with a spread: "median 51, IQR 6.5".
 
 **Q3.** Is it possible for the standard deviation to be negative?
@@ -315,10 +315,10 @@ changes the probabilities. (This is why the hypergeometric exists.)
 
 **Q8.** Is `P(A) * P(B) = P(A and B)` always true?
 
-> No. Only when A and B are **independent**. For a fair coin, P(H) * P(H) = 0.25
-> but P(two heads) = 0.25 by chance. That matches here, but the *reason* is
-> independence, not the formula always holding. In general, use
-> `P(A and B) = P(A) * P(A given B)`.
+> No. Only when A and B are **independent**. Two tosses of a fair coin are
+> independent, so P(two heads) = 0.5 * 0.5 = 0.25. But on one die,
+> P(even) * P(roll is 2) = 1/2 * 1/6 = 1/12, while P(even and 2) = 1/6.
+> In general, use `P(A and B) = P(A) * P(B given A)`.
 
 **Q9.** A test is 99% sensitive and 99% specific for a disease affecting 1% of
 people. A person tests positive. What is the probability they are sick?
@@ -353,7 +353,7 @@ probability of 0 calls in a minute?
 Poisson: P(X=0) = e^-4 * 4^0/0! = e^-4 = 0.0183   -> about 1.8%
 ```
 
-**Q12.** Dice are rolled 12 times. Which distribution, and what are E[X] and Var(X)?
+**Q12.** A die is rolled 12 times and X counts the sixes. Which distribution, and what are E[X] and Var(X)?
 
 > Binomial(n=12, p=1/6). E[X] = 12/6 = 2. Var[X] = 12 * (1/6) * (5/6) = 1.667.
 
@@ -368,9 +368,9 @@ sigma = sqrt(25) = 5
 **Q14.** Which is bigger, E[X] for a Poisson(3) or for a Poisson(8)? Why do their
 means and variances being equal matter?
 
-> E[X] = lambda, so 8 is bigger. The equality of mean and variance is not
-> accidental. It is the defining property that makes the Poisson the natural
-> model for rare, independent, constant-rate events.
+> E[X] = lambda, so 8 is bigger. Mean equal to variance is the Poisson's
+> signature, so it gives you a quick check: if your counts have a variance far
+> above their mean (overdispersion), a plain Poisson model is the wrong choice.
 
 #### C.4 Estimation and Testing
 
@@ -419,17 +419,18 @@ difference = 0.2 pp
 SE approx = sqrt(0.05*0.95/50000 + 0.052*0.948/50000) = 0.00139
 z = 0.002/0.00139 = 1.44   ->  p ~ 0.15.   NOT significant.
 ```
-This is a real lesson: with a large enough n you can detect tiny differences,
-and with a small n you can miss real ones. Always state the effect size and the CI.
+This is a real lesson: even 50,000 users per arm is not enough to reliably
+detect a 0.2 pp lift. Small effects need very large samples, so plan n with a
+power analysis before the test. Always state the effect size and the CI.
 
 #### C.5 Correlation and Regression
 
-**Q21.** A correlation of r = 0.85 between screen time and exam marks. Can you
+**Q21.** A correlation of r = -0.85 between screen time and exam marks. Can you
 conclude that screen time reduces marks?
 
 > **No.** Three reasons: correlation is not causation; there may be a confounder
 > (a student who sleeps badly might both scroll more and score lower); and it
-> could even be reverse causation. Also, r = 0.85 explains 72% of variance, not 85%.
+> could even be reverse causation. Also, r = -0.85 explains 72% of variance, not 85%.
 
 **Q22.** In a simple regression, y = 3 + 2x. What is the y-value when x = 5? What
 does the slope mean?
@@ -601,7 +602,8 @@ sits alone at the edge of the x range.
 predictors.
 
 **Logistic regression**: modelling the probability of a binary outcome using a
-sigmoid of the linear predictor. Returns odds ratios.
+sigmoid of the linear predictor. Its coefficients are log-odds; exponentiate
+them to get odds ratios.
 
 **Mann-Whitney U test**: the non-parametric alternative to the independent
 t-test; compares ranks.
@@ -648,16 +650,22 @@ variable that affects both x and y.
 
 **Parameter**: a numerical characteristic of a population (mu, sigma, p).
 
+**Percentile**: the value below which a given percentage of the data falls. The
+90th percentile has 90% of values below it.
+
 **Poisson distribution**: the count of rare events in a fixed interval.
 
 **Population**: the entire group under study.
 
 **Power**: `1 - beta`, the probability of correctly rejecting a false null.
 
+**Precision**: how close repeated measurements are to each other, whether or not
+they are close to the truth. (See *accuracy*.)
+
 **Predictor / independent variable**: the input x in a model.
 
-**Probability**: a number between 0 and 1 expressing the likelihood of an event,
-defined as a long-run frequency.
+**Probability**: a number between 0 and 1 expressing the likelihood of an event.
+Read as a long-run frequency, or (in Bayesian work) as a degree of belief.
 
 **Proportion**: a count divided by its total.
 
@@ -674,10 +682,11 @@ comparisons.
 **Range**: `max - min`.
 
 **Regression to the mean**: the statistical phenomenon where extreme
-measurements tend to be followed by less extreme ones. Also applies to
-improvement after a deliberately bad first attempt.
+measurements tend to be followed by less extreme ones, because part of any
+extreme result is luck that does not repeat. It explains why the worst
+performers often "improve" with no intervention at all.
 
-**Relative risk**: the ratio of two risks. An A/B test's "lift".
+**Relative risk**: the ratio of two risks. An A/B test's relative "lift" is RR - 1.
 
 **Residual**: the difference between observed and predicted values.
 
@@ -695,8 +704,8 @@ samples. The basis of all inference.
 
 **Spread**: how dispersed the data is. (See *dispersion*.)
 
-**Standard deviation**: the square root of the variance; the average distance
-from the mean, in the data's own units.
+**Standard deviation**: the square root of the variance; roughly the typical
+distance from the mean, in the data's own units.
 
 **Standard error**: the SD of a statistic, not of the data:
 `SD / sqrt(n)`. Shrinks with the square root of n.

@@ -15,9 +15,9 @@ Simple linear regression fits the best straight line through a cloud of points.
 
 > **In words:** The line is chosen to make the sum of the squared residuals as small as possible.
 
-You step on a scale each morning while dieting. You
-know that on average every extra kilo you carry costs about 0.5 extra
-kilograms per month of dieting. That is a regression line.
+A delivery app notices that each extra kilometre adds about 3 minutes to the
+delivery time, on average. That is a regression line: a straight-line summary
+of how one number moves with another.
 
 **The model:**
 
@@ -56,7 +56,7 @@ The line must keep the squared vertical gaps to the points as small as possible.
 Why square the errors?
 
 1. Squaring removes the sign. Without it, errors above and below the line cancel, and every line looks equally good.
-2. Squaring punishes large errors more. One wild miss ruins the fit, which is what you want.
+2. Squaring punishes large errors more, so the line works hard to avoid big misses. The flip side: one wild point can drag the whole line toward it (robust alternatives are in 7.3).
 
 Aiming at a dartboard: mean absolute error is your average distance from the bullseye. Mean squared error punishes one dart far from the centre more than a few darts slightly off. It is the standard choice because it is smooth and easy to optimise.
 
@@ -181,7 +181,7 @@ Plots worth checking:
 
 ![Two residual plots, one with even spread and one with a funnel showing variance growing with the fitted value](statistics-figures/homoscedastic-vs-funnel.svg)
 
-> **In words:** A funnel breaks the constant-variance assumption, so standard errors are too narrow and p-values too small.
+> **In words:** A funnel breaks the constant-variance assumption, so the usual standard errors and p-values are wrong, often too optimistic.
 
 A $20 error on a $20 purchase is not the same as a $20 error on a
 $20,000 house. Predicting a large number is naturally less precise in absolute
@@ -190,7 +190,8 @@ terms.
 The fix: use a **log transformation** on y, or use **heteroscedasticity-robust
 standard errors** (`statsmodels` `cov_type="HC3"`), or switch to quantile
 regression. Never ignore it if your residual-vs-fitted plot shows a funnel,
-because your confidence intervals will be too narrow.
+because your confidence intervals can no longer be trusted (they are often too
+narrow).
 
 **Leverage and influential points:**
 
@@ -254,7 +255,7 @@ Four ways a correlation can mislead:
 
 ![A triangle diagram where hot weather causes both ice-cream sales and drownings, producing a spurious correlation between the two](statistics-figures/confounding-ice-cream.svg)
 
-> **In words:** A lurking third variable can manufacture a perfect fake correlation.
+> **In words:** A lurking third variable can manufacture a strong fake correlation.
 
 Ice cream sales and drownings both rise in summer. The temperature causes both,
 and there is no link between ice cream and drowning.
@@ -263,21 +264,19 @@ and there is no link between ice cream and drowning.
 
 ```mermaid
 flowchart LR
-    A["Popularity"] -->|"causes"| B["more followers"]
-    B -->|"causes"| C["more content"]
-    C -->|"feedback"| A
-    A -.->|"equally consistent<br/>with the reverse"| D["more content<br/>causes more followers"]
-    N["Correlation alone cannot tell these apart.<br/>Only a randomised experiment can."]:::note
+    A["more inbound links"] -->|"story 1: causes"| B["more traffic"]
+    C["more traffic"] -->|"story 2: causes"| D["more inbound links"]
+    N["Both stories produce the same correlation.<br/>The data alone cannot tell them apart."]:::note
     style A fill:#dbeafe,stroke:#0969da
     style B fill:#dbeafe,stroke:#0969da
-    style C fill:#dbeafe,stroke:#0969da
+    style C fill:#fee2e2,stroke:#cf222e
     style D fill:#fee2e2,stroke:#cf222e
     classDef note font-size:11px,fill:#fff4e5,stroke:#bc4c00
 ```
 
 "Blogs with more links get more traffic" and "more traffic gets you more links"
-both look identical in the data. A/B tests or careful design are the only way to
-tell them apart.
+both look identical in the data. An experiment, or a careful study design (see
+the list below), is needed to tell them apart.
 
 3. Selection bias (Part 4.3, the returning airplanes).
 
@@ -325,12 +324,12 @@ House price:
   price = b0
         + b1 * area
         + b2 * bedrooms
-        + b3 * distance_to_c metro
+        + b3 * distance_to_metro
         + ...
 ```
 
 The challenge is that each coefficient means something only if the others are
-held constant. "Holding bedrooms and age constant, each extra square metre adds
+held constant. "Holding bedrooms and distance constant, each extra square metre adds
 b1." Coefficient interpretation in multiple regression is therefore harder and
 always conditional.
 
@@ -421,10 +420,11 @@ Overfitting works the same way. Too many parameters memorise training rows plus 
 Learning the noise looks like this:
 
 ```text
-   y = 3.1 x + 0.23 + random noise
+   true pattern:  y = 3.1 x + 0.23 + random noise
+   (illustrative numbers)
 
-   Fit 1:  y = 3.0 x + 0.2      R^2 = 0.90   -> good, generalises
-   Fit 2:  y = 7.5 x - 2.1      R^2 = 0.92   -> better on THIS data, WORSE on new data
+   Fit 1: straight line         train R^2 = 0.90   test R^2 = 0.89   -> generalises
+   Fit 2: degree-9 polynomial   train R^2 = 0.97   test R^2 = 0.71   -> learned the noise
 ```
 
 The remedies:
@@ -437,28 +437,31 @@ The remedies:
 | **Cross-validation** | estimate generalisation *before* touching the test set |
 | **Early stopping** | stop training when validation error starts rising |
 | **Dropout / batch norm** (deep learning) | the neural-network equivalents |
-| **Pruning / depth limits** (trees) | stop splitting too early |
+| **Pruning / depth limits** (trees) | stop splitting before the tree memorises single rows |
 | **Feature selection** | remove useless predictors |
 
 **Cross-validation in one picture:**
 
 ```mermaid
 flowchart TD
-    D["Data points"] --> F1["Fold 1: TEST block 2<br/>train on 1, 3, 4, 5"]
-    D --> F2["Fold 2: TEST block 3<br/>train on 1, 2, 4, 5"]
-    D --> F3["Fold 3: TEST block 4<br/>train on 1, 2, 3, 5"]
-    D --> F4["Fold 4: TEST block 5<br/>train on 1, 2, 3, 4"]
-    F1 --> AVG["Average the 4 scores<br/>= robust estimate of<br/>generalisation error"]
+    D["Data split into 5 blocks"] --> F1["Fold 1: TEST block 1<br/>train on 2, 3, 4, 5"]
+    D --> F2["Fold 2: TEST block 2<br/>train on 1, 3, 4, 5"]
+    D --> F3["Fold 3: TEST block 3<br/>train on 1, 2, 4, 5"]
+    D --> F4["Fold 4: TEST block 4<br/>train on 1, 2, 3, 5"]
+    D --> F5["Fold 5: TEST block 5<br/>train on 1, 2, 3, 4"]
+    F1 --> AVG["Average the 5 scores<br/>= robust estimate of<br/>generalisation error"]
     F2 --> AVG
     F3 --> AVG
     F4 --> AVG
-    AVG --> NOTE["Every point was tested exactly once.<br/>No data is wasted on training."]:::note
+    F5 --> AVG
+    AVG --> NOTE["Every point is tested exactly once,<br/>and helps train the other four folds."]:::note
     classDef note font-size:11px,fill:#f6f8fa,stroke:#d0d7de
     style D fill:#f6e8ff,stroke:#8250df,stroke-width:2px
     style F1 fill:#dbeafe,stroke:#0969da
     style F2 fill:#dbeafe,stroke:#0969da
     style F3 fill:#dbeafe,stroke:#0969da
     style F4 fill:#dbeafe,stroke:#0969da
+    style F5 fill:#dbeafe,stroke:#0969da
     style AVG fill:#dcfce7,stroke:#1a7f37,stroke-width:2px
 ```
 

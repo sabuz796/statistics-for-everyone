@@ -90,7 +90,7 @@ assumptions *do* hold. That is the trade-off, robustness for power.
 
 ```text
   Values:            12   5000   15    9000   13
-  Their ranks:        3      4    2      5    1
+  Their ranks:        1      4    3      5    2
   ---------------------- the whole test works on this row only
 ```
 
@@ -148,7 +148,7 @@ rng = np.random.default_rng(7)
 a = np.array([12, 15, 14, 13, 900, 14, 12, 13, 15, 14])
 b = np.array([20, 22, 21, 19, 23, 21, 20, 22, 21, 23])
 
-# --- parametric (misleading here: two "outliers" dominate the means) ---
+# --- parametric (misleading here: one outlier, 900, dominates the mean of a) ---
 print("t-test   :", stats.ttest_ind(a, b, equal_var=False))
 
 # --- non-parametric (only ranks matter) ---
@@ -168,9 +168,9 @@ print("Kruskal  :", stats.kruskal(g1, g2, g3))
 f1 = rng.normal(10, 1, 20); f2 = rng.normal(11, 1, 20); f3 = rng.normal(12, 1, 20)
 print("Friedman :", stats.friedmanchisquare(f1, f2, f3))
 
-# the ultra-safe sign test -- assumes literally nothing
+# the ultra-safe sign test -- only counts how many values went down
 d = after - before
-print("sign test:", stats.binomtest((d > 0).sum(), len(d), 0.5, alternative="greater").pvalue)
+print("sign test:", stats.binomtest((d < 0).sum(), len(d), 0.5, alternative="greater").pvalue)  # 0.0078
 ```
 
 **Which one to reach for, quickly:**
@@ -220,8 +220,8 @@ sims = np.array([(lambda q: q[:n].mean() - q[n:].mean())(rng.permutation(pool))
                  for _ in range(10000)])
 p_perm = (np.abs(sims) >= abs(obs)).mean()
 print(f"observed gap = {obs:.2f}, permutation p = {p_perm:.4f}")
-print("t-test p     =", round(float(stats.ttest_ind(a, b, equal_var=False).pvalue), 4))
-print("Mann-Whitney =", round(float(stats.mannwhitneyu(a, b, alternative='two-sided').pvalue), 4))
+print(f"t-test p     = {stats.ttest_ind(a, b, equal_var=False).pvalue:.2g}")
+print(f"Mann-Whitney = {stats.mannwhitneyu(a, b, alternative='two-sided').pvalue:.2g}")
 ```
 
 ---
@@ -240,8 +240,8 @@ formal vocabulary for it.
 
 > **In words:** The mean has a breakdown point of 0%; the median has 50%. That is the formal reason the median survives outliers.
 
-**The intuition is exactly the "mean vs the CEO salary" story from Part 1,
-now written down as a number.** A 50% breakdown point means the median can
+**The intuition is exactly the salary story from Part 1 (one salary of 2000
+thousand dragged the mean to 430), now written down as a number.** A 50% breakdown point means the median can
 absorb an astonishing amount of corruption.
 
 #### The robust toolkit
@@ -251,9 +251,9 @@ absorb an astonishing amount of corruption.
 | mean | **median** | 50% | the champion |
 | mean | **trimmed mean** (10% trimmed) | ~10% | a compromise: keeps some efficiency, gains robustness |
 | SD | **MAD** (median absolute deviation) | 50% | like the SD, but for the median |
-| SD | **IQR / IQRN** | 50% | Q3 - Q1, scaled by 1.349 for normality |
-| min/max | **5th and 95th percentile** |, | for display |
-| straight least squares | **robust regression** (Huber, RANSAC) |, | for modelling, see 7.6 |
+| SD | **IQR / IQRN** | 25% | Q3 - Q1, scaled by 1.349 for normality |
+| min/max | **5th and 95th percentile** | 5% | for display |
+| straight least squares | **robust regression** (Huber, RANSAC) | varies | for modelling (`sklearn.linear_model.HuberRegressor`) |
 
 **MAD, Median Absolute Deviation:**
 
@@ -365,16 +365,18 @@ The difference between RR and OR, which is the single most important thing here:
              odds: 1.01% -> 2.04%   OR = 2.02   "odds roughly doubled"
 
   risk:     50%  ->  60%       RR = 1.2   "risk rose 20%"
-             odds: 50%  ->  60%     OR = 1.5   "odds rose 50% !"
+             odds: 1.0  ->  1.5     OR = 1.5   "odds rose 50% !"
 
              ^ the 50% case is why "odds" and "risk" are not
-               interchangeable, and why oversampling can distort ORs.
+               interchangeable. (Odds are p/(1-p): 0.5/0.5 = 1.0, 0.6/0.4 = 1.5.)
 ```
 
 **Rule of thumb:** if you can compute the risk directly (a cohort or randomised
 design, that is an A/B test), **report the relative risk**. Odds ratios are needed
-only when you cannot follow people over time, which is what a case-control
-design forces on you.
+when you pick people *by their outcome*, as a case-control study does (say, 100
+churners and 100 non-churners). That sampling distorts the risks and the RR, but
+the OR comes out the same as in the full population, which is why case-control
+studies report it.
 
 **Absolute risk, the number to actually tell a decision-maker:**
 
@@ -387,7 +389,7 @@ design forces on you.
   Suppose a treatment reduces the risk of a complication from 10% to 9%.
     RR   = 0.9          -> "a 10% relative reduction"
     ARR  = 0.01         -> "an absolute reduction of 1 percentage point"
-    NNT  = 1/0.01 = 100 -> "you must treat 100 patients to save ONE life"
+    NNT  = 1/0.01 = 100 -> "you must treat 100 patients to prevent ONE complication"
 
   The NNT is the number a hospital, a manager or a government actually cares
   about. It is honest, absolute, and free of framing tricks.
@@ -547,7 +549,7 @@ behind confidence intervals) require stationarity. The standard fix is to
 
 ```text
   level:   100, 103, 101, 108, 112
-  diff:      ,  +3,  -2,  +7,  +4      <- the trend is gone
+  diff:      -,  +3,  -2,  +7,  +4     <- the trend is gone
 ```
 
 #### Autocorrelation (ACF), "does today predict tomorrow?"
@@ -569,7 +571,7 @@ lag 7, there is a **weekly** pattern, a strong clue about your business.
 
 ```text
   spike at lag 7   -> weekly (daily data)
-  spike at lag 12  -> monthly (daily data)
+  spike at lag 12  -> yearly (monthly data)
   spike at lag 24  -> daily (hourly data), or 2 years (monthly data)
   slow decay       -> trend / non-stationary
   oscillating      -> seasonality
@@ -657,26 +659,30 @@ distribution" problems. Learn it and you can analyse almost anything.
 **simulate** it by resampling.
 
 ```text
-  The population
+  Your ONE sample of n values (not the population)
   |  o o o o o o o o o o o o o o o o o o o o o o o o o o o o o |
   |  ^ ^  ^   ^  ^   ^ ^  ^  ^  ^   ^ ^  ^   ^  ^  ^  ^  ^  ^   |
   +----------------------------------------------------------------->
 
-  Step 1: DRAW a sample of n items WITH replacement
+  Step 1: DRAW n values from your sample WITH replacement
+          (some values appear twice, some not at all)
   Step 2: compute the statistic (e.g. the mean)
-  Step 3: put the items back, and REPEAT B times
+  Step 3: REPEAT B times
 
   Step 4: the distribution of those B means IS the bootstrap
           sampling distribution. Its spread is your standard error.
 ```
 
-Think of it this way: you cannot read every card in the deck, so you shuffle, deal
-`n` cards, note the total, put them back, shuffle again, deal again, a thousand
-times. The pattern of totals tells you how uncertain your first estimate was.
+Think of it this way: you only have one hand of `n` cards, not the whole deck.
+Write each card on a slip, put the slips in a hat, draw `n` slips with
+replacement, note the total, and repeat a thousand times. How much those totals
+wobble tells you how uncertain your one real hand is.
 
 Why it works: the empirical distribution of your data is your best estimate
 of the population, so resampling from it approximates drawing from the
-population. It makes no normality assumption at all.
+population. It makes no normality assumption. It does still assume the rows are
+independent and the sample is representative, and it struggles with very small
+samples or extreme statistics like the maximum.
 
 ```python
 import numpy as np
@@ -694,14 +700,15 @@ lo, hi = np.percentile(boot_means, [2.5, 97.5])
 print(f"mean          = {x.mean():.3f}")
 print(f"bootstrap 95% CI = ({lo:.3f}, {hi:.3f})")
 
-# the naive approach assumes normality -- badly biased here
+# the textbook CI leans on the CLT; with n = 500 it lands close to the bootstrap,
+# but for small skewed samples the two can disagree a lot
 from scipy import stats
 se_naive = x.std(ddof=1) / np.sqrt(len(x))
 print(f"naive (normal) CI = ({x.mean()-1.96*se_naive:.3f}, {x.mean()+1.96*se_naive:.3f})")
 
 # --- bootstrap the DIFFERENCE between two groups (the A/B test) -----------
 a = rng.lognormal(10, 1.0, 300)
-b = rng.lognormal(10.2, 1.0, 300)      # b is genuinely ~2% higher
+b = rng.lognormal(10.2, 1.0, 300)      # b's true mean is ~22% higher (e^0.2)
 
 obs_diff = b.mean() - a.mean()
 boot_diff = np.array([rng.choice(b, len(b), replace=True).mean()
@@ -715,7 +722,8 @@ print("significant?" , "YES" if lo > 0 else "NO -- CI includes zero")
 
 **Bootstrap rule of thumb:** you need roughly `B >= 1000` to `10000` resamples
 for a stable 95% interval. The bootstrap is a **computational** method, so it is
-slow for big data, but it requires no assumptions, which is a very good trade.
+slow for big data, but it needs far fewer assumptions than a formula, which is
+usually a very good trade.
 
 #### Step 1, Load and inspect
 
@@ -800,7 +808,7 @@ u, p = stats.mannwhitneyu(churned, retained, alternative="two-sided")
 print(f"Mann-Whitney p = {p:.3g}  "
       f"medians: churned {churned.median():.2f} vs retained {retained.median():.2f}")
 
-# tenure is roughly normal-ish -> Welch t-test, and we report its CI
+# tenure is not skewed and n is large -> Welch t-test is fine, and we report its CI
 res = stats.ttest_ind(df.loc[df.churn==1,"tenure"], df.loc[df.churn==0,"tenure"],
                       equal_var=False)
 d = df.loc[df.churn==1,"tenure"].mean() - df.loc[df.churn==0,"tenure"].mean()
@@ -920,13 +928,14 @@ data science.
    was not. I checked the assumptions rather than assuming them."
 4. "I reported **effect sizes and confidence intervals**, alongside p-values."
 5. "I reported the **baseline rate** next to every relative measure."
-6. "I fit a model, then **checked its assumptions** (residuals, VIF, influence)
-   and validated it on **held-out data** with a **stratified split**.
-7. "I compared it to a **naive baseline**. If the model cannot beat 'most
+6. "I validated the model on **held-out data** with a **stratified split**, and
+   before trusting individual coefficients I would check VIF and influential
+   points."
+7. "I would compare it to a **naive baseline**. If the model cannot beat 'most
    customers do not churn', it is not worth shipping."
 8. "I am careful about **causal claims**: this is observational data, so I
    would propose an **A/B test** to confirm the campaign actually reduces churn."
-9. "I know the **limitations**: selection bias in who was surveyed, no
+9. "I know the **limitations**: selection bias in which customers are in the data, no
    information on unobserved confounders such as income or competitor offers,
    and drift over time."
 

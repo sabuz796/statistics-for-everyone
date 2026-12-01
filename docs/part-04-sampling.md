@@ -179,8 +179,9 @@ they look different?*
   Missing Completely At Random (MCAR)  -> data vanishes for no reason related
                                           to anything. Rare in practice.
   Missing At Random (MAR)              -> missingness depends on other
-                                          OBSERVED variables. Usually fine to
-                                          drop or impute carefully.
+                                          OBSERVED variables. Dropping rows can
+                                          bias results; impute using those
+                                          variables (e.g. multiple imputation).
   Missing Not At Random (MNAR)         -> missingness depends on the value
                                           itself. e.g. rich people do not
                                           report income.  -> BIASED
@@ -334,7 +335,7 @@ print("sample var (n-1):", round(float(x.var(ddof=1)), 2))  # a touch larger
 
 **A confidence interval is a range of plausible values for the true parameter.**
 
-**The 95% confidence interval, two equivalent forms:**
+**The 95% confidence interval, two versions:**
 
 ```text
   (1)  x-bar  +/-  1.96 * (s / sqrt(n))                  (large n, z)
@@ -399,7 +400,7 @@ Why 95% and not 99%? Because 95% gives a *useful* precision at a *reasonable*
 error rate. There is nothing magic about 0.95; it is a convention that balances
 precision against the risk of a false conclusion.
 
-#### Confident intervals for other quantities
+#### Confidence intervals for other quantities
 
 ```text
   Proportion (p-hat):   p-hat  +/-  z * sqrt( p-hat(1-p-hat)/n )
@@ -410,7 +411,7 @@ precision against the risk of a false conclusion.
 
 **Proportion CI note:** a **Wald interval** (`p +/- 1.96*SE`) performs badly for
 small n or p near 0 or 1. Use the **Wilson score interval** instead
-(`statsmodels.proportion_confint(..., method="wilson")`). This is a real,
+(`statsmodels.stats.proportion.proportion_confint(..., method="wilson")`). This is a real,
 practical gotcha: for a dataset with 3 successes out of 20, the Wald interval
 can even extend below 0, which is impossible.
 

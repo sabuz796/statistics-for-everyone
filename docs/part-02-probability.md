@@ -7,9 +7,9 @@
 
 ### 2.1 The Three Axioms (the rules everything must obey)
 
-Start from a single definition and everything else follows.
+Three rules, and everything else follows from them.
 
-What probability means:
+One common way to read a probability, as a long-run share:
 
 ```text
              number of times the outcome occurred
@@ -282,13 +282,13 @@ In words: prior times likelihood, divided by total chance of seeing this evidenc
 
 ```text
 A disease affects 1 in 1000 people.              P(D)      = 0.001
-A test is 99% accurate:                          P(+|D)    = 0.99
+It catches 99% of real cases (sensitivity):      P(+|D)    = 0.99
 It also flags 5% of healthy people (false alarms) P(+|notD) = 0.05
 
 Q: A person tests positive. What is P(disease | positive)?
 ```
 
-First guess many people make: 99%, because the test is 99% right. That guess is wrong. It ignores how rare the disease is.
+First guess many people make: 99%, because the test catches 99% of cases. That guess is wrong. It ignores how rare the disease is.
 
 Count it out with 100,000 people:
 
@@ -304,8 +304,8 @@ Count it out with 100,000 people:
 P(D | +) = 99 / 5094 = 0.0194 = about 2%
 ```
 
-Despite a 99%-accurate test, a positive result means only about a **2% chance of
-disease**. The disease is so rare that the 5% false-alarm rate generates a *flood*
+Even though the test catches 99% of real cases, a positive result means only
+about a **2% chance of disease**. The disease is so rare that the 5% false-alarm rate generates a *flood*
 of false positives next to the few real cases.
 
 A needle in a haystack, with a detector that also beeps on some straw. When straw is huge and needles are few, most beeps are straw.
@@ -318,10 +318,10 @@ why fraud detection needs such careful threshold design.
 - The **Naive Bayes classifier** assumes features are conditionally independent
   given the class. Surprisingly strong for text classification and spam
   detection, even though the assumption is almost always false in practice.
-- **Bayesian A/B testing** is the correct way to decide between two variants
-  *without* repeatedly peeking and stopping when the result looks good.
-- **Markov-chain Monte Carlo**, used in Bayesian stats and modern generative
-  models, is built entirely on this formula.
+- **Bayesian A/B testing** reports "the probability that B beats A" directly,
+  which many teams find easier to act on. It does not make peeking free; see 5.9.
+- **Markov-chain Monte Carlo** is the workhorse for fitting Bayesian models: it
+  draws samples from the posterior that this formula defines.
 - **Posterior distributions** in Bayesian modelling: your belief before seeing
   data (prior), updated by the data, giving your belief after (posterior).
 
@@ -366,7 +366,7 @@ Mutually exclusive versus independent, a very common confusion:
 Mutually exclusive: the two CANNOT both happen.
 Independent:        knowing one tells you NOTHING about the other.
 
-Can two events be both? Only if P(A and B) = 0.
+Can two events be both? Only if one of them has probability 0.
   Mutually exclusive and P(A)>0 and P(B)>0  ->  NOT independent.
 ```
 
@@ -401,8 +401,9 @@ flowchart LR
 
 | Mistake | Truth |
 |---|---|
-| "A 1% chance event happens every 100 tries" | No, random events have long gaps. This is the **gambler's fallacy**. |
-| "Two 50% events are more likely together than separately" | No. Independence means P(both) = 0.5 x 0.5 = 0.25. |
+| "A 1% chance event happens once every 100 tries" | Only on average. It can happen twice in a row, or not at all in 300 tries (about a 5% chance). |
+| "After five heads, tails is due" | No. A fair coin has no memory. This is the **gambler's fallacy**. |
+| "Two 50% events are more likely together than separately" | No. If they are independent, P(both) = 0.5 x 0.5 = 0.25. |
 | "P-value = probability the null hypothesis is true" | **No.** See Part 5. |
 | "High correlation proves causation" | **No.** See 6.6. |
 | "If the test is 99% accurate, a positive means 99%" | **No.** Base-rate fallacy, see 2.5. |

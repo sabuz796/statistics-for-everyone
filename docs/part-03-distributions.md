@@ -248,8 +248,7 @@ Z = (X - mu) / sigma        ~  Normal(0, 1)
 
 > **In words:** About 68% of data lies within 1 sigma, 95% within 2, and 99.7% within 3.
 
-Example: scores follow `N(70, 10^2)`. Chance above 85? Scores of
-above 85?
+Example: scores follow `N(70, 10^2)`. What is the chance of a score above 85?
 
 ```text
 z = (85 - 70)/10 = 1.5
@@ -329,9 +328,10 @@ E[X] = a/(a+b)      Var(X) = ab / [ (a+b)^2 (a+b+1) ]
 **What it models:** an *unknown probability*. a and b encode how much you
 believe success is and how confident you are.
 
-Think of it this way: before seeing any data, you might guess a coin is fair, that is,
-uniform on [0, 1] = `Beta(1, 1)`. After 7 heads and 3 tails, your updated
-belief about the coin's bias is `Beta(8, 4)`, tightly centred near 0.7. This is
+Think of it this way: before seeing any data, you might have no idea what the
+coin's bias is, so every value from 0 to 1 is equally plausible. That flat belief
+is `Beta(1, 1)`. After 7 heads and 3 tails, your updated belief is `Beta(8, 4)`:
+centred near 0.67, but still wide (SD about 0.13) because 10 tosses is not much. This is
 exactly the machinery behind **Bayesian A/B testing** and behind the sampling
 distributions used in bandits and Bayesian optimisation.
 
@@ -364,32 +364,29 @@ They are two views of the same underlying process.
 ```mermaid
 flowchart TD
     S{"Is the outcome<br/>a COUNT?"}
-    S -->|Yes| T{"A fixed number<br/>of trials?"}
-    S -->|No| C{"Is it a rate<br/>per unit time?"}
-    S -->|No| W{"Is it a<br/>WAITING TIME?"}
-    S -->|No| U{"An unknown probability<br/>on 0 to 1?"}
-    S -->|No| N{"Roughly bell-shaped<br/>and symmetric?"}
-    T -->|Yes| I{"Trials independent,<br/>same p?"}
-    T -->|No| HY["HYPERGEOMETRIC<br/>sampling without replacement"]
-    I -->|Yes| BI["BINOMIAL"]
-    I -->|"p tiny, n large"| PO["POISSON (approx.)"]
-    C -->|Yes| PO2["POISSON"]
+    S -->|Yes| T{"Successes out of a<br/>fixed number of trials?"}
+    S -->|No| W{"Is it a WAITING TIME<br/>until an event?"}
+    T -->|Yes| R{"Drawing without replacement<br/>from a small population?"}
+    R -->|Yes| HY["HYPERGEOMETRIC"]
+    R -->|No| BI["BINOMIAL<br/>(p tiny, n large: Poisson approx.)"]
+    T -->|No| K{"Events in a fixed time<br/>or space, no upper limit?"}
+    K -->|Yes| PO["POISSON"]
+    K -->|"No: trials until<br/>the first success"| GE["GEOMETRIC"]
     W -->|Yes| EX["EXPONENTIAL"]
+    W -->|No| U{"A probability or share<br/>between 0 and 1?"}
     U -->|Yes| BE["BETA"]
+    U -->|No| N{"Roughly bell-shaped<br/>and symmetric?"}
     N -->|Yes| NO["NORMAL"]
-    N -->|No| H{"Check the histogram"}
-    H --> G["right-skewed, non-negative<br/>-> LOG-NORMAL or GAMMA"]
-    H --> BO["bounded on 0 to 1 -> BETA"]
+    N -->|"No: right-skewed,<br/>non-negative"| G["LOG-NORMAL or GAMMA"]
     style S fill:#f6e8ff,stroke:#8250df,stroke-width:2px
     style BI fill:#dbeafe,stroke:#0969da,stroke-width:2px
     style PO fill:#dbeafe,stroke:#0969da
-    style PO2 fill:#dbeafe,stroke:#0969da
+    style GE fill:#dbeafe,stroke:#0969da
     style EX fill:#dbeafe,stroke:#0969da
     style BE fill:#dbeafe,stroke:#0969da
     style NO fill:#dbeafe,stroke:#0969da
     style HY fill:#dcfce7,stroke:#1a7f37
     style G fill:#fff4e5,stroke:#bc4c00
-    style BO fill:#fff4e5,stroke:#bc4c00
 ```
 
 ```python
