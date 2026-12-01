@@ -12,7 +12,7 @@
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikit-learn&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-**8 parts + 5 appendices · 45 runnable Python examples · Beginner → Confident**
+**8 parts + 5 appendices · 50 runnable Python examples · Beginner → Confident**
 
 **This book is free, open source, and ad-free forever. No account, no tracking, no paywall.**
 If it helps you, give the repository a ⭐ so more students find it.
@@ -92,7 +92,7 @@ then work through Parts 0–7 in order and finish with the [Closing](docs/closin
 ## Run the code
 
 Every Python block in this book is self-contained (or clearly marked as continuing an earlier
-block). **All 45 examples run in CI; inline comments show the expected values.**
+block). **All 50 examples run in CI; inline comments show the expected values.**
 
 ```bash
 # 1. Get the book

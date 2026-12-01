@@ -866,25 +866,9 @@ print(new.assign(p_churn=new_pred.round(4)))
 
 The held-out AUC is about 0.73. AUC is the chance the model ranks a churner above a non-churner: 0.5 is a coin flip, 1.0 is perfect. The confusion matrix at 0.5 shows the trade-off: 144 churners caught, 278 missed, and 100 false alarms. Lower the threshold if a missed churner costs more than a wasted offer.
 
-**Why log-odds?** The outcome is binary, so the model predicts a **probability**,
-which must sit between 0 and 1. A straight line has no such guarantee; the
-logistic (sigmoid) function guarantees it:
-
-![Logistic curve squashing any real number into the probability range zero to one, crossing 0.5 at a linear predictor of zero](statistics-figures/logistic-sigmoid.svg)
-
-> **In words:** The sigmoid keeps every predicted probability inside [0, 1], which a
-> straight line cannot.
-
-**Reading an odds ratio:**
-
-```text
-  OR = 2.0  ->  double the ODDS of churning (not "double the probability")
-  OR = 0.6  ->  40% lower odds
-  A logistic coefficient of 0.7 -> exp(0.7) = 2.01, so ~2x the odds
-```
-
-The classic confusion: odds and probability differ (Part 7.4). An OR of 2
-does **not** mean "chance doubled" unless the baseline risk is small.
+To read the odds-ratio column: `exp(coef)` is how much the **odds** of churning
+multiply per unit of that predictor, holding the others fixed. Why log-odds, and
+why odds are not probabilities, is in 6.9.
 
 **Tree models are usually better for this task.** Churn is tabular, and
 random forests / gradient boosting handle non-linearity and interactions
