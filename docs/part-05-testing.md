@@ -1,9 +1,11 @@
 > ⚠️ **Generated file — do not edit here.** Edit `basic-statistics.md` at the
 > repo root instead, then run `python3 split.py`.
 
-## 🧪 PART 5, Hypothesis Testing
+## 🧪 PART 5: Hypothesis Testing
 
 *How to make a defensible decision with real-world data.*
+
+By the end of this part you can plan an A/B test's sample size, pick the right test for your data, read a p-value without the usual myths, and spot the habits (peeking, testing everything) that fill reports with false wins.
 
 ### 5.1 The Core Logic
 
@@ -18,6 +20,17 @@ Two explanations:
 
 A test picks between the two while keeping mistakes in check.
 
+Which one wins depends on how many people you watched. With the binomial from
+Part 3, if the true rate is still 60%:
+
+```text
+  65% of 20 users    (13 or more clicks):    happens 42% of the time by luck
+  65% of 2,000 users (1,300 or more clicks): happens 0.0002% of the time
+```
+
+Same 65%. With 20 users it means almost nothing. With 2,000 it is hard to
+explain away.
+
 > The trick: assume the opposite of your hope (the null), then ask "if the null were true, how surprising is my data?" Very surprising means reject the null.
 
 This looks like proof by contradiction, but it is not. You never prove the null false. You only find the data unlikely under it, or fail to.
@@ -29,7 +42,7 @@ This looks like proof by contradiction, but it is not. You never prove the null 
 ```text
    H0 (null hypothesis)      the default, "no effect", "no difference"
                              usually states mu = some value, or a difference = 0
-                             ** you must be able to survive being wrong about H0 **
+                             the claim you keep unless the data push hard against it
 
    H1 / HA (alternative)      what you suspect / hope for
                              mu > value,  mu < value,  or  mu != value
@@ -44,6 +57,8 @@ This looks like proof by contradiction, but it is not. You never prove the null 
 Write the null first. It is the boring default. The new claim must earn its place.
 
 Common slip: writing `H0: mu != 5`. The null carries the equals sign, the alternative carries the inequality.
+
+Choose one-sided or two-sided *before* you see the data. Switching to one-sided after a near miss halves your p-value, and that is a quiet form of cheating. When in doubt, use two-sided.
 
 #### Significance level and the two errors
 
@@ -82,9 +97,31 @@ Power analysis (choosing n):
 - If your experiment is underpowered, a non-significant result tells you almost
   nothing. It does not prove "no effect".
 
+#### Power analysis: how many users do I need?
+
+Do this before the test, not after. statsmodels solves it in one line:
+
+```python
+from statsmodels.stats.power import TTestIndPower, NormalIndPower
+from statsmodels.stats.proportion import proportion_effectsize
+
+# comparing means: medium effect (d = 0.5), 80% power, alpha 0.05
+n = TTestIndPower().solve_power(effect_size=0.5, power=0.8, alpha=0.05)
+print(round(n))          # 64 per group
+
+# an A/B test on conversion: can we detect 10% -> 11%?
+h = proportion_effectsize(0.11, 0.10)
+n = NormalIndPower().solve_power(effect_size=h, power=0.8, alpha=0.05)
+print(round(n))          # 14744 per arm
+```
+
+A one-point lift on a 10% base needs almost 15,000 users in *each* arm. If your
+site gets 2,000 visitors a week, the test needs months, or a bigger change to
+test. Knowing that before launch saves a lot of wasted experiments.
+
 ---
 
-### 5.3 The p-value, Explained Properly
+### 5.3 The p-value: Explained Properly
 
 The p-value is the chance of data this extreme or more, assuming the null is true.
 
@@ -108,6 +145,32 @@ The p-value is the chance of data this extreme or more, assuming the null is tru
 
 That is very unlikely if the coin were fair. So we reject fairness.
 
+In scipy the whole test is one line: `stats.binomtest(40, 50, 0.5).pvalue`
+gives 0.000024.
+
+#### When nothing is going on: the A/A test
+
+What do p-values look like when the null really is true? Run 10,000 fake
+experiments where both groups come from the same population:
+
+```python
+import numpy as np
+from scipy import stats
+
+rng = np.random.default_rng(8)
+a = rng.normal(0, 1, size=(10_000, 50))     # 10,000 experiments, 50 per group
+b = rng.normal(0, 1, size=(10_000, 50))     # same population: no real effect
+p = stats.ttest_ind(a, b, axis=1).pvalue
+
+print((p < 0.05).mean())                    # 0.052 -> about 5% "significant"
+print(np.histogram(p, bins=5, range=(0, 1))[0])   # roughly equal counts: flat
+```
+
+With no real effect, p-values are spread evenly between 0 and 1. About 5% land
+below 0.05 by pure luck. That 5% is alpha, made visible. Companies run A/A tests
+like this on their own experiment platform to check it is not broken: if far
+more than 5% come out "significant", something in the pipeline is wrong.
+
 #### The four biggest p-value misconceptions
 
 | Wrong statement | Why it is wrong |
@@ -122,8 +185,9 @@ That is very unlikely if the coin were fair. So we reject fairness.
 > *"Assuming the null is true and the model assumptions hold, data this
 > extreme would occur 3% of the time. This is evidence against the null."*
 
-**Report the p-value honestly:** `p < 0.001` is better than `p = 0.000`, which
-is better than `p < 0.05`. Rounding a p-value to 0 or 1 is bad practice.
+**Report the p-value honestly:** give the actual value, like `p = 0.031`, not
+just `p < 0.05`. For very small values write `p < 0.001`. Never write
+`p = 0.000`: a p-value is never exactly zero.
 
 **Multiple comparisons inflate false positives.** With 20 independent tests at
 the 0.05 level, you expect **1 false positive by pure chance**, even when nothing
@@ -198,9 +262,13 @@ different from 75?
 
 ```text
   78 is not significantly different from 75.
-  (With n = 25 the test is not very sensitive. Notice the CI approach in Part 4
-   gives the same answer and is often easier to interpret.)
+  (With n = 25 the test is not very sensitive.)
 ```
+
+The CI from Part 4 tells the same story and more. With t = 2.064 for df = 24,
+the 95% CI is 78 +/- 2.064 x 2 = (73.9, 82.1). It contains 75, so the test
+cannot reject. It also shows the true mean could be anywhere from about 74 to 82.
+A test gives yes or no. An interval gives the range.
 
 ```python
 from scipy import stats
@@ -269,7 +337,15 @@ welch_df = (a.var(ddof=1)/na + b.var(ddof=1)/nb)**2 / (
     (a.var(ddof=1)/na)**2/(na-1) + (b.var(ddof=1)/nb)**2/(nb-1))
 crit = stats.t.ppf(0.975, df=welch_df)
 print(f"difference = {diff:.2f}  95% CI = ({diff-crit*se:.2f}, {diff+crit*se:.2f})")
+
+# effect size: Cohen's d = difference in SD units, so it is comparable across studies
+s_pooled = np.sqrt((a.var(ddof=1) + b.var(ddof=1)) / 2)
+print(f"Cohen's d = {diff / s_pooled:.2f}")     # -0.20 -> a small effect
 ```
+
+Cohen's d answers "how big?" in standard-deviation units: about 0.2 is small,
+0.5 medium, 0.8 large. A significant p-value with d = 0.05 is a real but tiny
+difference. Report both.
 
 **Paired t-test** is for **matched/repeated** measurements, where the two
 samples are not independent:
@@ -292,8 +368,17 @@ from scipy import stats
 before = np.array([200, 210, 190, 220, 205, 198])
 after  = np.array([190, 195, 180, 200, 195, 185])
 t, p = stats.ttest_rel(after, before)   # paired
-print(t, p)                              # likely very significant
+print(round(t, 2), round(p, 4))          # -7.96 0.0005
+
+# the same numbers, wrongly treated as two unrelated groups
+t, p = stats.ttest_ind(after, before)
+print(round(t, 2), round(p, 4))          # -2.5 0.0315
 ```
+
+Same twelve numbers, a p-value 60 times smaller when you respect the pairing.
+The people differ a lot from each other (190 to 220), but each one dropped by
+10 to 20. The paired test looks only at those drops, so the person-to-person
+noise disappears.
 
 ---
 
@@ -332,7 +417,7 @@ from scipy import stats
 
 obs = np.array([[120, 380], [95, 405]])
 chi2, p, dof, expected = stats.chi2_contingency(obs, correction=False)
-print(f"chi2={chi2:.3f}  p={p:.4f}  dof={dof}")
+print(f"chi2={chi2:.3f}  p={p:.4f}  dof={dof}")   # p = 0.0543: just misses 0.05
 print("expected counts:\n", expected)
 
 # 2x2 convenience: the chi-square is equivalent to a proportion z-test
@@ -344,6 +429,33 @@ print(proportions_ztest([count, 95], [n1, n2]))
 **A/B test takeaway:** when you compare two proportions in an A/B test, the
 chi-square test on a 2x2 table is the standard approach. Report the p-value
 **and** the lift with a confidence interval, rather than the word "significant".
+
+One scipy detail: for a 2x2 table `chi2_contingency` applies Yates' correction
+by default, which makes the test more cautious (p = 0.065 here instead of
+0.054). The examples pass `correction=False` so the answer matches the
+two-proportion z-test. Either is defensible. Just know which one you ran.
+
+#### Goodness of fit: did the split come out as planned?
+
+The same chi-square idea checks one categorical column against the shares you
+expected. Its most useful job in data science: before reading any A/B result,
+check that the traffic split actually came out 50/50. A broken split is called a
+**sample ratio mismatch (SRM)**, and it usually means a bug in assignment or
+logging that makes every other number untrustworthy.
+
+```python
+from scipy import stats
+
+# planned 50/50, got 50,600 vs 49,400 users
+chi2, p = stats.chisquare([50_600, 49_400])          # expected: equal by default
+print(f"chi2 = {chi2:.1f}, p = {p:.5f}")             # chi2 = 14.4, p = 0.00015
+
+# planned 90/10
+print(stats.chisquare([9_120, 880], f_exp=[9_000, 1_000]).pvalue)   # 6.3e-05, also broken
+```
+
+A 1.2% gap looks harmless, but with 100,000 users it is far too big to be luck.
+Stop and find the bug before you analyse the test.
 
 ---
 
@@ -495,6 +607,38 @@ Other ways people fool themselves:
   choosing it *after* seeing the data inflates false positives. Fix the choices
   in advance (pre-registration) or confirm on fresh data.
 
+#### Peeking, simulated
+
+Optional stopping sounds harmless, so watch it happen. Two identical variants,
+both converting at 10%. Check the test after every 100 users per arm, up to 20
+looks, and stop the first time p < 0.05:
+
+```python
+import numpy as np
+
+rng = np.random.default_rng(9)
+runs, looks, step = 2000, 20, 100
+false_wins = 0
+
+for _ in range(runs):
+    a = rng.random(looks * step) < 0.10      # variant A: 10% convert
+    b = rng.random(looks * step) < 0.10      # variant B: identical
+    for k in range(1, looks + 1):
+        n = k * step
+        pa, pb = a[:n].mean(), b[:n].mean()
+        pooled = (pa + pb) / 2
+        se = np.sqrt(2 * pooled * (1 - pooled) / n)
+        if abs(pa - pb) / se > 1.96:         # "significant!" -> stop and ship
+            false_wins += 1
+            break
+
+print(false_wins / runs)                     # 0.236, not 0.05
+```
+
+There is nothing to find, yet about 1 in 4 of these tests "wins". Looking once
+at the planned end keeps the false-alarm rate at 5%. Looking 20 times and
+stopping on the first good news nearly quintuples it.
+
 ```python
 from statsmodels.stats.multitest import multipletests
 import numpy as np
@@ -516,8 +660,38 @@ print("reject? ", rej)
 | 2 matched measurements | paired t | t | n-1 | differences ~normal |
 | 3+ group means | one-way ANOVA | F | k-1, N-k | normal residuals, equal var |
 | 2 categorical variables | chi-square | chi^2 | (r-1)(c-1) | expected counts >= 5 |
-| 2 proportions | 2x2 chi-square / z | z | 1 | counts large enough |
+| 1 categorical vs planned shares | chi-square goodness of fit | chi^2 | categories - 1 | expected counts >= 5 |
+| 2 proportions | 2x2 chi-square / z | z (or chi^2) | 1 for chi^2 | counts large enough |
 | Correlation is real? | t on r | t | n-2 | bivariate normal |
 | Non-normal / ordinal | Mann-Whitney, Kruskal-Wallis | U, H | -- | independence; similar shapes for location |
 
 Always report: test statistic, df, p-value, effect size, and a confidence interval. A bare p-value is not enough.
+
+---
+
+### 5.11 Try it
+
+Work these out first, then check below.
+
+**Q1.** A test reports p = 0.03. Your manager says "so there is a 97% chance the new design is better." What do you say?
+
+**Q2.** You plan an A/B test to detect a lift from 20% to 22% conversion, with 80% power. Roughly how does the users-per-arm number compare with the 10% to 11% example in 5.2: more or fewer? Why?
+
+**Q3.** Eight users rate an app before and after a redesign. Which t-test, and why not the independent one?
+
+**Q4.** Your A/B tool shows 10,300 users in control and 9,700 in treatment, on a planned 50/50 split. What do you check, and what do you do if it fails?
+
+**Q5.** You test 15 page variants against control, each at alpha = 0.05, and one wins with p = 0.04. Is it a winner?
+
+**Q6.** A colleague checks the dashboard every morning and stops the test on the first day p < 0.05. What is wrong, and what should they do instead?
+
+**Answers**
+
+1. No. p = 0.03 means: if the designs were truly equal, data this extreme would turn up 3% of the time. It is not the probability that either design is better. Report the lift with its CI.
+2. Fewer. The lift is 2 points instead of 1, so the effect is bigger and easier to see. (statsmodels gives about 6,500 per arm instead of 14,700.)
+3. Paired (`ttest_rel`). The same users are measured twice, so their before and after scores are linked. Pairing removes the user-to-user differences and makes the test much more sensitive.
+4. A sample ratio mismatch check: `stats.chisquare([10_300, 9_700])` gives p of about 0.00002. The split is broken. Do not trust the results until you find the assignment or logging bug.
+5. Probably not. With 15 tests, the chance of at least one p < 0.05 by luck is 1 - 0.95^15 = 54%. After a Bonferroni correction the bar is 0.05 / 15 = 0.0033, and 0.04 does not clear it. Re-test that variant on fresh traffic.
+6. Peeking inflates false wins, to about 24% in the 5.9 simulation. Fix the sample size in advance with a power analysis and look once at the end, or use a sequential method built for repeated looks.
+
+---
