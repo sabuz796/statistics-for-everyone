@@ -1,7 +1,7 @@
 """Run every ```python block in `basic-statistics.md` top-to-bottom.
 
 CI runs this on every push and weekly (see .github/workflows/check-examples.yml),
-so the book's claim that all 32 examples run keeps being true as dependencies move.
+so the book's claim that all examples run keeps being true as dependencies move.
 
     python3 check_examples.py
 

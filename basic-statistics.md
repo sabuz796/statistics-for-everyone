@@ -10,7 +10,7 @@
 ![scikit--learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikit-learn&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-**8 parts + 5 appendices**  ·  **32 Python examples**  ·  **Beginner → Confident**
+**8 parts + 5 appendices**  ·  **34 Python examples**  ·  **Beginner → Confident**
 
 ---
 
@@ -24,7 +24,7 @@
   - [0.4 Key Vocabulary (Learn These Words First)](#04-key-vocabulary-learn-these-words-first)
   - [0.5 Types of Variables](#05-types-of-variables)
   - [0.6 Measurement Scales (4 levels)](#06-measurement-scales-4-levels)
-- [📊 PART 1, Descriptive Statistics](#-part-1-descriptive-statistics)
+- [📊 PART 1: Descriptive Statistics](#-part-1-descriptive-statistics)
   - [1.1 What is a typical value?](#11-what-is-a-typical-value)
     - [Mean](#mean)
     - [Median](#median)
@@ -40,6 +40,7 @@
   - [1.4 Z-score: how unusual is this point?](#14-z-score-how-unusual-is-this-point)
   - [1.5 Do two things move together?](#15-do-two-things-move-together)
   - [1.6 Part 1 Cheat Sheet](#16-part-1-cheat-sheet)
+  - [1.7 Try it](#17-try-it)
 - [🎲 PART 2, Probability](#-part-2-probability)
   - [2.1 The Three Axioms (the rules everything must obey)](#21-the-three-axioms-the-rules-everything-must-obey)
     - [Axiom 1, every probability is between 0 and 1](#axiom-1-every-probability-is-between-0-and-1)
@@ -296,9 +297,11 @@ rough summary and prefer the median for ordinal data. An average of "which car
 brand" is nonsense.
 
 ---
-## 📊 PART 1, Descriptive Statistics
+## 📊 PART 1: Descriptive Statistics
 
 *Descriptive statistics answers: what shape is my data?*
+
+By the end of this part you can sum up any number column with a centre and a spread, spot odd values two ways, read a box plot, and say whether two columns move together.
 
 ### 1.1 What is a typical value?
 
@@ -440,12 +443,26 @@ divide: 32 / 7 = 4.571
 
 We square because minus and plus would cancel to zero otherwise. Squaring also gives large gaps extra weight, which matches how we feel about them.
 
-If you have the full population, divide by n. If you have a sample and want to guess the population, divide by n-1. That small fix is called Bessel's correction. For large n it hardly matters. For n under 40 it does.
+If you have the full population, divide by n. If you have a sample and want to guess the population, divide by n-1. That small fix is called Bessel's correction. With n = 5 it makes the variance 25% bigger. With n = 100, only 1%.
 
 ```text
 population: sigma^2 = (1/n) * SUM (xi - mu)^2
 sample: s^2 = (1/(n-1)) * SUM (xi - x-bar)^2
 ```
+
+Watch out in code. NumPy and pandas pick different defaults:
+
+```python
+import numpy as np, pandas as pd
+
+data = [2, 4, 4, 4, 5, 5, 7, 9]
+print(np.var(data))                    # 4.0    NumPy divides by n (ddof=0)
+print(round(np.var(data, ddof=1), 3))  # 4.571  the sample variance
+print(round(pd.Series(data).var(), 3)) # 4.571  pandas divides by n-1 (ddof=1)
+print(round(np.std(data, ddof=1), 2))  # 2.14
+```
+
+Your data is almost always a sample, so pass `ddof=1` to NumPy.
 
 #### Standard deviation
 
@@ -461,7 +478,16 @@ Read it as: a typical value sits about 2.14 away from the mean. Variance would s
 
 In words: same aim, different spread. Standard deviation measures consistency.
 
-One rule that always holds: at least 75% of values sit within 2 standard deviations of the mean, at least 89% within 3. This is the worst case promise. For bell shaped data the real share is higher.
+One rule that always holds, whatever the shape (Chebyshev's rule): at least 75% of values sit within 2 standard deviations of the mean, at least 89% within 3. This is the worst case promise. For bell shaped data the real share is higher.
+
+To compare spread across different scales, divide by the mean. That is the coefficient of variation, CV = SD / mean.
+
+```text
+delivery time: mean 30 min,    SD 6 min      -> CV = 0.2
+salary:        mean 50,000,    SD 15,000     -> CV = 0.3
+```
+
+Relative to its size, salary varies more. Use CV only when the mean is positive and zero means "none", like time or money. It means nothing for temperature in C.
 
 #### Percentiles and quartiles
 
@@ -475,6 +501,8 @@ IQR = Q3 - Q1, the middle half lives here
 ```
 
 Example: marks 50, 60, 65, 70, 75, 80, 90. Q1 = 62.5, median = 70, Q3 = 77.5, IQR = 15.
+
+Heads up: there are several ways to cut quartiles, and on small data they disagree a little. The numbers in this book match NumPy's default (`np.percentile`). A calculator or textbook may give Q3 = 6 for the box plot data in 1.3, where NumPy gives 5.5. Both are fine. Just say which tool you used.
 
 The IQR ignores the ends, so outliers cannot move it. That helps with income, house rent, server latency.
 
@@ -531,6 +559,23 @@ In words: same median can hide a tight group and a scattered one.
 
 Habit that pays off: plot your target split by main category before any model. Ten seconds of looking beats ten numbers.
 
+```python
+import numpy as np, pandas as pd
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(0)
+df = pd.DataFrame({
+    "city": ["Delhi"] * 50 + ["Pune"] * 50,
+    "delivery_min": np.concatenate([rng.normal(35, 5, 50), rng.normal(30, 12, 50)]),
+})
+print(df.groupby("city")["delivery_min"].describe().round(1))
+
+df.boxplot(column="delivery_min", by="city")
+plt.show()
+```
+
+Pune is faster on average (mean about 30 vs 36 minutes) but far less predictable (SD about 12 vs 5). The box plot shows that in one glance. The two means alone would hide it.
+
 ---
 
 ### 1.4 Z-score: how unusual is this point?
@@ -545,13 +590,13 @@ Example: data 2, 4, 4, 4, 5, 5, 7, 9. Mean 5, SD 2.14. Value 9 gives z = (9 - 5)
 
 ![Normal curve with the area below z = +1.87 shaded, showing how a raw value becomes a standard position](statistics-figures/z-score-shading.svg)
 
-In words: 1.87 standard deviations above the mean sits far in the right tail.
+In words: 9 sits 1.87 standard deviations above the mean. On a bell curve about 97% of values fall below that, so it is high but not extreme.
 
 Three uses:
 
 1. Flag outliers. Past 3 in either direction is worth a look, if the data is roughly bell shaped. For skewed data use the IQR fences from 1.2 instead.
 2. Compare across units. Z-scores let you say whether a maths score or a height is more unusual.
-3. Scale features for models. This is what StandardScaler does. Needed for k-NN, k-means, PCA, logistic regression, neural nets. Trees do not need it.
+3. Scale features for models. This is what StandardScaler does. Needed for k-NN, k-means, PCA, regularised regression, neural nets. Trees do not need it.
 
 ```python
 import pandas as pd
@@ -577,6 +622,13 @@ Correlation checks for a straight line link between two numbers. If one goes up,
 
 In words: the last panel curves like a U, so r sits near zero even though the link is strong. Always plot.
 
+Under the hood, r starts from covariance. For each row, multiply how far x sits from its mean by how far y sits from its mean, then average. Positive means they rise together. But covariance carries units (hours x marks), so its size is hard to read. Divide by both SDs and you get r, which has no units.
+
+```text
+cov(x, y) = (1/(n-1)) * SUM (xi - x-bar)(yi - y-bar)
+r         = cov(x, y) / (s_x * s_y)
+```
+
 Pearson r runs -1 to 1. Plus 1 is a clean upward line. Minus 1 is a clean downward line. Zero means no straight line link.
 
 ```text
@@ -593,7 +645,9 @@ Rough guide:
 | 0 to 0.3 | 0 to 9% | weak |
 | 0.3 to 0.5 | 9 to 25% | moderate |
 | 0.5 to 0.7 | 25 to 49% | strong |
-| above 0.7 | above 49% | very strong, check for leakage |
+| above 0.7 | above 49% | very strong; if x is a feature and y your target, check for leakage |
+
+The same guide works for negative r: -0.6 is as strong as 0.6, just pointing down.
 
 When Pearson struggles (ranks, skew, outliers, curved but steady climb), use Spearman. It works on order, so one wild point moves it far less.
 
@@ -612,9 +666,15 @@ print(df["hours"].corr(df["marks"]))
 r, pval = stats.pearsonr(df["hours"], df["marks"])
 print(f"r = {r:.3f}, p = {pval:.4f}")
 
+rng = np.random.default_rng(0)
 x = np.linspace(-3, 3, 200)
-y = x**2 + np.random.normal(0, 1, 200)
+y = x**2 + rng.normal(0, 1, 200)
 print(np.corrcoef(x, y)[0, 1])  # near 0, yet y follows x squared
+
+# one wild row: Pearson drops hard, Spearman holds up better
+df.loc[len(df)] = [9, 10]        # studied 9 hours, scored 10
+print(round(df["hours"].corr(df["marks"]), 2))                     # -0.01, was 0.996
+print(round(df["hours"].corr(df["marks"], method="spearman"), 2))  # 0.4, still positive
 ```
 
 ---
@@ -635,6 +695,30 @@ print(np.corrcoef(x, y)[0, 1])  # near 0, yet y follows x squared
 Report a pair: centre with spread.
 
 > "Mean 50, SD 3" is complete. "Mean 50" alone is half a sentence.
+
+---
+
+### 1.7 Try it
+
+Work these out on paper first, then check below.
+
+**Q1.** Five delivery times in minutes: 22, 25, 24, 23, 95. Which centre do you report, and why?
+
+**Q2.** Class A has mean 70, SD 5. Class B has mean 70, SD 15. Riya scores 85 in both. In which class is her score more unusual?
+
+**Q3.** Data: 3, 5, 6, 7, 30. Q1 = 5, Q3 = 7. Is 30 an outlier by the box plot rule?
+
+**Q4.** Minutes in an app and monthly spend have r = 0.6. What share of the swing in spend lines up with app time? Does more app time cause more spend?
+
+**Q5.** A column has mean 40 and median 25. Which way is the skew?
+
+**Answers**
+
+1. The median, 24. The mean is 37.8, pulled up by one late order. Nobody waited anywhere near 37.8 minutes.
+2. Class A. Her z-score there is (85 - 70) / 5 = 3, against (85 - 70) / 15 = 1 in class B.
+3. Yes. IQR = 7 - 5 = 2, so the upper fence is 7 + 1.5 x 2 = 10. 30 is far past it, so look closer.
+4. r squared = 0.36, so about 36%. No, that is only a link. Users who already like the brand may both open the app more and buy more.
+5. Right skew. A tail of large values pulls the mean above the median.
 
 ---
 ## 🎲 PART 2, Probability
