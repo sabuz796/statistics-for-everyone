@@ -11,7 +11,7 @@
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikit-learn&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-**8 parts + 5 appendices · 34 runnable Python examples · Beginner → Confident**
+**8 parts + 5 appendices · 37 runnable Python examples · Beginner → Confident**
 
 **This book is free, open source, and ad-free forever. No account, no tracking, no paywall.**
 If it helps you, give the repository a ⭐ so more students find it.
@@ -37,7 +37,7 @@ Read Parts 1 and 2 first. Everything else builds on them.
 pip install -r requirements.txt
 ```
 
-Every Python block is self-contained (or notes which earlier block it continues). All 34 run in CI; inline comments show the expected values.
+Every Python block is self-contained (or notes which earlier block it continues). All 37 run in CI; inline comments show the expected values.
 
 ## Contribute
 

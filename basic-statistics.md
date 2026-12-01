@@ -10,7 +10,7 @@
 ![scikit--learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikit-learn&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-**8 parts + 5 appendices**  ·  **34 Python examples**  ·  **Beginner → Confident**
+**8 parts + 5 appendices**  ·  **37 Python examples**  ·  **Beginner → Confident**
 
 ---
 
@@ -41,11 +41,11 @@
   - [1.5 Do two things move together?](#15-do-two-things-move-together)
   - [1.6 Part 1 Cheat Sheet](#16-part-1-cheat-sheet)
   - [1.7 Try it](#17-try-it)
-- [🎲 PART 2, Probability](#-part-2-probability)
+- [🎲 PART 2: Probability](#-part-2-probability)
   - [2.1 The Three Axioms (the rules everything must obey)](#21-the-three-axioms-the-rules-everything-must-obey)
-    - [Axiom 1, every probability is between 0 and 1](#axiom-1-every-probability-is-between-0-and-1)
-    - [Axiom 2, the certain event](#axiom-2-the-certain-event)
-    - [Axiom 3, add mutually exclusive events](#axiom-3-add-mutually-exclusive-events)
+    - [Axiom 1: every probability is between 0 and 1](#axiom-1-every-probability-is-between-0-and-1)
+    - [Axiom 2: the certain event](#axiom-2-the-certain-event)
+    - [Axiom 3: add mutually exclusive events](#axiom-3-add-mutually-exclusive-events)
     - [The subtraction rule (complement)](#the-subtraction-rule-complement)
     - [General addition rule (overlapping events)](#general-addition-rule-overlapping-events)
   - [2.2 Sample Space, Events, and Diagrams](#22-sample-space-events-and-diagrams)
@@ -55,11 +55,13 @@
     - [Real data science uses](#real-data-science-uses)
   - [2.4 Conditional Probability](#24-conditional-probability)
     - [Law of Total Probability](#law-of-total-probability)
-  - [2.5 Bayes' Theorem, Thinking Backwards](#25-bayes-theorem-thinking-backwards)
+  - [2.5 Bayes' Theorem: Thinking Backwards](#25-bayes-theorem-thinking-backwards)
     - [The Medical Test Problem (understand this and you understand Bayes)](#the-medical-test-problem-understand-this-and-you-understand-bayes)
     - [Bayes in machine learning](#bayes-in-machine-learning)
   - [2.6 Independence](#26-independence)
-  - [2.7 Common Probability Mistakes](#27-common-probability-mistakes)
+  - [2.7 Expected Value: the long-run average](#27-expected-value-the-long-run-average)
+  - [2.8 Common Probability Mistakes](#28-common-probability-mistakes)
+  - [2.9 Try it](#29-try-it)
 - [📉 PART 3, Probability Distributions](#-part-3-probability-distributions)
   - [3.1 What Is a Distribution?](#31-what-is-a-distribution)
     - [Notation](#notation)
@@ -721,15 +723,15 @@ Work these out on paper first, then check below.
 5. Right skew. A tail of large values pulls the mean above the median.
 
 ---
-## 🎲 PART 2, Probability
+## 🎲 PART 2: Probability
 
 *Probability is how we write down uncertainty.*
 
+By the end of this part you can combine chances with a few rules, count outcomes, turn "given that" questions into code, use Bayes to avoid the base-rate trap, and work out an expected value for a business decision.
+
 ### 2.1 The Three Axioms (the rules everything must obey)
 
-Three rules, and everything else follows from them.
-
-One common way to read a probability, as a long-run share:
+First, what does a probability mean? One common reading is a long-run share:
 
 ```text
              number of times the outcome occurred
@@ -741,7 +743,22 @@ P(A)  =  ------------------------------------------
 > It says: toss a fair coin a million times and about half land heads.
 > It describes the long run, not the next toss.
 
-#### Axiom 1, every probability is between 0 and 1
+You can watch the long run settle with a few lines of code:
+
+```python
+import numpy as np
+rng = np.random.default_rng(1)
+
+for n in [10, 100, 1000, 100_000]:
+    heads = rng.random(n) < 0.5          # True = heads
+    print(n, heads.mean())               # 0.5, 0.46, 0.508, 0.50041
+```
+
+Ten tosses can land anywhere. A hundred thousand sit close to 0.5. Small samples are noisy, and that idea comes back in every later part.
+
+Everything else in probability follows from three rules, called axioms.
+
+#### Axiom 1: every probability is between 0 and 1
 
 ```text
 0  <=  P(A)  <=  1
@@ -751,13 +768,13 @@ P(A)  =  ------------------------------------------
 - P(A) = 1 -> certain (the sun will rise tomorrow, practically speaking)
 - P(A) = 0.5 -> coin flip
 
-#### Axiom 2, the certain event
+#### Axiom 2: the certain event
 
 ```text
 P(S) = 1      where S is the whole sample space
 ```
 
-#### Axiom 3, add mutually exclusive events
+#### Axiom 3: add mutually exclusive events
 
 Mutually exclusive means the two things can never happen together. Then just add:
 
@@ -783,13 +800,19 @@ The most used trick in stats. The complement of A is everything that is not A.
 P(not A) = 1 - P(A)     written as  P(A') or  P(A-bar)
 ```
 
+Its best use is any "at least one" question. Counting every way to get at least one is painful. Counting the single way to get none is easy.
+
 ```text
-  P(some customer churns) is awkward to calculate directly.
-  P(customer does NOT churn) is often easy.
-  So compute the easy one and subtract from 1.
+  Roll a die 4 times. Chance of at least one 6?
+    P(no 6 in 4 rolls)   = (5/6)^4 = 0.482
+    P(at least one 6)    = 1 - 0.482 = 0.518
+
+  20 servers, each fails on a given day with chance 1%, independently.
+    P(no failures)       = 0.99^20 = 0.818
+    P(at least one fails)= 1 - 0.818 = 0.18   -> about 18% of days
 ```
 
-To find the chance of winning, analysts often work out the chance of not winning first. The second sum is usually easier.
+Each server looks safe on its own. Together, a failure somewhere is routine. The same sum explains why running 20 tests at once almost guarantees a false alarm (Part 5.9).
 
 #### General addition rule (overlapping events)
 
@@ -848,8 +871,9 @@ You need this for lottery numbers, committees, passwords, any place where you co
 Gold versus silver matters. Giving gold to Amit and silver to Sumit is a different result from the reverse.
 
 ```text
-        n!
-P(n, r) = ----------------   =  n! / (n - r)!
+              n!
+P(n, r) = ----------
+           (n - r)!
 ```
 
 ```text
@@ -875,15 +899,19 @@ C(n, r) = ----------   =  n! / [ r! * (n - r)! ]
 
 Memory hook: combination means order does not count, permutation means it does.
 
+One more case: if items can repeat, like digits in a PIN, every slot has all n choices, so there are n^r ways. A 4-digit PIN has 10^4 = 10,000.
+
 #### Real data science uses
 
 | Situation | Tool |
 |---|---|
-| Password / ID space size | n^r vs permutations & combinations |
+| Password / PIN space size (repeats allowed) | n^r |
 | How many possible 10-digit PINs | 10^10 = 10 billion |
 | Randomly picking 10 customers from 50,000 | C(50000, 10) |
-| Number of features subsets in a model | 2^p |
+| Number of feature subsets in a model | 2^p (each feature is in or out) |
 | Sampling without replacement | hypergeometric (Part 3) |
+
+That 2^p line is why "try every feature combination" dies fast. With 30 features there are over a billion subsets.
 
 Note: C(50000, 10) has about 41 digits. Do not run `factorial()` on it. Use `scipy.special.comb` or work with logs.
 
@@ -897,17 +925,17 @@ print(perm(5, 3))            # 60
 print(factorial(5))           # 120
 
 # safe way for huge numbers
-print(scomb(50000, 10))
+print(scomb(50000, 10))      # 2.69e+40, as a float
 logC = gammaln(50001) - gammaln(11) - gammaln(49991)
-print(logC)                  # log of the result -- small, easy to handle
+print(logC)                  # 93.09 -- the natural log of the result, easy to handle
+print(logC / np.log(10))     # 40.4 -> the number has 41 digits
 ```
 
 ---
 
 ### 2.4 Conditional Probability
 
- *given that something already happened, how likely is the
-other thing?*
+Conditional probability asks: *given that something already happened, how likely is the other thing?*
 
 ```text
              P(A and B)
@@ -916,6 +944,8 @@ P(A | B) = --------------
 ```
 
 Read it as **"A given B"**.
+
+For a coder, this is just a filter. Keep only the rows where B is true, then take the share where A is true. Dividing by P(B) is what "keep only those rows" looks like in a formula.
 
 Example:
 
@@ -964,6 +994,33 @@ Check by thinking: after one red is out, 2 red and 2 blue stay in the bag. So re
 
 **Q2** by symmetry = 1/2 as well.
 
+The same idea on a real table:
+
+```python
+import pandas as pd
+
+df = pd.DataFrame({
+    "plan":  ["Basic"] * 6 + ["Premium"] * 4,
+    "churn": [1, 1, 1, 0, 0, 0,   1, 0, 0, 0],
+})
+
+print(df["churn"].mean())                             # P(churn)          = 0.4
+print(df.loc[df["plan"] == "Basic", "churn"].mean())  # P(churn | Basic)  = 0.5
+print(df.loc[df["churn"] == 1, "plan"].eq("Basic").mean())  # P(Basic | churn) = 0.75
+
+# every conditional rate at once: each row sums to 1
+print(pd.crosstab(df["plan"], df["churn"], normalize="index"))
+```
+
+Watch the order. P(churn | Basic) is 0.5, but P(Basic | churn) is 0.75. They answer different questions. Mixing them up is the most common probability mistake in practice:
+
+```text
+P(fever | flu)  is high   most people with flu have a fever
+P(flu | fever)  is low    most fevers are not flu
+```
+
+Bayes' theorem in 2.5 is the tool for turning one into the other.
+
 #### Law of Total Probability
 
 When `B` is actually several cases together, split it up:
@@ -986,9 +1043,9 @@ Shop, app and hospital reports use this split all the time.
 
 ---
 
-### 2.5 Bayes' Theorem, Thinking Backwards
+### 2.5 Bayes' Theorem: Thinking Backwards
 
- I saw an *effect*. What is the probability of the *cause*?
+Bayes answers: I saw an *effect*. What is the probability of the *cause*?
 
 ```text
               P(B | A) * P(A)
@@ -1033,6 +1090,17 @@ A needle in a haystack, with a detector that also beeps on some straw. When stra
 This is why medical screening of rare diseases requires confirmatory tests, and
 why fraud detection needs such careful threshold design.
 
+Watch what a second, independent positive test does. Today's answer, about 2%,
+becomes tomorrow's starting belief:
+
+```text
+  after test 1:  P(D) goes from 0.1%  to about  2%
+  after test 2:  P(D) goes from 2%    to about 28%
+```
+
+Each piece of evidence moves the belief, and the moves stack. That is Bayes in
+one line: the posterior from one step is the prior for the next.
+
 #### Bayes in machine learning
 
 - The **Naive Bayes classifier** assumes features are conditionally independent
@@ -1053,9 +1121,16 @@ P_disease = 1/1000
 P_pos_given_disease = 0.99
 P_pos_given_healthy  = 0.05
 
-numerator   = P_pos_given_disease * P_disease
-denominator = P_pos_given_disease * P_disease + P_pos_given_healthy * (1 - P_disease)
-print(f"P(disease | positive) = {numerator/denominator:.4f}")   # ~0.0194
+def update(prior):
+    """Belief in disease after one more positive test."""
+    numerator   = P_pos_given_disease * prior
+    denominator = numerator + P_pos_given_healthy * (1 - prior)
+    return numerator / denominator
+
+after_one = update(P_disease)
+after_two = update(after_one)
+print(f"after one positive:  {after_one:.4f}")   # 0.0194
+print(f"after two positives: {after_two:.4f}")   # 0.2818
 ```
 
 ---
@@ -1079,6 +1154,11 @@ Why it matters in data science:
    model becomes unstable (multicollinearity, Part 6).
 3. In A/B testing, randomisation makes treatment and user identity independent,
    which is exactly why the test is unbiased.
+
+To check it in data, compare the conditional share with the overall share. In
+the churn table from 2.4, P(churn) = 0.4 but P(churn | Basic) = 0.5. Knowing the
+plan changes the churn rate, so plan and churn are not independent. (With ten
+rows that gap could be luck. Part 5.6 shows how to test it.)
 
 Mutually exclusive versus independent, a very common confusion:
 
@@ -1117,20 +1197,87 @@ flowchart LR
 
 ---
 
-### 2.7 Common Probability Mistakes
+### 2.7 Expected Value: the long-run average
+
+The expected value is what you get on average if you repeat something many times. Multiply each outcome by its chance, then add.
+
+```text
+E[X] = SUM  x * P(x)
+
+one fair die:  E[X] = (1 + 2 + 3 + 4 + 5 + 6) / 6 = 3.5
+```
+
+No single roll ever shows 3.5. Roll many times, though, and the average creeps toward it. That is the long-run reading from 2.1 again, now for averages. It is called the law of large numbers.
+
+Where you meet it: every "is this worth doing?" question.
+
+```text
+  A retention offer costs 5 per customer.
+  A saved customer is worth 100.
+  The offer saves a customer with chance 0.1.
+
+  E[gain per customer] = 0.1 * 100 - 5 = +5   -> worth sending, on average
+```
+
+If the offer only worked 4% of the time, the same sum gives 0.04 * 100 - 5 = -1. You would lose money on every customer, on average. Expected value turns a vague "it might work" into a number you can decide on. The churn case in 7.6 ends with this exact sum.
+
+```python
+import numpy as np
+rng = np.random.default_rng(3)
+
+rolls = rng.integers(1, 7, size=100_000)   # 1 to 6
+print(rolls.mean())                         # 3.497, close to 3.5
+
+# the retention offer, simulated for 10,000 customers
+saved = rng.random(10_000) < 0.1
+gain = saved * 100 - 5
+print(gain.mean())                          # close to +5
+```
+
+---
+
+### 2.8 Common Probability Mistakes
 
 | Mistake | Truth |
 |---|---|
+| "P(A given B) is the same as P(B given A)" | No. P(fever given flu) is high; P(flu given fever) is low. See 2.4. |
 | "A 1% chance event happens once every 100 tries" | Only on average. It can happen twice in a row, or not at all in 300 tries (about a 5% chance). |
 | "After five heads, tails is due" | No. A fair coin has no memory. This is the **gambler's fallacy**. |
-| "Two 50% events are more likely together than separately" | No. If they are independent, P(both) = 0.5 x 0.5 = 0.25. |
+| "A detailed story is more likely than a plain one" | No. "Works at a bank AND codes in Python" can never be more likely than "works at a bank". Every extra AND keeps or shrinks the chance. |
 | "P-value = probability the null hypothesis is true" | **No.** See Part 5. |
 | "High correlation proves causation" | **No.** See 6.6. |
 | "If the test is 99% accurate, a positive means 99%" | **No.** Base-rate fallacy, see 2.5. |
 | "P(A) = 0.5 means this next toss will be heads" | No. It is a long-run statement. |
-| "The expected value is the most likely outcome" | No. Expected value is a probability-weighted average and may not even be achievable. |
+| "The expected value is the most likely outcome" | No. It is a probability-weighted average and may not even be possible, like 3.5 on a die. See 2.7. |
 
 Gambler's fallacy: after five heads, the next fair toss is still 50% heads. The coin has no memory. Real systems can still show runs, like faulty batches on a line, because some hidden cause drifts slowly. That is a different story from one fair coin.
+
+---
+
+### 2.9 Try it
+
+Work these out on paper first, then check below.
+
+**Q1.** Two dice are rolled. What is the chance the sum is 7?
+
+**Q2.** An app crashes in 2% of sessions, independently. A user opens it 10 times. What is the chance of at least one crash?
+
+**Q3.** 30% of users are on iOS. iOS users convert at 10%, Android users at 5%. What is the overall conversion rate? Of the users who converted, what share are on iOS?
+
+**Q4.** 20% of email is spam. A filter flags 95% of spam and 2% of real mail. An email is flagged. How likely is it spam? Why is this so different from the medical test in 2.5?
+
+**Q5.** A lottery ticket costs 10 and pays 1,000 with chance 1 in 200. What is the expected gain per ticket?
+
+**Q6.** One die. Are "the roll is even" and "the roll is greater than 3" independent?
+
+**Answers**
+
+1. 6/36 = 1/6. The pairs (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) all work.
+2. 1 - 0.98^10 = 1 - 0.817 = 0.183, about 18%.
+3. Overall: 0.3 x 0.10 + 0.7 x 0.05 = 0.03 + 0.035 = 0.065, so 6.5%. Share on iOS: 0.03 / 0.065 = 0.46. iOS is 30% of users but 46% of converters.
+4. Spam and flagged: 0.2 x 0.95 = 0.19. Real and flagged: 0.8 x 0.02 = 0.016. P(spam | flagged) = 0.19 / 0.206 = 0.92, about 92%. Spam is common, so a flag usually means spam. The disease was rare, so most positives were false alarms. Same formula, different base rate.
+5. 1,000 / 200 - 10 = 5 - 10 = -5. You lose 5 per ticket on average.
+6. No. P(even) = 1/2 and P(greater than 3) = 1/2, so independence would need P(both) = 1/4. But "both" is {4, 6}, which is 2/6 = 1/3.
 
 ---
 ## 📉 PART 3, Probability Distributions
