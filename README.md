@@ -4,7 +4,7 @@
 > needs: a plain sentence, a picture from daily life, the formula, and Python
 > where it helps.
 
-![Python](https://img.shields.io/badge/python-3.9%2B-3776AB?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![NumPy](https://img.shields.io/badge/numpy-013243?logo=numpy&logoColor=white)
 ![SciPy](https://img.shields.io/badge/scipy-8CAAE6?logo=scipy&logoColor=white)
 ![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)
@@ -92,14 +92,15 @@ then work through Parts 0–7 in order and finish with the [Closing](docs/closin
 ## Run the code
 
 Every Python block in this book is self-contained (or clearly marked as continuing an earlier
-block). **All 51 examples run in CI; inline comments show the expected values.**
+block). **All 51 examples run in CI, each one on its own as a reader would run it. Inline
+comments show the values you should see; the last digit can differ across library versions.**
 
 ```bash
 # 1. Get the book
 git clone https://github.com/sabuz796/basic-statistics-for-data-science.git
 cd basic-statistics-for-data-science
 
-# 2. Install the scientific stack (Python 3.9 or newer)
+# 2. Install the scientific stack (Python 3.11 or newer)
 pip install -r requirements.txt
 
 # 3. Try it
@@ -158,7 +159,7 @@ Nothing to build locally to *read* the book — only the website needs `mkdocs`
 ## Preview the site locally
 
 ```bash
-pip install mkdocs-material
+pip install "mkdocs>=1.6,<2" "mkdocs-material>=9.5,<10"
 mkdocs serve
 # open http://127.0.0.1:8000
 ```
@@ -210,7 +211,7 @@ explanation, one more worked answer.
 
 The rules that keep the book healthy:
 - Every Python block must run top-to-bottom after `pip install -r requirements.txt`
-  (CI re-runs all of them on Python 3.9 and 3.11).
+  (CI re-runs all of them on Python 3.11 and 3.14).
 - Plain language first; the formula second.
 - No new dependencies without discussion.
 

@@ -1,9 +1,10 @@
 /* Mermaid diagrams.
    - Natural size with horizontal scroll: Material scales a wide diagram
-     down to the text column, which shrank labels to ~8px.
-   - Dark mode: the diagram sources hard-code light fills (see
-     basic statistics.md), so in the slate scheme the diagram keeps its
-     light palette and ink on a white card. */
+     down to the text column, which shrank labels to ~8px. The matching
+     setting (useMaxWidth: false) is in docs/js/mermaid-config.js.
+   - Dark mode: the diagram sources in basic-statistics.md hard-code light
+     fills, so in the slate scheme the diagram keeps its light palette and
+     dark ink on a white card. */
 .md-typeset .mermaid {
   max-width: 100%;
   overflow-x: auto;

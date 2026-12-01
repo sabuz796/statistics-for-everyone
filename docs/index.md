@@ -3,7 +3,7 @@
 > A plain guide to statistics for data science. Each idea gets what it needs:
 > a plain sentence, a picture from daily life, the formula, and Python where it helps.
 
-![Python](https://img.shields.io/badge/python-3.9%2B-3776AB?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![NumPy](https://img.shields.io/badge/numpy-013243?logo=numpy&logoColor=white)
 ![SciPy](https://img.shields.io/badge/scipy-8CAAE6?logo=scipy&logoColor=white)
 ![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)
@@ -37,7 +37,7 @@ Read Parts 1 and 2 first. Everything else builds on them.
 pip install -r requirements.txt
 ```
 
-Every Python block is self-contained (or notes which earlier block it continues). All 51 run in CI; inline comments show the expected values.
+Every Python block is self-contained (or notes which earlier block it continues). All 51 run in CI, each on its own; inline comments show the values you should see.
 
 ## Contribute
 

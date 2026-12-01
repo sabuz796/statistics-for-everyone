@@ -29,15 +29,17 @@ Write like a senior explaining to a junior over tea: short sentences, one daily-
 ## Code rules
 
 - Every Python block must run top-to-bottom after `pip install -r requirements.txt`.
+- If a comment shows an expected value, paste it from the block's real output.
 - Self-contained preferred. If a block continues an earlier one, start it with `# runs after the <name> block above`.
 - No new dependencies without discussion.
-- CI runs every block on Python 3.9 and 3.11 (`check_examples.py`) on each push and
-  weekly. Mark a block `# skip-ci` only if it genuinely cannot run unattended.
+- CI runs every block on Python 3.11 and 3.14 (`check_examples.py`) on each push and
+  weekly. Each block runs in a fresh namespace unless it says `runs after`, so test
+  your block on its own. Mark a block `# skip-ci` only if it genuinely cannot run unattended.
 
 ## Preview the site locally
 
 ```bash
-pip install mkdocs-material
+pip install "mkdocs>=1.6,<2" "mkdocs-material>=9.5,<10"
 mkdocs serve
 ```
 

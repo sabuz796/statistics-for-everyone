@@ -1,12 +1,14 @@
-"""Run every ```python block in `basic-statistics.md` top-to-bottom.
+"""Run every ```python block in `basic-statistics.md`, the way a reader would.
 
 CI runs this on every push and weekly (see .github/workflows/check-examples.yml),
 so the book's claim that all examples run keeps being true as dependencies move.
 
     python3 check_examples.py
 
-Blocks share one namespace and run in document order, so a block marked
-`# runs after the <name> block above` works as documented in CONTRIBUTING.md.
+Each block runs in a fresh namespace, as if pasted into a new file, so a block
+that quietly relies on an earlier one fails here instead of in a reader's hands.
+A block containing `# runs after the <name> block above` (see CONTRIBUTING.md)
+continues the namespace of the block just before it.
 Mark a genuinely unrunnable block with `# skip-ci` as a comment in the block.
 """
 
@@ -34,6 +36,8 @@ def main() -> int:
         if "# skip-ci" in code:
             print(f"block {i}: skipped (# skip-ci)")
             continue
+        if "runs after" not in code:
+            namespace = {}          # a fresh start, like a new file
         first = next((ln.strip() for ln in code.splitlines() if ln.strip()), "?")
         try:
             exec(compile(code, f"{SRC.name} block {i}", "exec"), namespace)

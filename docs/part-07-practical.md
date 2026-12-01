@@ -649,7 +649,7 @@ print("ACF lags 0-7:", np.round(acf[:8], 2))
 
 # decomposition
 from statsmodels.tsa.seasonal import seasonal_decompose
-comp = seasonal_decompose(s, model="additive", period=7, extrapolate_trend="freq")
+comp = seasonal_decompose(s, model="additive", period=7, extrapolate_trend=7)
 comp.plot(); plt.show()
 
 # honest evaluation: train on the PAST, test on the FUTURE

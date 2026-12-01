@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 380" width="700" height="380" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 392" width="700" height="392" role="img" aria-labelledby="t d">
 <title id="t">Precision versus bias</title>
-<desc id="d">A two-by-two quadrant of bias against precision, showing that low bias with high variance is noisy but unbiased, while high bias with low variance is consistently wrong.</desc>
+<desc id="d">A two-by-two grid of bias against precision. Each cell shows darts on a target: low bias with high variance is noisy but right on average, while high bias with low variance is consistently wrong.</desc>
 <style>
   text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#1f2328}
   .ttl{font-size:15px;font-weight:600}
@@ -10,6 +10,78 @@
   .gr{stroke:#d0d7de;stroke-width:1;stroke-dasharray:3 3}
   .tick{font-size:11px;fill:#57606a}
 </style>
-<rect width="700" height="380" fill="#ffffff"/>
-<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#57606a"/></marker></defs><text x="24.0" y="26.0" class="ttl">Precision and bias are two different problems</text><line x1="200.0" y1="206.0" x2="594.0" y2="206.0" class="ax" stroke="#1f2328" stroke-width="1.6"/><line x1="400.0" y1="36.0" x2="400.0" y2="378.0" class="ax" stroke="#1f2328" stroke-width="1.6"/><text x="554.0" y="224.0" class="sm" text-anchor="end" fill="#1f2328" font-weight="600">bias  →</text><text x="410.0" y="62.0" class="sm" fill="#1f2328" font-weight="600">precision ↑</text><rect x="278.0" y="212.0" width="116.0" height="116.0" fill="#dcfce7" stroke="#1a7f37" stroke-width="1.6" opacity="1" rx="8"/><text x="336.0" y="262.0" class="sm" text-anchor="middle" fill="#1a7f37" font-weight="600">LOW BIAS, HIGH VAR</text><text x="336.0" y="280.0" class="sm" text-anchor="middle" fill="#57606a">noisy but</text><text x="336.0" y="296.0" class="sm" text-anchor="middle" fill="#57606a">right on average</text><rect x="406.0" y="212.0" width="116.0" height="116.0" fill="#fee2e2" stroke="#cf222e" stroke-width="1.6" opacity="1" rx="8"/><text x="464.0" y="262.0" class="sm" text-anchor="middle" fill="#cf222e" font-weight="600">HIGH BIAS, HIGH VAR</text><text x="464.0" y="280.0" class="sm" text-anchor="middle" fill="#57606a">noisy AND wrong</text><text x="464.0" y="296.0" class="sm" text-anchor="middle" fill="#57606a">— the dangerous one</text><rect x="278.0" y="84.0" width="116.0" height="116.0" fill="#dcfce7" stroke="#1a7f37" stroke-width="1.6" opacity="1" rx="8"/><text x="336.0" y="134.0" class="sm" text-anchor="middle" fill="#1a7f37" font-weight="600">LOW BIAS, LOW VAR</text><text x="336.0" y="152.0" class="sm" text-anchor="middle" fill="#57606a">consistent</text><text x="336.0" y="168.0" class="sm" text-anchor="middle" fill="#57606a">and right</text><rect x="406.0" y="84.0" width="116.0" height="116.0" fill="#fff4e5" stroke="#bc4c00" stroke-width="1.6" opacity="1" rx="8"/><text x="464.0" y="134.0" class="sm" text-anchor="middle" fill="#bc4c00" font-weight="600">HIGH BIAS, LOW VAR</text><text x="464.0" y="152.0" class="sm" text-anchor="middle" fill="#57606a">consistently</text><text x="464.0" y="168.0" class="sm" text-anchor="middle" fill="#57606a">wrong</text><text x="24.0" y="366.0" class="sm" font-weight="600">Random error shrinks with more data. Bias does not — it needs a better study design.</text>
+<rect width="700" height="392" fill="#ffffff"/>
+<text x="24.0" y="26.0" class="ttl">Precision and bias are two different problems</text>
+<text x="308.0" y="62.0" class="lbl" text-anchor="middle" style="fill:#57606a" font-weight="600">LOW BIAS</text>
+<text x="556.0" y="62.0" class="lbl" text-anchor="middle" style="fill:#57606a" font-weight="600">HIGH BIAS</text>
+<text x="176.0" y="132.0" class="lbl" text-anchor="end" style="fill:#57606a" font-weight="600">HIGH PRECISION</text>
+<text x="176.0" y="148.0" class="sm" text-anchor="end">low variance</text>
+<text x="176.0" y="268.0" class="lbl" text-anchor="end" style="fill:#57606a" font-weight="600">LOW PRECISION</text>
+<text x="176.0" y="284.0" class="sm" text-anchor="end">high variance</text>
+<rect x="190" y="74" width="236" height="124" rx="8" fill="#dcfce7" stroke="#1a7f37" stroke-width="1.6"/>
+<circle cx="252" cy="136.0" r="46" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+<circle cx="252" cy="136.0" r="31" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+<circle cx="252" cy="136.0" r="16" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+<circle cx="252" cy="136.0" r="3" fill="#57606a"/>
+<circle cx="260.2" cy="125.8" r="3.6" fill="#1a7f37" fill-opacity="0.85"/>
+<circle cx="253.7" cy="133.7" r="3.6" fill="#1a7f37" fill-opacity="0.85"/>
+<circle cx="250.2" cy="135.1" r="3.6" fill="#1a7f37" fill-opacity="0.85"/>
+<circle cx="243.9" cy="135.1" r="3.6" fill="#1a7f37" fill-opacity="0.85"/>
+<circle cx="248.5" cy="149.3" r="3.6" fill="#1a7f37" fill-opacity="0.85"/>
+<circle cx="252.9" cy="134.6" r="3.6" fill="#1a7f37" fill-opacity="0.85"/>
+<circle cx="250.9" cy="133.3" r="3.6" fill="#1a7f37" fill-opacity="0.85"/>
+<circle cx="247.8" cy="134.4" r="3.6" fill="#1a7f37" fill-opacity="0.85"/>
+<circle cx="253.9" cy="135.0" r="3.6" fill="#1a7f37" fill-opacity="0.85"/>
+<text x="362.0" y="133.0" class="sm" text-anchor="middle" style="fill:#1a7f37" font-weight="600">consistent</text>
+<text x="362.0" y="149.0" class="sm" text-anchor="middle" style="fill:#1a7f37" font-weight="600">and right</text>
+<rect x="438" y="74" width="236" height="124" rx="8" fill="#fff4e5" stroke="#bc4c00" stroke-width="1.6"/>
+<circle cx="500" cy="136.0" r="46" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+<circle cx="500" cy="136.0" r="31" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+<circle cx="500" cy="136.0" r="16" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+<circle cx="500" cy="136.0" r="3" fill="#57606a"/>
+<circle cx="527.8" cy="120.8" r="3.6" fill="#bc4c00" fill-opacity="0.85"/>
+<circle cx="524.1" cy="127.8" r="3.6" fill="#bc4c00" fill-opacity="0.85"/>
+<circle cx="526.2" cy="119.6" r="3.6" fill="#bc4c00" fill-opacity="0.85"/>
+<circle cx="523.3" cy="123.8" r="3.6" fill="#bc4c00" fill-opacity="0.85"/>
+<circle cx="531.7" cy="120.5" r="3.6" fill="#bc4c00" fill-opacity="0.85"/>
+<circle cx="523.0" cy="125.6" r="3.6" fill="#bc4c00" fill-opacity="0.85"/>
+<circle cx="520.5" cy="120.4" r="3.6" fill="#bc4c00" fill-opacity="0.85"/>
+<circle cx="527.5" cy="123.9" r="3.6" fill="#bc4c00" fill-opacity="0.85"/>
+<circle cx="524.4" cy="124.3" r="3.6" fill="#bc4c00" fill-opacity="0.85"/>
+<text x="610.0" y="133.0" class="sm" text-anchor="middle" style="fill:#bc4c00" font-weight="600">consistently</text>
+<text x="610.0" y="149.0" class="sm" text-anchor="middle" style="fill:#bc4c00" font-weight="600">wrong</text>
+<rect x="190" y="210" width="236" height="124" rx="8" fill="#dbeafe" stroke="#0969da" stroke-width="1.6"/>
+<circle cx="252" cy="272.0" r="46" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+<circle cx="252" cy="272.0" r="31" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+<circle cx="252" cy="272.0" r="16" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+<circle cx="252" cy="272.0" r="3" fill="#57606a"/>
+<circle cx="212.5" cy="286.3" r="3.6" fill="#0969da" fill-opacity="0.85"/>
+<circle cx="238.6" cy="248.6" r="3.6" fill="#0969da" fill-opacity="0.85"/>
+<circle cx="255.9" cy="281.8" r="3.6" fill="#0969da" fill-opacity="0.85"/>
+<circle cx="245.8" cy="256.9" r="3.6" fill="#0969da" fill-opacity="0.85"/>
+<circle cx="252.4" cy="271.3" r="3.6" fill="#0969da" fill-opacity="0.85"/>
+<circle cx="271.7" cy="282.5" r="3.6" fill="#0969da" fill-opacity="0.85"/>
+<circle cx="254.7" cy="287.6" r="3.6" fill="#0969da" fill-opacity="0.85"/>
+<circle cx="249.1" cy="259.0" r="3.6" fill="#0969da" fill-opacity="0.85"/>
+<circle cx="260.2" cy="280.2" r="3.6" fill="#0969da" fill-opacity="0.85"/>
+<text x="362.0" y="269.0" class="sm" text-anchor="middle" style="fill:#0969da" font-weight="600">noisy, but right</text>
+<text x="362.0" y="285.0" class="sm" text-anchor="middle" style="fill:#0969da" font-weight="600">on average</text>
+<rect x="438" y="210" width="236" height="124" rx="8" fill="#fee2e2" stroke="#cf222e" stroke-width="1.6"/>
+<circle cx="500" cy="272.0" r="46" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+<circle cx="500" cy="272.0" r="31" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+<circle cx="500" cy="272.0" r="16" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+<circle cx="500" cy="272.0" r="3" fill="#57606a"/>
+<circle cx="521.6" cy="249.0" r="3.6" fill="#cf222e" fill-opacity="0.85"/>
+<circle cx="522.5" cy="236.5" r="3.6" fill="#cf222e" fill-opacity="0.85"/>
+<circle cx="531.6" cy="263.0" r="3.6" fill="#cf222e" fill-opacity="0.85"/>
+<circle cx="506.0" cy="258.3" r="3.6" fill="#cf222e" fill-opacity="0.85"/>
+<circle cx="513.4" cy="265.9" r="3.6" fill="#cf222e" fill-opacity="0.85"/>
+<circle cx="501.6" cy="247.5" r="3.6" fill="#cf222e" fill-opacity="0.85"/>
+<circle cx="531.8" cy="270.3" r="3.6" fill="#cf222e" fill-opacity="0.85"/>
+<circle cx="500.3" cy="252.1" r="3.6" fill="#cf222e" fill-opacity="0.85"/>
+<circle cx="527.6" cy="250.9" r="3.6" fill="#cf222e" fill-opacity="0.85"/>
+<text x="610.0" y="269.0" class="sm" text-anchor="middle" style="fill:#cf222e" font-weight="600">noisy AND wrong:</text>
+<text x="610.0" y="285.0" class="sm" text-anchor="middle" style="fill:#cf222e" font-weight="600">the worst case</text>
+<text x="24.0" y="356.0" class="sm">Each dot is one estimate; the centre of the target is the truth.</text>
+<text x="24.0" y="376.0" class="sm" font-weight="600">Random error shrinks with more data. Bias does not: it needs a better study design.</text>
 </svg>

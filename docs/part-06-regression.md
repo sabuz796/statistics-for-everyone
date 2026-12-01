@@ -489,7 +489,7 @@ Why "2.4x vaguer"? The standard error grows with the square root of the VIF, and
 
 This idea carries straight into machine learning.
 
-![Three least-squares fits of degree 1, 2 and 9 to the same data, showing underfitting, a good fit, and overfitting that follows the noise](statistics-figures/overfitting.svg)
+![Three least-squares fits of degree 1, 2 and 9 to the same curved data, showing underfitting, a good fit, and overfitting that follows the noise, with training and new-data R-squared under each](statistics-figures/overfitting.svg)
 
 > **In words:** More parameters fit the training data better while generalising
 > worse. Score on held-out data, not training data.

@@ -184,13 +184,13 @@ average, and the people who chose to reply were not typical either. A pollster
 with a far smaller but better-chosen sample called it right. A huge biased sample
 just gives you the wrong answer with great confidence.
 
-![A two-by-two quadrant of bias against precision, showing that low bias with high variance is noisy but unbiased, while high bias with low variance is consistently wrong](statistics-figures/precision-vs-accuracy.svg)
+![A two-by-two grid of targets: low bias with low variance hits the centre, high bias with low variance clusters tightly off-centre, low bias with high variance scatters around the centre, and high bias with high variance scatters off-centre](statistics-figures/precision-vs-accuracy.svg)
 
 > **In words:** Random error shrinks with more data. Bias does not, which needs a
 > better study design.
 
-*(Axes: horizontal = bias; vertical = precision, so low variance is at the top.
-The top-left is the best. The bottom-right is the worst.)*
+*(The top-left is the best. The bottom-right is the worst. The top-right is the
+sneaky one: tight, confident, and wrong.)*
 
 #### Types of bias you must know
 
@@ -270,10 +270,11 @@ Three things to remember:
 3. The spread shrinks as `1/sqrt(n)`. Your estimate gets more precise with more
    data, and you can predict exactly how much.
 
-![Four panels showing a right-skewed population and the sampling distribution of its mean at n = 1, 5, 30 and 200, which becomes bell-shaped](statistics-figures/clt-panels.svg)
+![Four panels on one axis showing a right-skewed population and the sampling distribution of its mean at n = 1, 5, 30 and 200, which becomes bell-shaped and narrower as n grows](statistics-figures/clt-panels.svg)
 
 > **In words:** The population is right-skewed, but the distribution of its mean
-> approaches a bell curve as n grows.
+> approaches a bell curve as n grows, and narrows: the spread falls from 2.22 to
+> 0.16, in step with 1/sqrt(n).
 
 Two caveats (say these in any interview):
 
