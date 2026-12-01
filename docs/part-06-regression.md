@@ -661,7 +661,7 @@ What changes from linear regression:
 - **The score.** R^2 does not apply. Score on held-out rows with AUC or log loss, and check the class balance first. If 5% of customers churn, a model that always says "stays" is 95% accurate and useless.
 - **Perfect separation.** If one predictor splits the 0s and 1s perfectly, the coefficients run off to infinity and statsmodels raises an error. The usual fixes are more data, dropping that predictor, or regularisation.
 
-For a full worked case, 7.6 Step 4 fits a churn model with several predictors, a train/test split, AUC and a confusion matrix.
+For a full worked case, 7.7 Step 4 fits a churn model with several predictors, a train/test split, AUC and a confusion matrix.
 
 ---
 

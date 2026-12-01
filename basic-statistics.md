@@ -10,7 +10,7 @@
 ![scikit--learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikit-learn&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-**8 parts + 5 appendices**  ·  **50 Python examples**  ·  **Beginner → Confident**
+**8 parts + 5 appendices**  ·  **51 Python examples**  ·  **Beginner → Confident**
 
 ---
 
@@ -139,32 +139,33 @@
   - [6.8 Overfitting and Underfitting](#68-overfitting-and-underfitting)
   - [6.9 Logistic Regression: When the Answer Is Yes or No](#69-logistic-regression-when-the-answer-is-yes-or-no)
   - [6.10 Try it](#610-try-it)
-- [🛠️ PART 7, Non-Parametric Methods and Practical Data Science Topics](#-part-7-non-parametric-methods-and-practical-data-science-topics)
+- [🛠️ PART 7: Non-Parametric Methods and Practical Data Science Topics](#-part-7-non-parametric-methods-and-practical-data-science-topics)
   - [7.1 When the Normal Assumption Fails](#71-when-the-normal-assumption-fails)
   - [7.2 Non-Parametric (Rank-Based) Tests](#72-non-parametric-rank-based-tests)
     - [The main tests](#the-main-tests)
     - [The permutation test: what would chance do?](#the-permutation-test-what-would-chance-do)
-  - [7.3 Robust Statistics, Describing Data That Misbehaves](#73-robust-statistics-describing-data-that-misbehaves)
-    - [The breakdown point, the key idea](#the-breakdown-point-the-key-idea)
+  - [7.3 Robust Statistics: Describing Data That Misbehaves](#73-robust-statistics-describing-data-that-misbehaves)
+    - [The breakdown point: the key idea](#the-breakdown-point-the-key-idea)
     - [The robust toolkit](#the-robust-toolkit)
   - [7.4 Categorical Data: Proportions, Odds and Ratios](#74-categorical-data-proportions-odds-and-ratios)
     - [Proportion](#proportion)
     - [The three risk measures](#the-three-risk-measures)
     - [What a chi-square test cannot tell you](#what-a-chi-square-test-cannot-tell-you)
-  - [7.5 Time Series, A Brief, Honest Introduction](#75-time-series-a-brief-honest-introduction)
+  - [7.5 Time Series: A Brief, Honest Introduction](#75-time-series-a-brief-honest-introduction)
     - [The three ingredients of any time series](#the-three-ingredients-of-any-time-series)
     - [Why time series break ordinary statistics](#why-time-series-break-ordinary-statistics)
     - [Stationarity, in plain words](#stationarity-in-plain-words)
-    - [Autocorrelation (ACF), "does today predict tomorrow?"](#autocorrelation-acf-does-today-predict-tomorrow)
-  - [7.6 A Complete Worked Example: Customer Churn](#76-a-complete-worked-example-customer-churn)
+    - [Autocorrelation (ACF): "does today predict tomorrow?"](#autocorrelation-acf-does-today-predict-tomorrow)
+  - [7.6 The Bootstrap: The Universal Escape Hatch](#76-the-bootstrap-the-universal-escape-hatch)
+  - [7.7 A Complete Worked Example: Customer Churn](#77-a-complete-worked-example-customer-churn)
     - [The business question](#the-business-question)
-    - [The bootstrap, the universal escape hatch](#the-bootstrap-the-universal-escape-hatch)
-    - [Step 1, Load and inspect](#step-1-load-and-inspect)
-    - [Step 2, Descriptive statistics FIRST (Part 1)](#step-2-descriptive-statistics-first-part-1)
-    - [Step 3, Is the difference real? (Part 5)](#step-3-is-the-difference-real-part-5)
-    - [Step 4, Logistic regression (Part 6 logic, for a binary outcome)](#step-4-logistic-regression-part-6-logic-for-a-binary-outcome)
-    - [Step 5, Decision, with uncertainty attached](#step-5-decision-with-uncertainty-attached)
+    - [Step 1: Load and inspect](#step-1-load-and-inspect)
+    - [Step 2: Descriptive statistics FIRST (Part 1)](#step-2-descriptive-statistics-first-part-1)
+    - [Step 3: Is the difference real? (Part 5)](#step-3-is-the-difference-real-part-5)
+    - [Step 4: Logistic regression (6.9, on the churn data)](#step-4-logistic-regression-69-on-the-churn-data)
+    - [Step 5: Decision, with uncertainty attached](#step-5-decision-with-uncertainty-attached)
     - [How to defend this analysis in an interview](#how-to-defend-this-analysis-in-an-interview)
+  - [7.8 Try it](#78-try-it)
 - [📎 Appendices](#-appendices)
   - [🧾 APPENDIX A, Formula Sheet](#-appendix-a-formula-sheet)
     - [A.1 Descriptive](#a1-descriptive)
@@ -1234,7 +1235,7 @@ Where you meet it: every "is this worth doing?" question.
   E[gain per customer] = 0.1 * 100 - 5 = +5   -> worth sending, on average
 ```
 
-If the offer only worked 4% of the time, the same sum gives 0.04 * 100 - 5 = -1. You would lose money on every customer, on average. Expected value turns a vague "it might work" into a number you can decide on. The churn case in 7.6 ends with this exact sum.
+If the offer only worked 4% of the time, the same sum gives 0.04 * 100 - 5 = -1. You would lose money on every customer, on average. Expected value turns a vague "it might work" into a number you can decide on. The churn case in 7.7 ends with this exact sum.
 
 ```python
 import numpy as np
@@ -3803,7 +3804,7 @@ What changes from linear regression:
 - **The score.** R^2 does not apply. Score on held-out rows with AUC or log loss, and check the class balance first. If 5% of customers churn, a model that always says "stays" is 95% accurate and useless.
 - **Perfect separation.** If one predictor splits the 0s and 1s perfectly, the coefficients run off to infinity and statsmodels raises an error. The usual fixes are more data, dropping that predictor, or regularisation.
 
-For a full worked case, 7.6 Step 4 fits a churn model with several predictors, a train/test split, AUC and a confusion matrix.
+For a full worked case, 7.7 Step 4 fits a churn model with several predictors, a train/test split, AUC and a confusion matrix.
 
 ---
 
@@ -3834,9 +3835,11 @@ Work these out first, then check below.
 
 ---
 
-## 🛠️ PART 7, Non-Parametric Methods and Practical Data Science Topics
+## 🛠️ PART 7: Non-Parametric Methods and Practical Data Science Topics
 
 *Real data breaks rules. This part covers what to do then.*
+
+By the end of this part you can pick a test that survives skew and outliers, describe messy data without letting one bad row win, report a lift the honest way, avoid the usual time-series traps, put an interval on any statistic with the bootstrap, and walk a churn question from raw rows to a decision.
 
 ### 7.1 When the Normal Assumption Fails
 
@@ -3895,12 +3898,14 @@ print(f"logged : skew={pd.Series(log_inc).skew():.2f}")   # much closer to 0
 # does a t-test survive the transform?
 a = rng.exponential(scale=2, size=60)
 b = rng.exponential(scale=2.5, size=60)
-print("raw t-test   p =", stats.ttest_ind(a, b, equal_var=False).pvalue)
-print("log t-test   p =", stats.ttest_ind(np.log(a), np.log(b), equal_var=False).pvalue)
+print("raw t-test   p =", stats.ttest_ind(a, b, equal_var=False).pvalue)       # 0.21
+print("log t-test   p =", stats.ttest_ind(np.log(a), np.log(b), equal_var=False).pvalue)  # 0.71
 
 # and a non-parametric one, which needs no transformation at all
-print("Mann-Whitney p =", stats.mannwhitneyu(a, b, alternative="two-sided").pvalue)
+print("Mann-Whitney p =", stats.mannwhitneyu(a, b, alternative="two-sided").pvalue)  # 0.41
 ```
+
+Raw skew 4.15 becomes -0.07 after the log. As for the tests: none of them finds the gap, even though b's true mean is 25% higher. Sixty per group is too few for data this noisy, and a power analysis (5.2) would have said so up front. Note also that three tests on the same data gave three different p-values. Choose the test before you look, never the one with the smallest p.
 
 ---
 
@@ -3949,8 +3954,8 @@ assumptions *do* hold. That is the trade-off, robustness for power.
 
 The honest caveat, which is worth knowing before you use it: the Mann-Whitney test
 strictly tests whether one distribution is *stochastically larger* than the other.
-It is equivalent to "the means differ" only when both groups have the **same
-shape** (in particular, both normal or both skewed the same way). If group A is
+It reads as "one group is shifted higher" (higher median, higher mean) only when
+both groups have the **same shape** (both normal, or both skewed the same way). If group A is
 normal and group B is heavily skewed, a significant Mann-Whitney result does
 **not** cleanly mean "B's median is higher". Always plot the two box plots
 before interpreting.
@@ -3961,8 +3966,8 @@ A rule of thumb for choosing:
 flowchart TD
     Q{"Is the data normal enough,<br/>and n reasonably large?"}
     Q -->|Yes| P["Parametric test<br/>t-test / ANOVA<br/>MORE POWERFUL"]
-    Q -->|No| L["Try a log or sqrt<br/>transform first"]
-    Q -->|No| NP["Non-parametric test<br/>SAFER"]
+    Q -->|"No: skewed, positive values"| L["Try a log or sqrt<br/>transform first"]
+    Q -->|"No: ranks, ratings, wild outliers"| NP["Non-parametric test<br/>SAFER"]
     L --> R{"Did the transform<br/>help?"}
     R -->|Yes| P
     R -->|No| NP
@@ -3982,24 +3987,24 @@ a = np.array([12, 15, 14, 13, 900, 14, 12, 13, 15, 14])
 b = np.array([20, 22, 21, 19, 23, 21, 20, 22, 21, 23])
 
 # --- parametric (misleading here: one outlier, 900, dominates the mean of a) ---
-print("t-test   :", stats.ttest_ind(a, b, equal_var=False))
+print("t-test   :", stats.ttest_ind(a, b, equal_var=False))   # p = 0.38, fooled
 
 # --- non-parametric (only ranks matter) ---
 u, p = stats.mannwhitneyu(a, b, alternative="two-sided")
-print(f"Mann-Whitney U={u}, p={p:.5f}")
+print(f"Mann-Whitney U={u}, p={p:.5f}")      # U=10.0, p=0.00268: b is higher
 
 # Wilcoxon signed-rank for PAIRED data
 before = np.array([200, 210, 190, 220, 205, 198, 500])
 after  = np.array([190, 195, 180, 200, 195, 185, 470])
-print("Wilcoxon :", stats.wilcoxon(after, before))
+print("Wilcoxon :", stats.wilcoxon(after, before))        # p = 0.016, all 7 fell
 
 # Kruskal-Wallis for 3+ groups
 g1 = rng.normal(10, 1, 30); g2 = rng.normal(10, 1, 30); g3 = rng.normal(13, 1, 30)
-print("Kruskal  :", stats.kruskal(g1, g2, g3))
+print("Kruskal  :", stats.kruskal(g1, g2, g3))            # p ~ 1e-13, g3 stands out
 
 # Friedman for matched groups (e.g. 3 treatments, same 20 patients)
 f1 = rng.normal(10, 1, 20); f2 = rng.normal(11, 1, 20); f3 = rng.normal(12, 1, 20)
-print("Friedman :", stats.friedmanchisquare(f1, f2, f3))
+print("Friedman :", stats.friedmanchisquare(f1, f2, f3))  # p = 0.0007
 
 # the ultra-safe sign test -- only counts how many values went down
 d = after - before
@@ -4052,19 +4057,24 @@ n = len(a)
 sims = np.array([(lambda q: q[:n].mean() - q[n:].mean())(rng.permutation(pool))
                  for _ in range(10000)])
 p_perm = (np.abs(sims) >= abs(obs)).mean()
-print(f"observed gap = {obs:.2f}, permutation p = {p_perm:.4f}")
-print(f"t-test p     = {stats.ttest_ind(a, b, equal_var=False).pvalue:.2g}")
-print(f"Mann-Whitney = {stats.mannwhitneyu(a, b, alternative='two-sided').pvalue:.2g}")
+print(f"observed gap = {obs:.2f}, permutation p = {p_perm:.4f}")   # 7.38, 0.0002
+print(f"t-test p     = {stats.ttest_ind(a, b, equal_var=False).pvalue:.2g}")              # 3.5e-08
+print(f"Mann-Whitney = {stats.mannwhitneyu(a, b, alternative='two-sided').pvalue:.2g}")   # 0.00089
 ```
 
+All three agree the gap is real. Why is the permutation p so much bigger than the t-test's? Eight plus eight values can be split into two groups of eight in only 12,870 ways, and every value in `b` beats every value in `a`. That is the most extreme split there is, in either direction, so the exact p is 2 / 12,870 = 0.00016. With small samples, the data itself puts a floor under p. The t-test's 3.5e-08 comes from a bell-curve assumption, not from the data.
+
+`scipy.stats.permutation_test` does the same job in one call once the idea is clear.
+
 ---
-### 7.3 Robust Statistics, Describing Data That Misbehaves
+
+### 7.3 Robust Statistics: Describing Data That Misbehaves
 
 A **robust** statistic is one that is not unduly influenced by a few extreme
 values. Robustness is exactly what Part 1 taught us to want, and here is the
 formal vocabulary for it.
 
-#### The breakdown point, the key idea
+#### The breakdown point: the key idea
 
 **The breakdown point is the fraction of your data that can be corrupted to
 "infinity" before the statistic itself becomes infinity.**
@@ -4126,9 +4136,9 @@ x = np.array([12, 14, 13, 15, 14, 12, 16, 13, 14, 15, 500])  # one bad row
 s = pd.Series(x)
 
 print("mean   :", s.mean().round(2), " median:", s.median())      # 58 vs 14
-print("std    :", round(s.std(ddof=1), 2))
+print("std    :", round(s.std(ddof=1), 2))                          # 146.6
 mad = np.median(np.abs(x - np.median(x)))
-print("MAD    :", mad, " -> robust sigma =", round(1.4826*mad, 3))
+print("MAD    :", mad, " -> robust sigma =", round(1.4826*mad, 3))  # 1.0 -> 1.483
 
 # outlier detection: the fragile way vs the robust way
 z_naive   = (s - s.mean()) / s.std(ddof=1)
@@ -4136,13 +4146,22 @@ z_robust  = (s - s.median()) / (1.4826 * mad)
 out = pd.DataFrame({"value": s, "z_naive": z_naive.round(2),
                     "z_robust": z_robust.round(2)})
 print(out)
-print("flagged (|z|>3) naive  :", out.index[out.z_naive.abs()  > 3].tolist())
-print("flagged (|z|>3.5) robust:", out.index[out.z_robust.abs() > 3.5].tolist())
+print("flagged (|z|>3) naive  :", out.index[out.z_naive.abs()  > 3].tolist())   # [10], z = 3.02
+print("flagged (|z|>3.5) robust:", out.index[out.z_robust.abs() > 3.5].tolist())  # [10], z = 328
 
 # 20% trimmed mean: drop the bottom and top 20% first
 from scipy.stats import trim_mean
-print("20% trimmed mean:", round(trim_mean(x, 0.2), 3))
+print("20% trimmed mean:", round(trim_mean(x, 0.2), 3))                           # 14.0
+
+# now add a second bad row: the naive rule goes blind
+x2 = np.append(x, 480)
+s2 = pd.Series(x2)
+mad2 = np.median(np.abs(x2 - np.median(x2)))
+print("naive z :", ((s2 - s2.mean()) / s2.std(ddof=1)).round(2).tolist()[-2:])    # [2.19, 2.09]
+print("robust z:", ((s2 - s2.median()) / (1.4826 * mad2)).round(0).tolist()[-2:])  # [328.0, 314.0]
 ```
+
+The naive z-score only just catches one bad row (3.02). With 11 rows it cannot go much higher: the largest possible |z| is (n - 1) / sqrt(n) = 3.02. Add a second bad row and both hide behind each other, at 2.19 and 2.09. This is called **masking**. The robust z still flags them at over 300.
 
 Robust statistics are not the universal answer, because they throw away
 information. If your data is clean and normal, the mean and SD are *more*
@@ -4151,6 +4170,7 @@ are insurance you pay for with a small efficiency loss, and you should buy that
 insurance when your data is genuinely suspect.
 
 ---
+
 ### 7.4 Categorical Data: Proportions, Odds and Ratios
 
 Part 5.6 handled categorical data with a chi-square test. Now the **effect
@@ -4281,25 +4301,30 @@ se = np.sqrt(p_a*(1-p_a)/n_a + p_b*(1-p_b)/n_b)
 z = diff / se
 pval = 2 * stats.norm.sf(abs(z))
 ci = (diff - 1.96*se, diff + 1.96*se)
-print(f"z = {z:.2f}  p = {pval:.4f}")
-print(f"95% CI for the difference: ({ci[0]*100:.2f}pp, {ci[1]*100:.2f}pp)")
+print(f"z = {z:.2f}  p = {pval:.4f}")                                  # z = 3.11  p = 0.0018
+print(f"95% CI for the difference: ({ci[0]*100:.2f}pp, {ci[1]*100:.2f}pp)")  # (0.54pp, 2.40pp)
 
 # 2x2 check: the same test as a chi-square
 table = np.array([[conv_a, n_a-conv_a], [conv_b, n_b-conv_b]])
 chi2, p_chi, dof, expected = stats.chi2_contingency(table, correction=False)
-print(f"chi2={chi2:.3f} p={p_chi:.4f}  expected={expected.ravel()}")
+print(f"chi2={chi2:.3f} p={p_chi:.4f}  expected={expected.ravel()}")   # 9.696, same p: chi2 = z^2
 
-print("B conversion 95% CI:", proportion_confint(conv_b, n_b, method="wilson"))
+lo_b, hi_b = proportion_confint(conv_b, n_b, method="wilson")
+print(f"B conversion 95% CI: ({lo_b:.4f}, {hi_b:.4f})")                 # (0.1285, 0.1419)
 
 # relative risk, odds ratio, and their CIs
 t2x2 = Table2x2(np.array([[conv_b, n_b-conv_b], [conv_a, n_a-conv_a]]))
-print("risk ratio :", t2x2.riskratio, " CI:", t2x2.riskratio_confint())
-print("odds ratio :", t2x2.oddsratio, " CI:", t2x2.oddsratio_confint())
+rr_lo, rr_hi = t2x2.riskratio_confint()
+or_lo, or_hi = t2x2.oddsratio_confint()
+print(f"risk ratio : {t2x2.riskratio:.3f}  CI ({rr_lo:.3f}, {rr_hi:.3f})")   # 1.122 (1.044, 1.207)
+print(f"odds ratio : {t2x2.oddsratio:.3f}  CI ({or_lo:.3f}, {or_hi:.3f})")   # 1.141 (1.050, 1.240)
 
 # effect size for a chi-square: Cramer's V  (sqrt(chi2 / (n * min(r-1, c-1))))
 n = table.sum()
-print(f"Cramer's V = {np.sqrt(chi2 / (n * 1)):.4f}")
+print(f"Cramer's V = {np.sqrt(chi2 / (n * 1)):.4f}")                       # 0.0220
 ```
+
+The odds ratio (1.14) sits a little above the risk ratio (1.12), as it always does when the outcome is not rare. With 12% conversion they are close. At 50% they would split far apart, as the table above showed.
 
 **Interpreting effect sizes for categorical data (Cramer's V):**
 
@@ -4309,9 +4334,11 @@ print(f"Cramer's V = {np.sqrt(chi2 / (n * 1)):.4f}")
 | 0.3 | medium |
 | 0.5+ | large |
 
+By that table, V = 0.022 is "tiny", yet the same result is a 12% lift that may be worth a lot of money. Generic labels like small and large do not know your business. For an A/B test, the lift with its CI is the effect size to report. Cramer's V earns its place on bigger tables, like contract type vs churn in 7.7.
+
 ---
 
-### 7.5 Time Series, A Brief, Honest Introduction
+### 7.5 Time Series: A Brief, Honest Introduction
 
 **A time series is data where the *order* of observation carries information.**
 That single fact changes the rules.
@@ -4385,7 +4412,7 @@ behind confidence intervals) require stationarity. The standard fix is to
   diff:      -,  +3,  -2,  +7,  +4     <- the trend is gone
 ```
 
-#### Autocorrelation (ACF), "does today predict tomorrow?"
+#### Autocorrelation (ACF): "does today predict tomorrow?"
 
 ```text
   lag 0 (today with itself)   = +1.00   (trivially)
@@ -4436,20 +4463,23 @@ noise = rng.normal(0, 1.5, n)
 s = pd.Series(trend + weekly + noise, index=dates, name="y")
 
 print(s.describe())
-print("rolling mean (7d):\n", s.rolling(7).mean().head(8).round(2))
+print("rolling mean (7d):\n", s.rolling(7).mean().head(8).round(2))   # first 6 are NaN
 
 # ADF test for stationarity  (H0: the series has a unit root, i.e. is NOT stationary)
 adf = adfuller(s, autolag="AIC")
 print(f"ADF statistic={adf[0]:.3f}  p-value={adf[1]:.4f}   "
       f"{'stationary (reject unit root)' if adf[1] < 0.05 else 'non-stationary (keep unit root)'}")
+# ADF statistic=0.136  p-value=0.9684   non-stationary: the trend
 
 # differencing removes the trend
 d = s.diff().dropna()
-print("ADF after 1st difference p =", round(adfuller(d)[1], 4))
+print("ADF after 1st difference p =", round(adfuller(d)[1], 4))     # 0.0: stationary now
 
 # autocorrelation
 acf = sm.tsa.acf(s.dropna(), nlags=21, fft=True)
-print("ACF lags 0-7:", np.round(acf[:8], 2))    # lag 7 is elevated: weekly cycle
+print("ACF lags 0-7:", np.round(acf[:8], 2))
+# [1. 0.88 0.76 0.67 0.66 0.73 0.82 0.85]: dips, then climbs back at lag 7
+# the slow fade is the trend; the climb back at lag 7 is the weekly cycle
 
 # decomposition
 from statsmodels.tsa.seasonal import seasonal_decompose
@@ -4462,31 +4492,28 @@ train, test = s[:160], s[160:]
 # naive baseline: "tomorrow equals today"
 naive_pred = pd.Series([train.iloc[-1]] * len(test), index=test.index)
 
+# seasonal naive: "same weekday last week", repeated forward
+last_week = train.iloc[-7:].to_numpy()
+snaive_pred = pd.Series(np.resize(last_week, len(test)), index=test.index)
+
 # ARIMA (stationary model on the differenced series)
 fit = sm.tsa.ARIMA(train, order=(1, 1, 1)).fit()
 fc = fit.get_forecast(steps=len(test))
 arima_pred = pd.Series(fc.predicted_mean, index=test.index)
 
-print("naive  MAE:", round((test - naive_pred).abs().mean(), 3))
-print("ARIMA  MAE:", round((test - arima_pred).abs().mean(), 3))
-# ^ if ARIMA barely wins, the naive baseline may be the right production choice
+print("naive          MAE:", round((test - naive_pred).abs().mean(), 3))   # 4.57
+print("seasonal naive MAE:", round((test - snaive_pred).abs().mean(), 3))  # 3.3
+print("ARIMA(1,1,1)   MAE:", round((test - arima_pred).abs().mean(), 3))   # 4.469
 ```
 
+ARIMA beats "tomorrow equals today" by a hair, and a one-line "same day last week" beats them both. This ARIMA has no weekly term, so it cannot see the cycle the ACF just showed you. Two lessons: always try the baseline that matches the pattern you found, and a fancy model that loses to it should not ship. (Add the trend to the seasonal naive, and the error drops further. Simple ideas, stacked, go a long way.)
+
 ---
-### 7.6 A Complete Worked Example: Customer Churn
 
-**This section is the one to re-read before any project or interview.** It ties
-every part of the book into a single realistic workflow.
+### 7.6 The Bootstrap: The Universal Escape Hatch
 
-#### The business question
-
-> "Churn is 32% this quarter. Should we launch a retention campaign, and if so,
-> for which customers?"
-
-#### The bootstrap, the universal escape hatch
-
-Before the full example, one technique that solves "I do not know the
-distribution" problems. Learn it and you can analyse almost anything.
+One technique solves most "I do not know the distribution" problems. Learn it
+and you can put an interval on almost anything.
 
 **The idea:** you cannot compute the sampling distribution analytically, so
 **simulate** it by resampling.
@@ -4530,14 +4557,14 @@ boot_means = [rng.choice(x, size=len(x), replace=True).mean() for _ in range(B)]
 boot_means = np.array(boot_means)
 
 lo, hi = np.percentile(boot_means, [2.5, 97.5])
-print(f"mean          = {x.mean():.3f}")
-print(f"bootstrap 95% CI = ({lo:.3f}, {hi:.3f})")
+print(f"mean          = {x.mean():.3f}")                 # 38192.799
+print(f"bootstrap 95% CI = ({lo:.3f}, {hi:.3f})")        # (34121.853, 42743.005)
 
 # the textbook CI leans on the CLT; with n = 500 it lands close to the bootstrap,
 # but for small skewed samples the two can disagree a lot
-from scipy import stats
 se_naive = x.std(ddof=1) / np.sqrt(len(x))
 print(f"naive (normal) CI = ({x.mean()-1.96*se_naive:.3f}, {x.mean()+1.96*se_naive:.3f})")
+# (33874.744, 42510.855): close, but the bootstrap leans right, like the data
 
 # --- bootstrap the DIFFERENCE between two groups (the A/B test) -----------
 a = rng.lognormal(10, 1.0, 300)
@@ -4548,17 +4575,39 @@ boot_diff = np.array([rng.choice(b, len(b), replace=True).mean()
                       - rng.choice(a, len(a), replace=True).mean()
                       for _ in range(B)])
 lo, hi = np.percentile(boot_diff, [2.5, 97.5])
-print(f"\nobserved difference = {obs_diff:.3f}")
-print(f"bootstrap 95% CI      = ({lo:.3f}, {hi:.3f})")
-print("significant?" , "YES" if lo > 0 else "NO -- CI includes zero")
+print(f"\nobserved difference = {obs_diff:.3f}")          # 11159.880
+print(f"bootstrap 95% CI      = ({lo:.3f}, {hi:.3f})")    # (26.856, 22223.943)
+print("significant?" , "YES" if lo > 0 else "NO -- CI includes zero")   # YES, just
+
+# --- the same, in one call: scipy's bootstrap (BCa corrects for skew) ------
+from scipy import stats
+res = stats.bootstrap((x,), np.mean, n_resamples=10_000, method="BCa",
+                      random_state=rng)
+print(res.confidence_interval)    # about (34,400, 43,000)
 ```
+
+Read the A/B interval honestly. "Significant" here hangs on a lower end of 27 next to a gap of 11,160. The data are consistent with b being barely higher or nearly twice as far ahead. Report the interval, not just the YES.
+
+The bootstrap works for any statistic you can compute: a median, a ratio of two means, a 90th percentile, an AUC. Swap `.mean()` for your function and the recipe is unchanged.
 
 **Bootstrap rule of thumb:** you need roughly `B >= 1000` to `10000` resamples
 for a stable 95% interval. The bootstrap is a **computational** method, so it is
 slow for big data, but it needs far fewer assumptions than a formula, which is
 usually a very good trade.
 
-#### Step 1, Load and inspect
+---
+
+### 7.7 A Complete Worked Example: Customer Churn
+
+**This section is the one to re-read before any project or interview.** It ties
+every part of the book into a single realistic workflow.
+
+#### The business question
+
+> "Churn is 32% this quarter. Should we launch a retention campaign, and if so,
+> for which customers?"
+
+#### Step 1: Load and inspect
 
 ```python
 import numpy as np, pandas as pd
@@ -4584,7 +4633,7 @@ print(df.shape)
 print(df.head())
 ```
 
-#### Step 2, Descriptive statistics FIRST (Part 1)
+#### Step 2: Descriptive statistics FIRST (Part 1)
 
 ```python
 # Step 2 -- runs after the Step 1 block above, which builds df
@@ -4595,10 +4644,10 @@ import seaborn as sns
 print(df[["tenure", "monthly", "support"]].describe().round(2))
 
 # churn rate
-print(f"\noverall churn rate = {df['churn'].mean():.1%}")     # ~30-35%
+print(f"\noverall churn rate = {df['churn'].mean():.1%}")     # 33.8%
 
 # is monthly_charges skewed?  (decide mean vs median here)
-print("skew:", df["monthly"].skew().round(2))                # > 0 -> use median
+print("skew:", df["monthly"].skew().round(2))                # 2.18 -> use median
 
 # churn by category -- box plot + grouped mean
 print(df.groupby("contract")["churn"].agg(["count", "mean"]).round(3))
@@ -4614,7 +4663,7 @@ axes[2].set_title("churn vs tenure")
 plt.tight_layout(); plt.show()
 ```
 
-#### Step 3, Is the difference real? (Part 5)
+#### Step 3: Is the difference real? (Part 5)
 
 ```python
 # Step 3 -- runs after Steps 1-2 above, which build df
@@ -4632,7 +4681,7 @@ print(f"chi2 = {chi2:.2f}, p = {p:.3g}  (expected counts all >= 5? "
 
 # effect size, not just significance
 n_tot = ct.values.sum()
-print(f"Cramer's V = {np.sqrt(chi2 / n_tot):.3f}")
+print(f"Cramer's V = {np.sqrt(chi2 / n_tot):.3f}")       # 0.197: small to medium
 
 # numeric -> compare medians (skewed!), so Mann-Whitney is the right call
 churned   = df.loc[df.churn == 1, "monthly"]
@@ -4640,6 +4689,7 @@ retained  = df.loc[df.churn == 0, "monthly"]
 u, p = stats.mannwhitneyu(churned, retained, alternative="two-sided")
 print(f"Mann-Whitney p = {p:.3g}  "
       f"medians: churned {churned.median():.2f} vs retained {retained.median():.2f}")
+# p = 0.104, medians 37.17 vs 35.99: no clear gap in charges
 
 # tenure is not skewed and n is large -> Welch t-test is fine, and we report its CI
 res = stats.ttest_ind(df.loc[df.churn==1,"tenure"], df.loc[df.churn==0,"tenure"],
@@ -4647,15 +4697,16 @@ res = stats.ttest_ind(df.loc[df.churn==1,"tenure"], df.loc[df.churn==0,"tenure"]
 d = df.loc[df.churn==1,"tenure"].mean() - df.loc[df.churn==0,"tenure"].mean()
 ci = res.confidence_interval()
 print(f"tenure difference = {d:.2f} months  95% CI = ({ci.low:.2f}, {ci.high:.2f})  p = {res.pvalue:.3g}")
+# -10.36 months (-11.52, -9.21): churners are about 10 months newer
 ```
 
-The honest summary of Step 3: churners differ significantly in tenure and
-contract. Plan and support look different in the tables, but they were not
+The honest summary of Step 3: churners differ clearly in tenure and
+contract, and not clearly in monthly charges. Plan and support look different in the tables, but they were not
 tested here. We have shown **association**. To say contract type
 *causes* churn you would need a randomised experiment, and you cannot randomly
 assign contract terms.
 
-#### Step 4, Logistic regression (Part 6 logic, for a binary outcome)
+#### Step 4: Logistic regression (6.9, on the churn data)
 
 ```python
 # Step 4 -- runs after Steps 1-3 above, which build df
@@ -4709,7 +4760,7 @@ automatically. The logistic model's real value is that its **coefficients are
 interpretable**, which is valuable when you must justify a decision to a
 non-technical stakeholder.
 
-#### Step 5, Decision, with uncertainty attached
+#### Step 5: Decision, with uncertainty attached
 
 ```text
   A month-to-month, 2-month-tenure, Basic-plan customer
@@ -4726,6 +4777,24 @@ non-technical stakeholder.
           (customers saved) x (their value) - (cost of the offer)
     - that the model finds ASSOCIATION, not necessarily causation
 ```
+
+The expected-value sum from 2.7, on the held-out customers. Say an offer costs 5, a saved customer is worth 100, and the offer saves one in four of the customers who were about to leave:
+
+```python
+# Step 5 -- runs after Step 4 above, which builds pred for the test rows
+value, cost, save_rate = 100, 5, 0.25
+gain = pred * save_rate * value - cost         # expected gain per customer
+
+print(f"break-even p_churn = {cost / (save_rate * value):.2f}")   # 0.20
+for rule, mask in [("everyone", pred >= 0), ("p >= 0.5", pred >= 0.5),
+                   ("p >= 0.2", pred >= 0.2)]:
+    print(f"{rule:9s}: {mask.sum():4d} offers, expected gain {gain[mask].sum():6.0f}")
+# everyone : 1250 offers, expected gain   4515
+# p >= 0.5 :   244 offers, expected gain   2396
+# p >= 0.2 :   968 offers, expected gain   4946
+```
+
+The 0.5 cut-off from Step 4 leaves half the money on the table. The right threshold comes from the costs, not from the model: send the offer whenever `p * 0.25 * 100 > 5`, that is whenever p > 0.2.
 
 **Refinement: uplift modelling.** Churn probability is not the same as
 *sensitivity to treatment*. Some high-risk customers would churn no matter what
@@ -4760,6 +4829,30 @@ Every item in that list is a concept from this book.
 
 ---
 
+### 7.8 Try it
+
+Work these out first, then check below.
+
+**Q1.** Support response times (minutes) are badly right-skewed, with a few 10-hour waits. You compare two teams, 25 tickets each. What do you do before testing, and which tests would you consider?
+
+**Q2.** Six delivery times: 18, 21, 19, 20, 22, 950 minutes. Describe the centre and spread so the 950 does not take over, and say whether 950 is an outlier.
+
+**Q3.** A drug cuts the risk of a side effect from 4% to 3%. Give the relative risk, the relative reduction, the absolute reduction and the NNT. Which would you put in the headline?
+
+**Q4.** A colleague forecasts daily orders. They split the days into train and test at random and report a very low error. What is wrong, and what should they compare against?
+
+**Q5.** You need a 95% CI for the **median** order value of 400 orders, and you have no formula for it. How do you get one?
+
+**Q6.** A retention offer costs 10. A saved customer is worth 200. The offer saves one in five of the customers who were about to leave. Above which predicted churn probability should you send it?
+
+**Answers**
+
+1. Plot both groups first (box plots or histograms). If every time is positive, try a log transform and a Welch t-test on the logs. Otherwise, or if the log does not fix the shape, use Mann-Whitney U. Pick one before you see the p-values.
+2. Median 20.5 minutes. The MAD is 1.5, so the robust SD is 1.4826 x 1.5 = 2.2 minutes. The robust z for 950 is (950 - 20.5) / 2.2, about 420, so it is an outlier by any rule. Then find out why: a typo, a lost parcel, or a real 16-hour delivery.
+3. RR = 0.03 / 0.04 = 0.75, so a 25% relative reduction. Absolute reduction = 1 percentage point, NNT = 1 / 0.01 = 100. Lead with the absolute numbers ("4% to 3%, treat 100 people to prevent one case"), since "25% lower" sounds bigger than it is.
+4. A random split lets the model train on days after the ones it is tested on, which cannot happen in production. Split by time: train on the oldest days, test on the newest. Then compare against a naive and a seasonal-naive ("same day last week") baseline.
+5. Bootstrap it. Resample the 400 orders with replacement, take the median, repeat 10,000 times, and read off the 2.5th and 97.5th percentiles. Or `stats.bootstrap((orders,), np.median)`.
+6. Expected gain = p x 0.2 x 200 - 10, which is positive when p > 10 / 40 = 0.25. Send it to everyone with a predicted churn probability above 25%.
 
 ---
 

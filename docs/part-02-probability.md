@@ -497,7 +497,7 @@ Where you meet it: every "is this worth doing?" question.
   E[gain per customer] = 0.1 * 100 - 5 = +5   -> worth sending, on average
 ```
 
-If the offer only worked 4% of the time, the same sum gives 0.04 * 100 - 5 = -1. You would lose money on every customer, on average. Expected value turns a vague "it might work" into a number you can decide on. The churn case in 7.6 ends with this exact sum.
+If the offer only worked 4% of the time, the same sum gives 0.04 * 100 - 5 = -1. You would lose money on every customer, on average. Expected value turns a vague "it might work" into a number you can decide on. The churn case in 7.7 ends with this exact sum.
 
 ```python
 import numpy as np
