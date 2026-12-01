@@ -10,7 +10,7 @@
 ![scikit--learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikit-learn&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-**8 parts + 5 appendices**  ·  **39 Python examples**  ·  **Beginner → Confident**
+**8 parts + 5 appendices**  ·  **41 Python examples**  ·  **Beginner → Confident**
 
 ---
 
@@ -85,22 +85,26 @@
   - [3.4 Continuous Cheat Sheet](#34-continuous-cheat-sheet)
   - [3.5 Choosing a Distribution (a decision flow)](#35-choosing-a-distribution-a-decision-flow)
   - [3.6 Try it](#36-try-it)
-- [🔍 PART 4, Sampling and Estimation](#-part-4-sampling-and-estimation)
-  - [4.1 Population vs Sample, The Core Idea](#41-population-vs-sample-the-core-idea)
+- [🔍 PART 4: Sampling and Estimation](#-part-4-sampling-and-estimation)
+  - [4.1 Population vs Sample: The Core Idea](#41-population-vs-sample-the-core-idea)
   - [4.2 Sampling Methods](#42-sampling-methods)
     - [1. Simple Random Sampling (SRS)](#1-simple-random-sampling-srs)
     - [2. Systematic Sampling](#2-systematic-sampling)
     - [3. Stratified Sampling](#3-stratified-sampling)
     - [4. Cluster Sampling](#4-cluster-sampling)
-    - [5. Convenience and Voluntary Response, the biased ones](#5-convenience-and-voluntary-response-the-biased-ones)
-  - [4.3 Bias, The Silent Killer](#43-bias-the-silent-killer)
+    - [5. Convenience and Voluntary Response: the biased ones](#5-convenience-and-voluntary-response-the-biased-ones)
+    - [Sampling in pandas](#sampling-in-pandas)
+  - [4.3 Bias: The Silent Killer](#43-bias-the-silent-killer)
     - [Types of bias you must know](#types-of-bias-you-must-know)
     - [Missing data matters too](#missing-data-matters-too)
   - [4.4 The Central Limit Theorem (CLT)](#44-the-central-limit-theorem-clt)
+    - [SD vs SE: the mix-up to avoid](#sd-vs-se-the-mix-up-to-avoid)
   - [4.5 Point Estimate vs Interval Estimate](#45-point-estimate-vs-interval-estimate)
     - [Finding point estimates: maximum likelihood in five minutes](#finding-point-estimates-maximum-likelihood-in-five-minutes)
   - [4.6 Confidence Intervals](#46-confidence-intervals)
+    - [See the 95% for yourself](#see-the-95-for-yourself)
     - [Confidence intervals for other quantities](#confidence-intervals-for-other-quantities)
+  - [4.7 Try it](#47-try-it)
 - [🧪 PART 5, Hypothesis Testing](#-part-5-hypothesis-testing)
   - [5.1 The Core Logic](#51-the-core-logic)
   - [5.2 The Hypotheses](#52-the-hypotheses)
@@ -1833,15 +1837,21 @@ Work these out first, then check below. Use scipy for the arithmetic if you like
 5. No. `sf(10)` is P(X > 10), which is "at least 11". For "at least 10", use `sf(9)`.
 
 ---
-## 🔍 PART 4, Sampling and Estimation
+## 🔍 PART 4: Sampling and Estimation
 
 *This is where statistics becomes genuinely powerful: drawing conclusions about
 millions from an inspection of a thousand.*
 
-### 4.1 Population vs Sample, The Core Idea
+By the end of this part you can draw a fair sample in pandas, spot the biases that more data will not fix, tell an SD from an SE, and build and explain a confidence interval.
 
-We **never** measure the whole population. We measure a sample and then *guess*
+### 4.1 Population vs Sample: The Core Idea
+
+We almost **never** measure the whole population. We measure a sample and then *guess*
 about the population, quantifying how badly we might be wrong.
+
+"But I have every row in my database." Even then, you usually want to say
+something about *next* month's customers, or the users who have not signed up
+yet. This year's data is a sample of that bigger story.
 
 ```mermaid
 flowchart LR
@@ -1873,6 +1883,7 @@ as `1/sqrt(n)`.
 
 ```text
   To halve the margin of error, you must QUADRUPLE the sample size.
+  (95% margin for a proportion near 50%)
   n = 1,000   -> MOE ~ +/- 3.1 percentage points
   n = 4,000   -> MOE ~ +/- 1.55
   n = 10,000  -> MOE ~ +/- 1.0
@@ -1954,7 +1965,7 @@ hundreds.
 **Rule of thumb:** stratified for *accuracy* (you already have subgroup info),
 cluster for *cost/simplicity* (you cannot easily reach individuals).
 
-#### 5. Convenience and Voluntary Response, the biased ones
+#### 5. Convenience and Voluntary Response: the biased ones
 
 - **Convenience:** survey whoever is nearby, your friends, the people who
   responded on social media. Used constantly and dangerously.
@@ -1966,12 +1977,48 @@ cluster for *cost/simplicity* (you cannot easily reach individuals).
 > sample.** A survey of your classmates is not a study of Indian consumers, no
 > matter how large it is.
 
+#### Sampling in pandas
+
+Simple random and stratified samples are one line each:
+
+```python
+import numpy as np, pandas as pd
+
+rng = np.random.default_rng(0)
+df = pd.DataFrame({
+    "city":  rng.choice(["Delhi", "Mumbai", "Pune"], 10_000, p=[0.6, 0.3, 0.1]),
+    "spend": rng.lognormal(6, 1, 10_000).round(),
+})
+
+# simple random sample: every row equally likely
+srs = df.sample(n=200, random_state=1)
+
+# stratified: 2% from EACH city, so the city mix is exact
+strat = df.groupby("city").sample(frac=0.02, random_state=1)
+
+print(df["city"].value_counts(normalize=True).round(2).to_dict())     # the population
+print(srs["city"].value_counts(normalize=True).round(2).to_dict())    # close, by luck
+print(strat["city"].value_counts(normalize=True).round(2).to_dict())  # 0.6 / 0.3 / 0.1
+```
+
+You already use stratified sampling if you have written
+`train_test_split(..., stratify=y)`. It keeps the share of each class the same in
+train and test, which matters most when one class is rare.
+
 ---
 
-### 4.3 Bias, The Silent Killer
+### 4.3 Bias: The Silent Killer
 
 **Bias is a systematic error that does not shrink as you collect more data.**
 It is far more dangerous than random sampling error.
+
+The famous warning is the 1936 US election. A magazine, the *Literary Digest*,
+mailed millions of ballots to people listed in phone books and car registrations,
+got about 2.4 million back, and predicted a clear loss for Roosevelt. He won in a
+landslide. In the Great Depression, people with phones and cars were richer than
+average, and the people who chose to reply were not typical either. A pollster
+with a far smaller but better-chosen sample called it right. A huge biased sample
+just gives you the wrong answer with great confidence.
 
 ![A two-by-two quadrant of bias against precision, showing that low bias with high variance is noisy but unbiased, while high bias with low variance is consistently wrong](statistics-figures/precision-vs-accuracy.svg)
 
@@ -2022,17 +2069,22 @@ they look different?*
 `df.dropna()` silently assumes MCAR. Knowing the difference is a genuine
 interview-worthy skill.
 
+Two quick checks before you drop or fill anything:
+
+- `df.isna().mean()` shows the share missing in each column. A column that is 40% empty needs a decision, not a default.
+- Compare rows with and without the gap. If customers with no recorded income also spend much less, the missingness is telling you something. That is a hint it is not MCAR.
+
 ---
 
 ### 4.4 The Central Limit Theorem (CLT)
 
- whatever shape your data has, the *distribution of its mean*
+The CLT says: whatever shape your data has, the *distribution of its mean*
 becomes approximately normal as the sample grows.
 
 The CLT is an averaging machine. Take a wild, lumpy set of numbers,
 average them, and the result smooths out into a nice bell curve. This is why
-politicians' approval ratings hover around a stable value: different polls return
-similar numbers even though individual opinions are scattered and polarised.
+two well-run polls of 1,000 people land close to each other, even though
+individual opinions are scattered and polarised.
 
 **The formal statement:**
 
@@ -2048,7 +2100,8 @@ similar numbers even though individual opinions are scattered and polarised.
 Three things to remember:
 
 1. The CLT works for *any* population (skewed, bimodal, uniform). It needs only
-   finite variance and independence, which is what makes it so powerful.
+   independent draws from the same population with a finite variance, which is
+   what makes it so powerful.
 2. The centre stays at mu (unbiased).
 3. The spread shrinks as `1/sqrt(n)`. Your estimate gets more precise with more
    data, and you can predict exactly how much.
@@ -2074,8 +2127,25 @@ Two caveats (say these in any interview):
   test statistic (large n)      =  (x-bar - mu) / (s / sqrt(n))   ~ z
 ```
 
-Notice that **the only difference from the naive version is the `sqrt(n)` in the
-denominator.** That single fact is the engine behind most of Part 5.
+The key piece is `sigma / sqrt(n)`, the spread of the *average*. That single
+fact is the engine behind most of Part 5.
+
+#### SD vs SE: the mix-up to avoid
+
+```text
+SD (standard deviation) : how much INDIVIDUAL values vary      s
+SE (standard error)     : how much your AVERAGE would vary     s / sqrt(n)
+                          if you repeated the study
+```
+
+Delivery times with SD 12 minutes, from 100 orders. Individual orders swing by
+about 12 minutes. The average of 100 orders would only swing by 12 / 10 = 1.2
+minutes from study to study. More data shrinks the SE. It does not shrink the
+SD, because customers do not get more alike just because you counted more of
+them.
+
+Report the SD when you describe the data ("orders vary a lot"). Report the SE,
+or better a CI, when you describe how sure you are of the average.
 
 ```python
 import numpy as np
@@ -2159,7 +2229,23 @@ x = rng.normal(68, 12, size=500)
 print("MLE mu-hat:", round(float(x.mean()), 2))       # ~68
 print("MLE sigma2 (n):", round(float(((x - x.mean())**2).mean()), 2))
 print("sample var (n-1):", round(float(x.var(ddof=1)), 2))  # a touch larger
+
+# what a model library does under the hood: search for the best parameter.
+# waiting times, exponential with an unknown rate lambda
+from scipy import stats, optimize
+waits = rng.exponential(scale=4, size=300)
+
+def neg_log_lik(lam):
+    return -np.sum(stats.expon.logpdf(waits, scale=1 / lam))
+
+best = optimize.minimize_scalar(neg_log_lik, bounds=(0.01, 5), method="bounded")
+print("searched lambda-hat:", round(best.x, 4))           # the optimiser's answer
+print("formula 1/x-bar   :", round(1 / waits.mean(), 4))  # the same number
 ```
+
+The optimiser and the pen-and-paper formula agree. For models with no neat
+formula, such as logistic regression, the search is all there is. That is what
+`.fit()` is doing.
 
 ---
 
@@ -2216,6 +2302,41 @@ Your particular interval is one draw from that family.
 > **In words:** Repeat the study and about 95% of intervals will cover the truth. The
 > other 5% are meant to miss.
 
+One more trap: a CI for the mean is not a range for single values. (65.65, 70.35)
+says where the *average* mark probably is. It does not say 95% of students score
+in that range. With an SD of 12, individual marks spread far wider, roughly
+68 +/- 1.96 x 12 = (44.5, 91.5). That wider range is a prediction interval.
+
+#### See the 95% for yourself
+
+Simulate 10,000 studies where you know the truth, build an interval each time,
+and count how often it covers the truth. Do it with z and with t, at a small
+and a normal sample size:
+
+```python
+import numpy as np
+from scipy import stats
+
+rng = np.random.default_rng(5)
+true_mean, sd, reps = 50, 10, 10_000
+
+for n in [5, 30]:
+    x = rng.normal(true_mean, sd, size=(reps, n))    # 10,000 studies of size n
+    m = x.mean(axis=1)
+    se = x.std(axis=1, ddof=1) / np.sqrt(n)
+    for name, crit in [("z", 1.96), ("t", stats.t.ppf(0.975, n - 1))]:
+        covered = (m - crit * se <= true_mean) & (true_mean <= m + crit * se)
+        print(f"n={n:2d}  {name}: {covered.mean():.3f}")
+# n= 5  z: 0.882   <- promised 95%, delivered 88%
+# n= 5  t: 0.953
+# n=30  z: 0.941
+# n=30  t: 0.950
+```
+
+With 5 rows, the z interval quietly breaks its promise. The t interval keeps it.
+That is the whole reason t exists: it pays for not knowing sigma with a slightly
+wider interval.
+
 **Confidence levels:**
 
 | Level | Critical value (z) | Wider or narrower? |
@@ -2244,8 +2365,9 @@ precision against the risk of a false conclusion.
 **Proportion CI note:** a **Wald interval** (`p +/- 1.96*SE`) performs badly for
 small n or p near 0 or 1. Use the **Wilson score interval** instead
 (`statsmodels.stats.proportion.proportion_confint(..., method="wilson")`). This is a real,
-practical gotcha: for a dataset with 3 successes out of 20, the Wald interval
-can even extend below 0, which is impossible.
+practical gotcha: for 3 successes out of 20, the Wald formula gives
+(-0.006, 0.306). A negative rate is impossible. (statsmodels quietly clips it to
+0, which hides the problem.) Wilson gives (0.052, 0.360), which is sensible.
 
 **Choosing your sample size (planning ahead):**
 
@@ -2262,6 +2384,11 @@ can even extend below 0, which is impossible.
   n for 95% CI, +/- 2% :  n = 0.9604 / 0.02^2 = 2401
   n for 95% CI, +/- 1% :  n = 0.9604 / 0.01^2 = 9604
 ```
+
+Notice what is missing: the population size. About 1,068 people give +/- 3% for
+a city or for a whole country. Precision depends on how many you ask, not on
+what fraction of the population they are (as long as the population is much
+bigger than the sample).
 
 ```python
 import numpy as np
@@ -2285,6 +2412,33 @@ print("wilson:", proportion_confint(successes, total, method="wilson"))
 print("wald  :", proportion_confint(successes, total, method="normal"))
 print(proportion_confint(successes, total, method="beta"))   # exact (Clopper-Pearson)
 ```
+
+---
+
+### 4.7 Try it
+
+Work these out first, then check below.
+
+**Q1.** A food app wants to know how happy its users are. It shows a pop-up survey to users who open the app this week. Name two biases.
+
+**Q2.** 400 delivery times have mean 32 minutes and SD 10. What is the SE of the mean? What is the 95% CI?
+
+**Q3.** A colleague says "SD is 10, so our average is accurate to about 10 minutes." What is wrong?
+
+**Q4.** You want to estimate a conversion rate within +/- 2 percentage points, 95% confidence, with no idea of the rate. How many users do you need? Does it matter whether you have 1 lakh (100,000) or 1 crore (10 million) users?
+
+**Q5.** 2 out of 25 trial users upgraded. Which CI method should you use, and why not Wald?
+
+**Q6.** True or false: "95% CI (30.0, 34.0) means 95% of deliveries take between 30 and 34 minutes."
+
+**Answers**
+
+1. Selection bias: only active users who open the app this week are asked, and people who quit unhappy are missing (survivorship too). Voluntary response: people who bother to answer pop-ups are not typical.
+2. SE = 10 / sqrt(400) = 0.5. CI = 32 +/- 1.96 x 0.5 = (31.02, 32.98).
+3. The SD describes single deliveries. The average is far more stable: its SE is 0.5 minutes with 400 orders.
+4. n = 0.9604 / 0.02^2 = 2,401. The total user count does not matter, as long as it is much bigger than the sample.
+5. Wilson. With a small n and a rate near 0, Wald is too narrow and its lower end can drop below 0.
+6. False. It is about the *average* delivery time. Single deliveries spread much wider.
 
 ---
 ## 🧪 PART 5, Hypothesis Testing
