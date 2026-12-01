@@ -17,7 +17,7 @@
 ## 📑 Table of Contents
 
 - [🚀 Getting Started](#-getting-started)
-- [🎯 PART 0, Orientation: What Statistics Is, and Why](#-part-0-orientation-what-statistics-is-and-why)
+- [🎯 PART 0: Orientation (What Statistics Is, and Why)](#-part-0-orientation-what-statistics-is-and-why)
   - [0.1 Statistics = Decision-Making Under Uncertainty](#01-statistics--decision-making-under-uncertainty)
   - [0.2 Why a Data Science Student Cannot Escape It](#02-why-a-data-science-student-cannot-escape-it)
   - [0.3 The Two Branches](#03-the-two-branches)
@@ -167,7 +167,7 @@
     - [How to defend this analysis in an interview](#how-to-defend-this-analysis-in-an-interview)
   - [7.8 Try it](#78-try-it)
 - [📎 Appendices](#-appendices)
-  - [🧾 APPENDIX A, Formula Sheet](#-appendix-a-formula-sheet)
+  - [🧾 APPENDIX A: Formula Sheet](#-appendix-a-formula-sheet)
     - [A.1 Descriptive](#a1-descriptive)
     - [A.2 Correlation and Regression](#a2-correlation-and-regression)
     - [A.3 Probability](#a3-probability)
@@ -176,21 +176,21 @@
     - [A.6 Hypothesis Testing](#a6-hypothesis-testing)
     - [A.7 Robust Statistics](#a7-robust-statistics)
     - [A.8 Effect Sizes](#a8-effect-sizes)
-  - [📋 APPENDIX B, Distribution and Test Cheat Tables](#-appendix-b-distribution-and-test-cheat-tables)
+  - [📋 APPENDIX B: Distribution and Test Cheat Tables](#-appendix-b-distribution-and-test-cheat-tables)
     - [B.1 Discrete distributions at a glance](#b1-discrete-distributions-at-a-glance)
     - [B.2 Continuous distributions at a glance](#b2-continuous-distributions-at-a-glance)
     - [B.3 Which test? (the decision tree)](#b3-which-test-the-decision-tree)
     - [B.4 Choosing a significance level](#b4-choosing-a-significance-level)
     - [B.5 Effect size reference](#b5-effect-size-reference)
-  - [✍️ APPENDIX C, Practice Questions with Worked Answers](#-appendix-c-practice-questions-with-worked-answers)
+  - [✍️ APPENDIX C: Practice Questions with Worked Answers](#-appendix-c-practice-questions-with-worked-answers)
     - [C.1 Descriptive Statistics](#c1-descriptive-statistics)
     - [C.2 Probability](#c2-probability)
     - [C.3 Distributions](#c3-distributions)
     - [C.4 Estimation and Testing](#c4-estimation-and-testing)
     - [C.5 Correlation and Regression](#c5-correlation-and-regression)
     - [C.6 Exam-style Short Answers (write these out in full)](#c6-exam-style-short-answers-write-these-out-in-full)
-  - [📖 APPENDIX D, Glossary](#-appendix-d-glossary)
-  - [🚨 APPENDIX E, Top 20 Statistical Mistakes in Data Science](#-appendix-e-top-20-statistical-mistakes-in-data-science)
+  - [📖 APPENDIX D: Glossary](#-appendix-d-glossary)
+  - [🚨 APPENDIX E: Top 20 Statistical Mistakes in Data Science](#-appendix-e-top-20-statistical-mistakes-in-data-science)
 - [🙌 Closing Note](#-closing-note)
 
 ## 🚀 Getting Started
@@ -209,7 +209,7 @@ statistics. Every idea is presented the same way:
 
 ---
 
-## 🎯 PART 0, Orientation: What Statistics Is, and Why
+## 🎯 PART 0: Orientation (What Statistics Is, and Why)
 
 ### 0.1 Statistics = Decision-Making Under Uncertainty
 
@@ -4861,7 +4861,7 @@ Work these out first, then check below.
 Formula sheets, cheat tables, worked practice questions, a glossary,
 and the mistakes that trip up most data scientists.
 
-### 🧾 APPENDIX A, Formula Sheet
+### 🧾 APPENDIX A: Formula Sheet
 
 *Everything in one place. Greek letters = population, Latin = sample.*
 
@@ -4872,30 +4872,36 @@ mean (x-bar)                 = (1/n) SUM xi
 median                       = the 50th percentile
 mode                         = the most frequent value
 range                        = max - min
-variance (sample, s^2)       = (1/(n-1)) SUM (xi - x-bar)^2
-variance (population, sigma^2)= (1/n) SUM (xi - mu)^2
+variance (sample, s^2)       = (1/(n-1)) SUM (xi - x-bar)^2    (pandas default)
+variance (population)        = (1/n) SUM (xi - mu)^2          (numpy default)
 standard deviation           = sqrt(variance)
+coefficient of variation     = s / x-bar
 IQR                          = Q3 - Q1
 outlier fences               = Q1 - 1.5*IQR   and   Q3 + 1.5*IQR
 skewness                     = [(1/n) SUM (xi - x-bar)^3] / s^3
-kurtosis                     = [(1/n) SUM (xi - x-bar)^4] / s^4
-z-score                      = (x - x-bar) / s
-z for a raw value            = (x - mu) / sigma
+kurtosis                     = [(1/n) SUM (xi - x-bar)^4] / s^4   (normal = 3)
+excess kurtosis              = kurtosis - 3                       (what pandas .kurt() shows)
+z-score (sample)             = (x - x-bar) / s
+z-score (population)         = (x - mu) / sigma
 ```
+
+pandas `.skew()` and `.kurt()` add small-sample corrections, so they differ a little from these textbook forms on small data.
 
 #### A.2 Correlation and Regression
 
 ```text
 covariance                   = (1/(n-1)) SUM (xi - x-bar)(yi - y-bar)
 Pearson r                    = cov(x,y) / (s_x * s_y)
+Spearman rho                 = Pearson r computed on the ranks
 r^2                          = (explained variation) / (total variation)
-R^2 for simple regression     = r^2
+R^2 for simple regression    = r^2
 adjusted R^2                 = 1 - (1 - R^2)(n-1)/(n-p-1)
-regression slope (b1)        = cov(x,y) / var(x)
+regression slope (b1)        = cov(x,y) / var(x)  =  r * s_y / s_x
 regression intercept (b0)    = y-bar - b1 * x-bar
 line                         = y = b0 + b1*x + e
 residual                     = e = y - y-hat
 VIF                          = 1 / (1 - R^2_i)
+log-odds                     = ln( p / (1 - p) )
 logistic model               = p(x) = 1 / (1 + exp(-(b0 + b1*x1 + ...)))
 odds ratio                   = exp(coefficient)
 ```
@@ -4905,12 +4911,14 @@ odds ratio                   = exp(coefficient)
 ```text
 P(A), equally likely outcomes = number of favourable / total outcomes
 P(A or B)  disjoint          = P(A) + P(B)
-P(A or B)  overlapping        = P(A) + P(B) - P(A and B)
+P(A or B)  overlapping       = P(A) + P(B) - P(A and B)
 P(not A)                     = 1 - P(A)
+P(at least one)              = 1 - P(none)
 P(A and B)  independent      = P(A) * P(B)
 P(A | B)                     = P(A and B) / P(B)
 P(A | B)  independent        = P(A)
 law of total probability     = SUM P(A|Bi) * P(Bi)
+expected value               = E[X] = SUM x * P(x)
 ```
 
 **Bayes' theorem:**
@@ -4926,6 +4934,7 @@ P(A | B)  =  -------------------------
 ```text
 P(n, r)  = n! / (n - r)!              order matters
 C(n, r)  = n! / [ r! (n - r)! ]       order does not matter
+n^r                                   r picks, repeats allowed, order matters
 ```
 
 #### A.4 Distributions
@@ -4935,11 +4944,12 @@ Bernoulli(p)     P(X=1) = p                        E = p              Var = p(1-
 Binomial(n,p)    P(X=k) = C(n,k) p^k (1-p)^(n-k)   E = np             Var = np(1-p)
 Poisson(lambda)  P(X=k) = e^-lambda lambda^k / k!   E = lambda         Var = lambda
 Geometric(p)     P(X=k) = (1-p)^(k-1) p            E = 1/p            Var = (1-p)/p^2
-Hypergeometric   P(X=k) = C(K,k)C(N-K,n-k)/C(N,n) E = nK/N
+Hypergeometric   P(X=k) = C(K,k)C(N-K,n-k)/C(N,n)  E = nK/N
+                 Var = n (K/N)(1 - K/N)(N - n)/(N - 1)
 Uniform(a,b)     f(x) = 1/(b-a)                     E = (a+b)/2       Var = (b-a)^2/12
-Normal(mu,s^2)   f(x) = 1/(s*sqrt(2pi)) e^(-(x-mu)^2/2s^2)
+Normal(mu,sigma^2)  f(x) = 1/(sigma*sqrt(2pi)) e^(-(x-mu)^2/(2 sigma^2))
                                                      E = mu            Var = sigma^2
-Exponential(l)  f(x) = lambda e^(-lambda x)         E = 1/lambda      Var = 1/lambda^2
+Exponential(lambda) f(x) = lambda e^(-lambda x)     E = 1/lambda      Var = 1/lambda^2
 Beta(a,b)        f(x) = x^(a-1)(1-x)^(b-1)/B(a,b)   E = a/(a+b)       Var = ab/[(a+b)^2(a+b+1)]
 ```
 
@@ -4957,12 +4967,14 @@ Beta(a,b)        f(x) = x^(a-1)(1-x)^(b-1)/B(a,b)   E = a/(a+b)       Var = ab/[
 #### A.5 Sampling and Estimation
 
 ```text
-standard error of the mean   = sigma / sqrt(n)          <- note the sqrt(n)!
+standard error of the mean    = sigma / sqrt(n), estimated by s / sqrt(n)   <- note the sqrt(n)!
 95% CI for a mean (z)         = x-bar +/- 1.96 * (s/sqrt(n))
 95% CI for a mean (t)         = x-bar +/- t(0.025, n-1) * (s/sqrt(n))
 95% CI for a proportion       = p-hat +/- 1.96 * sqrt(p-hat(1-p-hat)/n)
+                                (Wald; use Wilson when n is small or p is near 0 or 1)
 CI for a difference of means  = (x1-bar - x2-bar) +/- z*sqrt(s1^2/n1 + s2^2/n2)
-CI for a correlation          = Fisher z: z = 0.5 ln[(1+r)/(1-r)]
+CI for a correlation          = Fisher z = 0.5 ln[(1+r)/(1-r)], then z +/- 1.96/sqrt(n-3),
+                                then convert both ends back with r = tanh(z)
 CI for an odds ratio          = ln(OR) +/- 1.96 * sqrt(1/a + 1/b + 1/c + 1/d)
 
 power                         = 1 - beta
@@ -4970,6 +4982,8 @@ Type I error (alpha)          = P(reject H0 | H0 true)
 Type II error (beta)          = P(fail to reject H0 | H0 false)
 sample size for a mean        = (1.96 * sigma / E)^2
 sample size for a proportion  = 1.96^2 * p(1-p) / E^2
+A/B test, users per arm       ~ 16 * p(1-p) / delta^2    (alpha 0.05, power 80%)
+                                (delta = the lift to detect; 10% -> 11% gives ~15,000)
 ```
 
 **Central Limit Theorem:**
@@ -5015,13 +5029,14 @@ Cramer's V           = sqrt(chi^2 / (n * min(r-1, c-1)))
 odds ratio           = (a*d)/(b*c)     for a 2x2 table
 risk ratio           = risk1 / risk0
 absolute risk diff   = p0 - p1
+relative lift        = p1 / p0 - 1
 NNT                  = 1 / |absolute risk difference|
 R^2                  = 1 - SSE/SST
 log-loss (cross-entropy) = -SUM [y*log(p) + (1-y)*log(1-p)]
 ```
 
 ---
-### 📋 APPENDIX B, Distribution and Test Cheat Tables
+### 📋 APPENDIX B: Distribution and Test Cheat Tables
 
 #### B.1 Discrete distributions at a glance
 
@@ -5031,7 +5046,7 @@ log-loss (cross-entropy) = -SUM [y*log(p) + (1-y)*log(1-p)]
 | Binomial | Bin(n,p) | n, p | 0..n | np | np(1-p) | n independent yes/no trials | `stats.binom` |
 | Poisson | Poi(lambda) | lambda | 0,1,2,... | lambda | lambda | rare events per interval | `stats.poisson` |
 | Geometric | Geo(p) | p | 1,2,3,... | 1/p | (1-p)/p^2 | trials to first success | `stats.geom` |
-| Hypergeometric | Hyper(N,K,n) | N,K,n | max(0, n-N+K)..min(K,n) | nK/N | nK/N (1-K/N)(N-n)/(N-1) | sampling without replacement | `stats.hypergeom` |
+| Hypergeometric | Hyper(N,K,n) | N,K,n | max(0, n-N+K)..min(K,n) | nK/N | nK/N (1-K/N)(N-n)/(N-1) | sampling without replacement | `stats.hypergeom(M=N, n=K, N=n)`, careful: scipy's letters differ |
 
 #### B.2 Continuous distributions at a glance
 
@@ -5039,13 +5054,15 @@ log-loss (cross-entropy) = -SUM [y*log(p) + (1-y)*log(1-p)]
 |---|---|---|---|---|---|
 | Uniform | Unif(a,b) | (a+b)/2 | (b-a)^2/12 | flat | `stats.uniform` |
 | Normal | N(mu, sigma^2) | mu | sigma^2 | symmetric bell | `stats.norm` |
-| Log-normal | LN(mu, sigma) | e^(mu+sigma^2/2) | (e^sigma^2-1)e^(2mu+sigma^2) | right-skewed | `stats.lognorm` |
-| Exponential | Exp(lambda) | 1/lambda | 1/lambda^2 | right-skewed | `stats.expon` |
-| Gamma | Gam(a, rate) | a/rate | a/rate^2 | right-skewed | `stats.gamma` |
+| Log-normal | LN(mu, sigma), of log X | e^(mu+sigma^2/2) | (e^sigma^2-1)e^(2mu+sigma^2) | right-skewed | `stats.lognorm(s=sigma, scale=e^mu)` |
+| Exponential | Exp(lambda) | 1/lambda | 1/lambda^2 | right-skewed | `stats.expon(scale=1/lambda)` |
+| Gamma | Gam(a, rate) | a/rate | a/rate^2 | right-skewed | `stats.gamma(a, scale=1/rate)` |
 | Beta | Beta(a,b) | a/(a+b) | ab/[(a+b)^2(a+b+1)] | on [0,1] | `stats.beta` |
-| Student t | t(df) | 0 (or mu) | df/(df-2) for df > 2 | bell, fat tails | `stats.t` |
+| Student t | t(df) | 0 for df > 1 | df/(df-2) for df > 2 | bell, fat tails | `stats.t` |
 | Chi-square | chi2(df) | df | 2*df | right-skewed | `stats.chi2` |
-| F | F(d1,d2) | d2/(d2-2) | ... | right-skewed | `stats.f` |
+| F | F(d1,d2) | d2/(d2-2) for d2 > 2 | 2 d2^2 (d1+d2-2) / [d1 (d2-2)^2 (d2-4)] for d2 > 4 | right-skewed | `stats.f` |
+
+scipy uses `scale` where most books use a rate. If a number looks wildly off, check that first.
 
 #### B.3 Which test? (the decision tree)
 
@@ -5058,10 +5075,10 @@ flowchart TD
     A2 -->|same people measured twice| A22["Paired t-test<br/>ttest_rel"]
     Q -->|"Compare 3 or more means"| B1{"Independent<br/>or matched?"}
     B1 -->|independent| B11["One-way ANOVA<br/>f_oneway"]
-    B1 -->|matched| B12["Friedman test"]
+    B1 -->|matched| B12["Repeated-measures ANOVA<br/>(or Friedman)"]
     Q -->|"Compare CATEGORIES<br/>(counts in a table)"| C1{"Expected cell<br/>counts >= 5?"}
     C1 -->|yes| C11["Chi-square test<br/>chi2_contingency"]
-    C1 -->|no| C12["Fisher's exact test"]
+    C1 -->|no| C12["Fisher's exact test<br/>fisher_exact"]
     Q -->|"Compare two PROPORTIONS"| C2["2x2 chi-square<br/>or proportion z-test"]
     Q -->|"Is there a RELATIONSHIP?"| D1{"Linear and normal?"}
     D1 -->|yes| D11["Pearson r"]
@@ -5081,6 +5098,18 @@ flowchart TD
     style D12 fill:#dbeafe,stroke:#0969da
     style E1 fill:#fff4e5,stroke:#bc4c00
 ```
+
+The tree gives the classic test for each case. If the data are skewed, ranked or full of outliers, and a log transform does not help, swap in the rank-based version (7.2):
+
+| Classic test | Rank-based swap | `scipy.stats` |
+|---|---|---|
+| Welch's t-test | Mann-Whitney U | `mannwhitneyu` |
+| Paired t-test | Wilcoxon signed-rank | `wilcoxon` |
+| One-way ANOVA | Kruskal-Wallis | `kruskal` |
+| Repeated-measures ANOVA | Friedman | `friedmanchisquare` |
+| Pearson r | Spearman rho | `spearmanr` |
+
+To predict rather than compare, use linear regression for a number (Part 6) and logistic regression for a yes/no outcome (6.9).
 
 #### B.4 Choosing a significance level
 
@@ -5104,11 +5133,16 @@ makes the error rate meaningful.
 | Cohen's d | 0.2 | small |
 | | 0.5 | medium |
 | | 0.8 | large |
-| Cramér's V | 0.1 / 0.3 / 0.5 | small / medium / large |
+| Cramér's V (2x2 table) | 0.1 / 0.3 / 0.5 | small / medium / large |
+| eta-squared (ANOVA) | 0.01 / 0.06 / 0.14 | small / medium / large |
 | R^2 | 0.02 / 0.13 / 0.26 | small / medium / large (Cohen) |
 
+These labels are generic defaults. Your field's own numbers matter more: a "small" 1-point lift in conversion can be worth millions (7.4).
+
 ---
-### ✍️ APPENDIX C, Practice Questions with Worked Answers
+### ✍️ APPENDIX C: Practice Questions with Worked Answers
+
+Each part ends with its own "Try it" section. The questions here mix topics, for revision once you have finished the book.
 
 #### C.1 Descriptive Statistics
 
@@ -5275,8 +5309,9 @@ SE approx = sqrt(0.05*0.95/50000 + 0.052*0.948/50000) = 0.00139
 z = 0.002/0.00139 = 1.44   ->  p ~ 0.15.   NOT significant.
 ```
 This is a real lesson: even 50,000 users per arm is not enough to reliably
-detect a 0.2 pp lift. Small effects need very large samples, so plan n with a
-power analysis before the test. Always state the effect size and the CI.
+detect a 0.2 pp lift. The rule of thumb in A.5 gives 16 x 0.051 x 0.949 / 0.002^2,
+about 194,000 per arm, for 80% power (statsmodels says about 190,000). Plan n
+with a power analysis before the test, and always state the effect size and the CI.
 
 #### C.5 Correlation and Regression
 
@@ -5327,7 +5362,7 @@ you keep it?
 7. What is multicollinearity, how do you detect it, and how do you fix it?
 8. Explain the difference between statistical significance and practical
    significance, with an example.
-9. What is the central limit theorem's role in constructing confidence intervals?
+9. Explain the difference between a standard deviation and a standard error, and when you would report each.
 10. Explain the base rate fallacy with a numerical example.
 
 Sample answer for Q3, listing what a p-value is NOT:
@@ -5337,16 +5372,17 @@ Sample answer for Q3, listing what a p-value is NOT:
 - NOT a measure of the size or importance of the effect
 
 ---
-### 📖 APPENDIX D, Glossary
+### 📖 APPENDIX D: Glossary
 
-**Accuracy**: how close a measure is to the true value. (See *precision*.)
+**Accuracy**: how close a measure is to the true value. (See *precision*.) In
+classification, accuracy also means the share of predictions that are right.
 
 **Alternative hypothesis (H1)**: the claim you suspect; carries the inequality.
 
 **Analysis of variance (ANOVA)**: a family of tests comparing the means of 3+
 groups, based on a ratio of between-group to within-group variation.
 
-**Arithmetic mean**: the sum of values divided by their count.
+**AUC (area under the ROC curve)**: the chance a model ranks a random positive above a random negative. 0.5 is a coin flip, 1.0 is perfect.
 
 **Autocorrelation**: correlation of a series with a lagged version of itself.
 
@@ -5364,6 +5400,8 @@ data.
 
 **Binomial distribution**: the count of successes in n independent trials.
 
+**Bootstrap**: resampling your own data with replacement, many times, to see how much a statistic wobbles. Gives an interval for almost any statistic.
+
 **Breakdown point**: the fraction of corrupted data a statistic can tolerate
 before becoming useless. Median: 50%. Mean: 0%.
 
@@ -5374,6 +5412,8 @@ approaches normality as n grows.
 
 **Coefficient of variation**: `SD / mean`, a relative measure of spread. Useful
 when means differ in scale or units.
+
+**Cohen's d**: the gap between two means in units of their pooled SD. 0.2 small, 0.5 medium, 0.8 large.
 
 **Complementary event**: the event "not A". `P(not A) = 1 - P(A)`.
 
@@ -5391,15 +5431,20 @@ variables crossed.
 **Continuous distribution**: a distribution over a continuum; probabilities are
 areas, not points.
 
-**Correlation**: the strength and direction of a linear relationship between two
-numeric variables. Always between -1 and 1.
+**Cook's distance**: how much the whole fitted regression moves when one point is deleted. Above 1 is a common flag.
+
+**Correlation**: the strength and direction of a relationship between two
+numeric variables. Always between -1 and 1. Pearson measures straight-line
+relationships; Spearman measures any steadily rising or falling one.
 
 **Covariance**: how two variables move together, in the units of the product
 of the two variables.
 
 **Cramér's V**: an effect size for a chi-square test.
 
-**Data**: recorded observations.
+**Cross-validation**: splitting the training data into k folds, training on k-1 and scoring on the one left out, k times over.
+
+**Data leakage**: a feature that would not be known at prediction time, making a model look better than it can be in use.
 
 **Degrees of freedom (df)**: the number of independent pieces of information
 available. Variance uses n-1; a t-test uses n-1 (or n1+n2-2).
@@ -5408,7 +5453,8 @@ available. Variance uses n-1; a t-test uses n-1 (or n1+n2-2).
 
 **Discrete distribution**: a distribution over countable values.
 
-**Dispersion**: how spread out the data is. (See *spread*.)
+**Dispersion**: how spread out the data is, measured by the range, IQR,
+variance, SD or MAD. (Also called *spread*.)
 
 **Effect size**: the magnitude of a relationship or difference, as opposed to
 its statistical significance. (Examples: Cohen's d, R^2, Cramér's V, NNT.)
@@ -5416,6 +5462,8 @@ its statistical significance. (Examples: Cohen's d, R^2, Cramér's V, NNT.)
 **Empirical rule**: 68-95-99.7: the proportion of normal data within 1, 2, 3 SD.
 
 **Estimate**: a sample statistic used as a guess for a population parameter.
+
+**Expected value**: the long-run average of a random quantity: `SUM x * P(x)`.
 
 **Fisher's exact test**: the exact test of independence for small samples or
 small expected counts.
@@ -5438,17 +5486,19 @@ enough evidence against the null hypothesis.
 **Independence**: knowing one event gives no information about another.
 `P(A and B) = P(A)P(B)`.
 
+**Independence assumption**: the regression assumption that observations do not
+influence one another.
+
 **Inferential statistics**: drawing conclusions about a population from a sample.
 
 **Interquartile range (IQR)**: `Q3 - Q1`, the width of the middle 50% of data.
 
-**Independence assumption**: the regression assumption that observations do not
-influence one another.
-
 **Kruskal-Wallis test**: the non-parametric alternative to one-way ANOVA.
 
 **Kurtosis**: how heavy-tailed a distribution is relative to a normal
-distribution.
+distribution. pandas `.kurt()` reports *excess* kurtosis, where a normal is 0.
+
+**Law of large numbers**: as you repeat something more times, the average of the results settles toward the expected value.
 
 **Leverage**: how extreme a point's predictor value is. A high-leverage point
 sits alone at the edge of the x range.
@@ -5460,27 +5510,32 @@ predictors.
 sigmoid of the linear predictor. Its coefficients are log-odds; exponentiate
 them to get odds ratios.
 
+**Log-normal distribution**: a right-skewed distribution whose log is normal. Common for incomes, prices and session times.
+
+**Log-odds (logit)**: `ln(p / (1 - p))`. Logistic regression is a straight line on this scale.
+
 **Mann-Whitney U test**: the non-parametric alternative to the independent
 t-test; compares ranks.
 
 **Margin of error**: `critical value x standard error`; the half-width of a
 confidence interval.
 
-**Median absolute deviation (MAD)**: the median of the absolute deviations from
-the median; a robust measure of spread.
+**Masking**: when several outliers inflate the mean and SD so much that none of them looks extreme by a z-score rule.
+
+**Maximum likelihood**: choosing the parameter values that make the observed data most probable.
 
 **Mean (average)**: the sum of values divided by their count.
 
 **Median**: the middle value of the sorted data. Robust.
+
+**Median absolute deviation (MAD)**: the median of the absolute deviations from
+the median; a robust measure of spread.
 
 **Mode**: the most frequent value. The only central tendency valid for
 categorical data.
 
 **Multicollinearity**: strong correlation among predictors, destabilising
 regression coefficients.
-
-**Multivariate normal**: the joint distribution of several normals; required
-for the standard bivariate correlation test.
 
 **Mutually exclusive**: two events that cannot both occur.
 
@@ -5493,20 +5548,26 @@ usually by working on ranks.
 **Null hypothesis (H0)**: the default claim, usually "no effect" or "no
 difference". The burden of proof is on the alternative.
 
-**Omitted variable bias**: bias in a coefficient caused by leaving out a
-variable that affects both x and y.
+**Number needed to treat (NNT)**: `1 / absolute risk reduction`: how many people must be treated for one to benefit.
+
+**Odds**: `p / (1 - p)`. A probability of 0.75 is odds of 3 (to 1).
+
+**Odds ratio**: the ratio of two odds. Close to the relative risk only when the outcome is rare.
 
 **One-tailed test**: a directional test (greater than or less than).
 
 **Outlier**: an observation unusually far from the rest.
 
-**p-value**: the probability of data at least as extreme as observed,
-**assuming H0 is true**.
+**Overfitting**: a model that has learned the noise in its training data. It scores well there and badly on new data.
 
 **Parameter**: a numerical characteristic of a population (mu, sigma, p).
 
+**Peeking (optional stopping)**: checking an A/B test repeatedly and stopping at the first p < 0.05. It inflates false positives well above 5%.
+
 **Percentile**: the value below which a given percentage of the data falls. The
 90th percentile has 90% of values below it.
+
+**Permutation test**: shuffling the group labels many times to see how often chance alone produces a gap as big as yours.
 
 **Poisson distribution**: the count of rare events in a fixed interval.
 
@@ -5517,6 +5578,8 @@ variable that affects both x and y.
 **Precision**: how close repeated measurements are to each other, whether or not
 they are close to the truth. (See *accuracy*.)
 
+**Prediction interval**: a range for one new observation. Wider than a confidence interval, which is for the mean.
+
 **Predictor / independent variable**: the input x in a model.
 
 **Probability**: a number between 0 and 1 expressing the likelihood of an event.
@@ -5524,8 +5587,13 @@ Read as a long-run frequency, or (in Bayesian work) as a degree of belief.
 
 **Proportion**: a count divided by its total.
 
+**p-value**: the probability of data at least as extreme as observed,
+**assuming H0 is true**.
+
 **p-value adjusted (FDR / Bonferroni)**: a p-value corrected for making many
 comparisons.
+
+**Q-Q plot**: sorted data plotted against the values a normal distribution would give. Points on the line mean roughly normal.
 
 **Quantile**: a value below which a given proportion of the data falls. (See
 *percentile*.)
@@ -5551,27 +5619,31 @@ performers often "improve" with no intervention at all.
 
 **Sample**: the subset of a population actually studied.
 
+**Sample ratio mismatch (SRM)**: an A/B split that differs from the planned ratio by more than chance allows. Usually a bug.
+
 **Sampling distribution**: the distribution of a statistic over repeated
 samples. The basis of all inference.
 
+**Simpson's paradox**: a trend that appears in every subgroup but reverses when the groups are pooled, because the groups are mixed unevenly.
+
 **Skewness**: the asymmetry of a distribution; positive (right) or negative
 (left).
+
+**Spearman rank correlation**: Pearson's r computed on the ranks. Measures any steadily rising or falling relationship, and resists outliers.
 
 **Spread**: how dispersed the data is. (See *dispersion*.)
 
 **Standard deviation**: the square root of the variance; roughly the typical
 distance from the mean, in the data's own units.
 
-**Standard error**: the SD of a statistic, not of the data:
-`SD / sqrt(n)`. Shrinks with the square root of n.
+**Standard error**: the SD of a statistic, not of the data. For the mean it is
+`SD / sqrt(n)`, so it shrinks with the square root of n.
 
 **Standard normal (Z)**: a normal distribution with mean 0 and SD 1.
 
+**Stationarity**: a time series whose mean, spread and autocorrelation stay the same over time.
+
 **Statistic**: a numerical characteristic of a sample (x-bar, s, p-hat).
-
-**Stem-and-leaf plot**: a compact text display of a distribution's shape.
-
-**Stochastic process**: a time-indexed family of random variables.
 
 **Sum of squares (SST, SSR, SSE)**: total, regression, and error variation in
 regression.
@@ -5592,11 +5664,15 @@ parameter it estimates.
 
 **Variance**: the average squared deviation from the mean.
 
+**Wilcoxon signed-rank test**: the non-parametric alternative to the paired t-test.
+
+**Wilson interval**: a confidence interval for a proportion that stays sensible with small n or p near 0 or 1, unlike the textbook (Wald) one.
+
 **z-score**: the number of standard deviations a value is from the mean.
 
 ---
 
-### 🚨 APPENDIX E, Top 20 Statistical Mistakes in Data Science
+### 🚨 APPENDIX E: Top 20 Statistical Mistakes in Data Science
 
 *Print this page and keep it near you.*
 
@@ -5618,7 +5694,7 @@ parameter it estimates.
 | 14 | Running 100 tests and reporting the best | Correct for multiple comparisons (Benjamini-Hochberg) |
 | 15 | Not checking residual assumptions in regression | Look at residual-vs-fitted, Q-Q and Scale-Location plots |
 | 16 | Reporting a relative risk without the baseline | A "50% reduction" from 2% to 1% is only 1pp absolute (NNT = 100) |
-| 17 | Skipping the log transform on right-skewed money data | `np.log1p` is your friend |
+| 17 | Peeking at an A/B test and stopping at the first p < 0.05 | Fix the sample size in advance with a power analysis, then look once (5.9) |
 | 18 | Treating 0-4 satisfaction ratings as interval data | Report the median and use rank-based methods |
 | 19 | Iterating on the test set until results look good | The test set is consumed the first time you look |
 | 20 | Believing a single metric tells the whole story | Always pair with a second view (a CI, a calibration curve, a confusion matrix) |
