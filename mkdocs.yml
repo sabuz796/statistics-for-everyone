@@ -1,34 +1,59 @@
 site_name: Basic Statistics for Data Science
+site_description: A free, interactive course in statistics for data science, with calculators, quizzes and progress tracking.
 site_url: https://sabuz796.github.io/basic-statistics-for-data-science/
 repo_url: https://github.com/sabuz796/basic-statistics-for-data-science
 edit_uri: edit/main/docs/
-copyright: MIT © the contributors — free for everyone, forever.
+copyright: MIT © the contributors. Free for everyone, forever.
 
 theme:
   name: material
+  # fonts load from stylesheets/learn.css, only the weights the theme uses
+  font: false
+  icon:
+    logo: material/chart-bell-curve-cumulative
+    repo: fontawesome/brands/github
+  favicon: assets/favicon.svg
   features:
     - navigation.top
     - navigation.footer
     - navigation.instant
+    - navigation.instant.progress
+    - navigation.tracking
     - navigation.path
+    - toc.follow
     - search.suggest
     - search.highlight
+    - search.share
     - content.code.copy
   palette:
-    - scheme: default
+    - media: "(prefers-color-scheme)"
       toggle:
-        icon: material/brightness-7
-        name: Switch to dark mode
-    - scheme: slate
-      toggle:
-        icon: material/brightness-4
+        icon: material/brightness-auto
         name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to system preference
 
 markdown_extensions:
+  - attr_list
+  - md_in_html
+  - tables
   - toc:
       permalink: true
   - pymdownx.highlight:
       anchor_linenums: true
+      pygments_lang_class: true
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
@@ -39,20 +64,32 @@ extra_javascript:
   # local mermaid so Material's built-in diagram support renders offline
   - js/mermaid.min.js
   - js/mermaid-config.js
+  # the learning layer: core first, then the parts that build on it
+  - js/sb-core.js
+  - js/sb-page.js
+  - js/sb-widgets.js
+  - js/sb-widgets-2.js
+  - js/sb-widgets-3.js
+  - js/sb-quiz-data.js
+  - js/sb-quiz.js
+  - js/sb-dashboard.js
 
 extra_css:
   - stylesheets/extra.css
+  - stylesheets/learn.css
+  - stylesheets/learn-ui.css
 
 nav:
   - Home: index.md
   - Getting Started: getting-started.md
-  - Part 0 — Orientation: part-00-orientation.md
-  - Part 1 — Descriptive: part-01-descriptive.md
-  - Part 2 — Probability: part-02-probability.md
-  - Part 3 — Distributions: part-03-distributions.md
-  - Part 4 — Sampling: part-04-sampling.md
-  - Part 5 — Testing: part-05-testing.md
-  - Part 6 — Regression: part-06-regression.md
-  - Part 7 — Practical: part-07-practical.md
+  - "Part 0: Orientation": part-00-orientation.md
+  - "Part 1: Descriptive": part-01-descriptive.md
+  - "Part 2: Probability": part-02-probability.md
+  - "Part 3: Distributions": part-03-distributions.md
+  - "Part 4: Sampling": part-04-sampling.md
+  - "Part 5: Testing": part-05-testing.md
+  - "Part 6: Regression": part-06-regression.md
+  - "Part 7: Practical": part-07-practical.md
   - Appendices: appendices.md
+  - Practice and revision: practice.md
   - Closing: closing.md
