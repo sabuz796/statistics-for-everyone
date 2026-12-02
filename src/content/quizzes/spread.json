@@ -1,0 +1,70 @@
+{
+ "summary": "Variance and standard deviation measure how far values typically sit from the mean.",
+ "keyPoints": [
+  "Variance is the average squared distance from the mean; SD is its square root, back in the data’s units.",
+  "Divide by n − 1 for a sample, because the sample mean already used one value.",
+  "Use the coefficient of variation to compare spreads on different scales."
+ ],
+ "questions": [
+  {
+   "q": "Why do we square the distances from the mean before averaging them?",
+   "options": [
+    {
+     "text": "Otherwise positive and negative distances cancel out to zero",
+     "correct": true,
+     "why": "Right. Squaring makes every distance count, and punishes big ones more."
+    },
+    {
+     "text": "To make the numbers bigger",
+     "correct": false,
+     "why": "Bigger is a side effect. The reason is that raw distances always sum to zero."
+    },
+    {
+     "text": "Because the mean is squared",
+     "correct": false,
+     "why": "The mean is not squared. The deviations are."
+    }
+   ]
+  },
+  {
+   "q": "Lateness has a standard deviation of 2.14 minutes. What does that mean in plain words?",
+   "options": [
+    {
+     "text": "A typical delivery is about 2 minutes away from the average lateness",
+     "correct": true,
+     "why": "Right. SD is a typical distance from the mean, in minutes."
+    },
+    {
+     "text": "Every delivery is exactly 2.14 minutes late",
+     "correct": false,
+     "why": "SD describes spread, not a value every delivery has."
+    },
+    {
+     "text": "Deliveries are late 2.14% of the time",
+     "correct": false,
+     "why": "SD is in the data’s units, minutes here, not a percentage."
+    }
+   ]
+  },
+  {
+   "q": "When should you divide by n − 1 instead of n?",
+   "options": [
+    {
+     "text": "When you have a sample and want to estimate the population’s spread",
+     "correct": true,
+     "why": "Right. Dividing by n would slightly underestimate it."
+    },
+    {
+     "text": "Always, no matter what",
+     "correct": false,
+     "why": "If you truly have the entire population, dividing by n is correct."
+    },
+    {
+     "text": "Only when n is large",
+     "correct": false,
+     "why": "It matters most for small n. For large n the two barely differ."
+    }
+   ]
+  }
+ ]
+}

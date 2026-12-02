@@ -1,0 +1,76 @@
+---
+title: "Z-scores"
+part: "part-1"
+order: 14
+number: "1.6"
+difficulty: "beginner"
+minutes: 6
+playground: "ZScore"
+kind: "lesson"
+sourceHeading: "1.6 Z-scores: how unusual is this value?"
+excerpt: "A z-score says how many standard deviations a value sits above or below the mean."
+---
+
+import Playground_ZScore from '../../components/playgrounds/ZScore.tsx';
+
+<Playground_ZScore client:visible />
+
+## What is it?
+
+A **z-score** says how many standard deviations a value sits above or below the mean.
+
+## Why should I care?
+
+"Unusual" depends on context. A height of 190 cm is tall for most adults but ordinary for basketball players. Z-scores put everything on the same ruler, so you can compare apples and oranges.
+
+## The math
+
+$$z = \frac{x - \bar{x}}{s}$$
+
+**Worked example:** our late orders have mean 5 and SD 2.14. The order that was 9 minutes late:
+
+$$z = \frac{9 - 5}{2.14} \approx 1.87$$
+
+It's 1.87 standard deviations above average. On a bell curve, about 97% of values fall below that: high, but not shocking.
+
+| z-score | Plain meaning |
+|---|---|
+| 0 | exactly average |
+| +1 | one SD above average |
+| −2 | two SDs below average (unusually low) |
+| beyond ±3 | very unusual *if* the data is roughly bell-shaped |
+
+**Comparing across subjects:** Riya scores 85 in a class with mean 70 and SD 5 → $z = 3$. In another class with mean 70 and SD 15 → $z = 1$. Same score, but in the first class it's exceptional.
+
+## In data science: standardization and normalization
+
+Many machine learning algorithms measure *distances* between rows. If one column is "income in rupees" (values like 500,000) and another is "age" (values like 30), income completely bullies age just because its numbers are bigger. So we rescale.
+
+| Method | Formula | Result | Used by |
+|---|---|---|---|
+| **Standardization** (z-scores) | $z = \dfrac{x - \bar{x}}{s}$ | mean 0, SD 1 | `StandardScaler`; k-NN, k-means, PCA, regularised regression, neural nets |
+| **Min-max normalization** | $x' = \dfrac{x - \min}{\max - \min}$ | squeezed into $[0, 1]$ | `MinMaxScaler`; image pixels, neural nets |
+
+Tree-based models (decision trees, random forests, gradient boosting) don't need either.
+
+```python
+import numpy as np
+from sklearn.preprocessing import StandardScaler, MinMaxScaler
+
+late = np.array([[2], [4], [4], [4], [5], [5], [7], [9]])
+print(StandardScaler().fit_transform(late).ravel().round(2))
+# [-1.5 -0.5 -0.5 -0.5  0.   0.   1.   2. ]   ← sklearn divides by n (SD = 2), not n-1
+print(MinMaxScaler().fit_transform(late).ravel().round(2))
+# [0.   0.29 0.29 0.29 0.43 0.43 0.71 1.  ]
+```
+
+> **Leakage alert:** fit the scaler on your **training** data only, then apply it to the test data. Fitting on everything lets information from the test set sneak into training.
+
+## Common mistakes
+
+- Using "|z| > 3 means outlier" on skewed data. For skewed data, use the IQR fences (or the robust z-score in Part 7).
+- Thinking standardization makes data bell-shaped. It only shifts and rescales. A skewed column stays exactly as skewed.
+
+## Quick takeaway
+
+A z-score is "how many SDs from the average". It makes different scales comparable, and it's the engine behind feature scaling in machine learning.

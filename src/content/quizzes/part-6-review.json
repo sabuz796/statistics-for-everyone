@@ -1,0 +1,50 @@
+{
+ "summary": "Check regression: fitting, R², residuals, influence, assumptions, causation and overfitting.",
+ "keyPoints": [
+  "Plot residuals before trusting a line.",
+  "One point can bend a fit; refit without it.",
+  "Correlation and fit never prove causation on their own."
+ ],
+ "questions": [
+  {
+   "q": "Which plot best checks whether a straight line is the right model?",
+   "options": [
+    {
+     "text": "Residuals against fitted values",
+     "correct": true,
+     "why": "Right. Curves and funnels show up immediately."
+    },
+    {
+     "text": "A histogram of x",
+     "correct": false,
+     "why": "The distribution of x says nothing about fit."
+    },
+    {
+     "text": "A pie chart of y",
+     "correct": false,
+     "why": "Pie charts do not show fit."
+    }
+   ]
+  },
+  {
+   "q": "Your model fits training data perfectly. What should you check next?",
+   "options": [
+    {
+     "text": "Its score on data it has never seen",
+     "correct": true,
+     "why": "Right. Perfect training fit is a warning sign of overfitting."
+    },
+    {
+     "text": "Nothing, it is perfect",
+     "correct": false,
+     "why": "Perfect on training data usually means memorising noise."
+    },
+    {
+     "text": "Whether R² is above 1",
+     "correct": false,
+     "why": "R² cannot exceed 1 here."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+---
+title: "Choosing a distribution"
+part: "part-3"
+order: 29
+number: "3.4"
+difficulty: "intermediate"
+minutes: 3
+playground: null
+kind: "lesson"
+sourceHeading: "3.4 Choosing a distribution"
+excerpt: ""
+---
+
+import DecisionTree from '../../components/diagrams/DecisionTree.tsx';
+
+<DecisionTree client:visible title="Which distribution fits?" start="count" nodes={{"count":{"q":"Is the outcome a count?","options":[{"label":"Yes","to":"fixed"},{"label":"No","to":"wait"}]},"fixed":{"q":"Successes out of a fixed number of tries?","options":[{"label":"Yes","to":"replace"},{"label":"No","to":"window"}]},"replace":{"q":"Drawing without putting back, from a small group?","options":[{"label":"Yes","to":"hyper"},{"label":"No","to":"binom"}]},"window":{"q":"Events in a time window, with no upper limit?","options":[{"label":"Yes","to":"poisson"},{"label":"No, tries until the first success","to":"geom"}]},"wait":{"q":"A waiting time until an event?","options":[{"label":"Yes","to":"expo"},{"label":"No","to":"rate"}]},"rate":{"q":"A rate or share between 0 and 1?","options":[{"label":"Yes","to":"beta"},{"label":"No","to":"bell"}]},"bell":{"q":"Roughly symmetric, bell shaped?","options":[{"label":"Yes","to":"normal"},{"label":"No, positive with a long right tail","to":"lognormal"}]},"hyper":{"result":"Hypergeometric","note":"Defective items in a small batch you inspect without putting back."},"binom":{"result":"Binomial","note":"How many of 20 customers reorder."},"poisson":{"result":"Poisson","note":"Orders arriving between 8 and 9 pm."},"geom":{"result":"Geometric","note":"How many calls until the first customer says yes."},"expo":{"result":"Exponential","note":"Minutes until the next order arrives."},"beta":{"result":"Beta","note":"Uncertainty about a conversion rate."},"normal":{"result":"Normal","note":"Heights, measurement errors, averages of many things."},"lognormal":{"result":"Log-normal","note":"Order values, incomes, delivery times with a long tail."}}} />

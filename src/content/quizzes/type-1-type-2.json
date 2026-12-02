@@ -1,0 +1,50 @@
+{
+ "summary": "A Type I error is a false alarm; a Type II error is a missed effect. α and power control them.",
+ "keyPoints": [
+  "Type I: saying “effect!” when there is none. Its rate is α, usually 0.05.",
+  "Type II: missing a real effect. Power = 1 − β; aim for 80% or more.",
+  "α is not the chance that H0 is true."
+ ],
+ "questions": [
+  {
+   "q": "A test declares a new checkout better when it truly is not. Which error?",
+   "options": [
+    {
+     "text": "Type I, a false alarm",
+     "correct": true,
+     "why": "Right. You rejected a true null."
+    },
+    {
+     "text": "Type II",
+     "correct": false,
+     "why": "Type II is missing a real effect."
+    },
+    {
+     "text": "No error, the test said so",
+     "correct": false,
+     "why": "The test can be wrong. Here it raised a false alarm."
+    }
+   ]
+  },
+  {
+   "q": "What does α = 0.05 mean?",
+   "options": [
+    {
+     "text": "If there is truly no effect, you will wrongly reject H0 5% of the time",
+     "correct": true,
+     "why": "Right. It is the false-alarm rate when nothing is going on."
+    },
+    {
+     "text": "There is a 5% chance H0 is true",
+     "correct": false,
+     "why": "α says nothing about how likely H0 is."
+    },
+    {
+     "text": "5% of your results are flukes",
+     "correct": false,
+     "why": "Only when H0 is true. It is not a share of all results."
+    }
+   ]
+  }
+ ]
+}

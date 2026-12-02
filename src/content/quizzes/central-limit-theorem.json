@@ -1,0 +1,50 @@
+{
+ "summary": "Averages of enough independent values form a bell shape, whatever the original data looks like.",
+ "keyPoints": [
+  "Sample means are roughly normal for large enough n, even from skewed data.",
+  "Their spread is σ ÷ √n, so it shrinks as n grows.",
+  "This is why confidence intervals and tests work on non-normal data."
+ ],
+ "questions": [
+  {
+   "q": "Delivery times are strongly right-skewed. What shape do averages of 50 deliveries take?",
+   "options": [
+    {
+     "text": "Roughly a bell curve",
+     "correct": true,
+     "why": "Right. That is the central limit theorem."
+    },
+    {
+     "text": "The same right skew",
+     "correct": false,
+     "why": "Single values stay skewed; their averages become bell-shaped."
+    },
+    {
+     "text": "Uniform",
+     "correct": false,
+     "why": "Averages pile up around the true mean, not evenly."
+    }
+   ]
+  },
+  {
+   "q": "You quadruple n. What happens to the spread of the sample means?",
+   "options": [
+    {
+     "text": "It halves",
+     "correct": true,
+     "why": "Right. σ ÷ √n, and √4 = 2."
+    },
+    {
+     "text": "It quarters",
+     "correct": false,
+     "why": "The spread shrinks with the square root of n, not n itself."
+    },
+    {
+     "text": "It stays the same",
+     "correct": false,
+     "why": "Bigger samples give steadier averages."
+    }
+   ]
+  }
+ ]
+}

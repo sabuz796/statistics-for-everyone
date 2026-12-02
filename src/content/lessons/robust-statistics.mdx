@@ -1,0 +1,59 @@
+---
+title: "Robust statistics"
+part: "part-7"
+order: 65
+number: "7.3"
+difficulty: "advanced"
+minutes: 3
+playground: null
+kind: "lesson"
+sourceHeading: "7.3 Robust statistics: describing data that misbehaves"
+excerpt: "How much of your data can be garbage before a statistic becomes garbage?"
+---
+
+## The breakdown point
+
+**How much of your data can be garbage before a statistic becomes garbage?**
+
+![Two panels showing that one corrupted value destroys the mean, while more than half the data must be corrupted to destroy the median](/figures/breakdown-point.svg)
+
+- **Mean:** 0%. One single crazy value can drag it anywhere.
+- **Median:** 50%. You'd have to corrupt half the data.
+
+This is the formal version of the CEO-salary story from Part 1.
+
+## MAD: a robust "standard deviation"
+
+The **median absolute deviation**: the median distance from the median.
+
+$$MAD = \text{median}\big(\lvert x_i - \text{median}(x) \rvert\big) \qquad \hat{\sigma}_{robust} = 1.4826 \times MAD$$
+
+(The 1.4826 makes it match the SD for normal data.) The **robust z-score** uses these instead of mean and SD:
+
+$$z_{robust} = \frac{x_i - \text{median}}{1.4826 \times MAD} \qquad \text{flag if } \lvert z_{robust} \rvert > 3.5$$
+
+**Worked example:** six delivery times: 18, 19, 20, 21, 22, **950** minutes (someone forgot to press "delivered").
+
+```text
+sorted: 18, 19, 20, 21, 22, 950     median = (20 + 21) / 2 = 20.5
+distances from 20.5:  2.5, 1.5, 0.5, 0.5, 1.5, 929.5
+MAD = median of those = 1.5       robust SD = 1.4826 × 1.5 ≈ 2.2
+robust z of 950 = (950 − 20.5) / 2.2 ≈ 420   → wildly flagged 🚩
+```
+
+## Masking: why the usual z-score fails
+
+The usual z-score is built from the mean and SD, **the very things outliers corrupt**. Outliers inflate the SD, which shrinks their own z-scores. With 11 values, the largest possible ordinary z-score is only about 3.02, so a giant outlier *barely* crosses 3. Add a second outlier and they hide behind each other (both drop to about 2.1–2.2), while robust z-scores still flag both at over 300. This hiding effect is called **masking**.
+
+```python
+import numpy as np
+x = np.array([12, 14, 13, 15, 14, 12, 16, 13, 14, 15, 500, 480])   # two bad rows
+naive = (x - x.mean()) / x.std(ddof=1)
+mad = np.median(np.abs(x - np.median(x)))
+robust = (x - np.median(x)) / (1.4826 * mad)
+print(naive[-2:].round(2), robust[-2:].round(0))   # [2.19 2.09] vs [328. 314.]
+```
+
+**Other robust tools:** the **trimmed mean** (drop the top and bottom 10–20%, then average), the **IQR**, and robust regression (e.g. `HuberRegressor` in scikit-learn).
+
+> Robust methods are **insurance**: you pay a small efficiency cost on clean data, in exchange for protection on messy data. Buy it when your data is genuinely suspect.

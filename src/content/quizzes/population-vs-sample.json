@@ -1,0 +1,50 @@
+{
+ "summary": "You study a sample to learn about a population, and every estimate needs an error bar on the way back.",
+ "keyPoints": [
+  "The population is everyone you care about; the sample is who you measured.",
+  "A fair sample can stand in for millions, if it is picked fairly.",
+  "Sample numbers estimate population numbers, with uncertainty."
+ ],
+ "questions": [
+  {
+   "q": "QuickBite surveys 400 of its 2 million customers. Which is the population?",
+   "options": [
+    {
+     "text": "All 2 million customers",
+     "correct": true,
+     "why": "Right. The population is everyone the conclusion is about."
+    },
+    {
+     "text": "The 400 surveyed",
+     "correct": false,
+     "why": "Those 400 are the sample."
+    },
+    {
+     "text": "The customers who answered every question",
+     "correct": false,
+     "why": "That is a subset of the sample."
+    }
+   ]
+  },
+  {
+   "q": "Why can 400 people tell you something about 2 million?",
+   "options": [
+    {
+     "text": "If they are picked fairly, their average lands close to everyone’s, with a known error",
+     "correct": true,
+     "why": "Right. Fair selection matters far more than the population’s size."
+    },
+    {
+     "text": "Because 400 is 20% of 2 million",
+     "correct": false,
+     "why": "It is 0.02%. Precision depends on the sample size and fairness, not on the share."
+    },
+    {
+     "text": "It cannot; you need everyone",
+     "correct": false,
+     "why": "Well-drawn samples work, which is why polls and quality checks exist."
+    }
+   ]
+  }
+ ]
+}

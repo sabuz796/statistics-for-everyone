@@ -1,0 +1,50 @@
+{
+ "summary": "Two events are independent when knowing one tells you nothing about the other.",
+ "keyPoints": [
+  "Independent means P(A and B) = P(A) × P(B), or P(A | B) = P(A).",
+  "Check it in data by comparing a conditional rate with the overall rate.",
+  "Independent and mutually exclusive are different: exclusive events are strongly dependent."
+ ],
+ "questions": [
+  {
+   "q": "Overall 40% of subscribers cancel, but 50% of Basic subscribers cancel. Are plan and cancelling independent?",
+   "options": [
+    {
+     "text": "No; knowing the plan changes the cancellation rate",
+     "correct": true,
+     "why": "Right. If they were independent, Basic would also show 40%."
+    },
+    {
+     "text": "Yes; 40% and 50% are close enough",
+     "correct": false,
+     "why": "A 10-point difference is a real change in the rate, at least in this data."
+    },
+    {
+     "text": "It cannot be checked",
+     "correct": false,
+     "why": "Comparing P(cancel | Basic) with P(cancel) is exactly the check."
+    }
+   ]
+  },
+  {
+   "q": "A delivery cannot be both early and late. Are “early” and “late” independent?",
+   "options": [
+    {
+     "text": "No; they are mutually exclusive, so knowing one rules out the other",
+     "correct": true,
+     "why": "Right. Exclusive events are about as dependent as events get."
+    },
+    {
+     "text": "Yes, they never overlap",
+     "correct": false,
+     "why": "Never overlapping means knowing one tells you a lot about the other."
+    },
+    {
+     "text": "Only if the rider is new",
+     "correct": false,
+     "why": "Mutual exclusivity holds for every rider."
+    }
+   ]
+  }
+ ]
+}

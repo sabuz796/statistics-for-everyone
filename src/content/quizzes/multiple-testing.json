@@ -1,0 +1,50 @@
+{
+ "summary": "Running many tests, peeking early or trying many analyses makes false alarms almost certain.",
+ "keyPoints": [
+  "20 tests at α = 0.05 give about a 64% chance of at least one false alarm.",
+  "Fix the number of tests or correct for them (Bonferroni, Benjamini-Hochberg).",
+  "Decide the sample size and the analysis before looking."
+ ],
+ "questions": [
+  {
+   "q": "You test 20 button colours with no real effect. About how likely is at least one “significant” result?",
+   "options": [
+    {
+     "text": "About 64%",
+     "correct": true,
+     "why": "Right. 1 − 0.95²⁰ ≈ 0.64."
+    },
+    {
+     "text": "5%",
+     "correct": false,
+     "why": "That is the chance for a single test."
+    },
+    {
+     "text": "100%",
+     "correct": false,
+     "why": "Likely, but not certain."
+    }
+   ]
+  },
+  {
+   "q": "You check an A/B test every day and stop the moment p < 0.05. What is wrong?",
+   "options": [
+    {
+     "text": "Peeking inflates false alarms well above 5%",
+     "correct": true,
+     "why": "Right. Fix the sample size first, or use a sequential method built for peeking."
+    },
+    {
+     "text": "Nothing, you stopped at significance",
+     "correct": false,
+     "why": "Stopping on a lucky dip is exactly the problem."
+    },
+    {
+     "text": "You should check twice a day",
+     "correct": false,
+     "why": "More peeking makes it worse."
+    }
+   ]
+  }
+ ]
+}

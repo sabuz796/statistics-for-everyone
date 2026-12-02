@@ -1,0 +1,50 @@
+{
+ "summary": "Expected value is the long-run average of a repeated choice: each outcome times its probability, added up.",
+ "keyPoints": [
+  "E[X] = Σ x × P(x).",
+  "It need not be a possible outcome: a die averages 3.5.",
+  "Positive expected value can still lose on any single try."
+ ],
+ "questions": [
+  {
+   "q": "A ₹5 coupon keeps 10% of customers, each worth ₹100. What is the expected gain per customer?",
+   "options": [
+    {
+     "text": "+₹5",
+     "correct": true,
+     "why": "Right. 0.10 × 100 − 5 = 5. Worth it on average."
+    },
+    {
+     "text": "+₹10",
+     "correct": false,
+     "why": "That forgets the ₹5 each coupon costs."
+    },
+    {
+     "text": "−₹5",
+     "correct": false,
+     "why": "The coupon costs 5 but returns 10 on average, so the gain is positive."
+    }
+   ]
+  },
+  {
+   "q": "The expected roll of a fair die is 3.5. What does that mean?",
+   "options": [
+    {
+     "text": "Averaged over many rolls, the result settles near 3.5",
+     "correct": true,
+     "why": "Right. No single roll shows 3.5."
+    },
+    {
+     "text": "3.5 is the most likely roll",
+     "correct": false,
+     "why": "Every face is equally likely, and 3.5 is not a face."
+    },
+    {
+     "text": "If you roll enough times, one roll will show 3.5",
+     "correct": false,
+     "why": "No face shows 3.5. It is a long-run average, not a possible roll."
+    }
+   ]
+  }
+ ]
+}

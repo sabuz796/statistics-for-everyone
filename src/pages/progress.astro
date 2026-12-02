@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProgressView from '../components/dashboard/ProgressView.tsx';
+---
+
+<BaseLayout title="Progress" description="Your level, XP, finished lessons, badges, quiz history and settings, kept in this browser.">
+  <div class="container progress-page">
+    <h1 class="progress-title">Progress</h1>
+    <ProgressView client:load />
+  </div>
+</BaseLayout>
+
+<style>
+  .progress-page { padding-top: var(--space-2xl); }
+  .progress-title { font-size: var(--text-3xl); margin-bottom: var(--space-xl); }
+</style>

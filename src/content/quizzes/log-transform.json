@@ -1,0 +1,50 @@
+{
+ "summary": "Taking logs tames right-skewed data and turns multiplied effects into added ones.",
+ "keyPoints": [
+  "Use logs for money, times and counts with a long right tail.",
+  "The mean of logged data, transformed back, is the geometric mean.",
+  "Logs need positive values; use log(1 + x) when zeros appear."
+ ],
+ "questions": [
+  {
+   "q": "Order values are strongly right-skewed. What does a log transform usually do?",
+   "options": [
+    {
+     "text": "Makes the distribution much more symmetric",
+     "correct": true,
+     "why": "Right. Big values get squeezed together, small ones spread out."
+    },
+    {
+     "text": "Removes the outliers",
+     "correct": false,
+     "why": "Nothing is removed. Every order is still there on a new scale."
+    },
+    {
+     "text": "Makes every value negative",
+     "correct": false,
+     "why": "Logs of values above 1 are positive."
+    }
+   ]
+  },
+  {
+   "q": "Some customers spent 0. What can you do before taking logs?",
+   "options": [
+    {
+     "text": "Use log(1 + x)",
+     "correct": true,
+     "why": "Right. log(0) is undefined, and log(1 + 0) = 0."
+    },
+    {
+     "text": "Delete the zeros",
+     "correct": false,
+     "why": "That throws away real customers and biases the result."
+    },
+    {
+     "text": "Take the log anyway",
+     "correct": false,
+     "why": "log(0) is minus infinity, which breaks every calculation."
+    }
+   ]
+  }
+ ]
+}

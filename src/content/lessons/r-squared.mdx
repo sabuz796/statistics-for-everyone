@@ -1,0 +1,40 @@
+---
+title: "R squared"
+part: "part-6"
+order: 54
+number: "6.3"
+difficulty: "intermediate"
+minutes: 3
+playground: null
+kind: "lesson"
+sourceHeading: "6.3 R²: how much does the line explain?"
+excerpt: "R² (\"R-squared\") is the share of the ups and downs in that the model explains."
+---
+
+## What is it?
+
+**R²** ("R-squared") is the **share of the ups and downs in $y$ that the model explains**. It runs from 0 (explains nothing) to 1 (explains everything).
+
+$$R^2 = 1 - \frac{SSE}{SST} = 1 - \frac{\sum (y_i - \hat{y}_i)^2}{\sum (y_i - \bar{y})^2}$$
+
+- **SST** (total): how much $y$ varies around its mean, ignoring $x$.
+- **SSE** (error): how much variation is *left over* after using the line.
+
+**Worked example:** our predictions are 14.8, 17.9, 21.0, 24.1, 27.2, so the residuals are 0.2, 0.1, −1.0, 0.9, −0.2.
+
+$$SSE = 0.04 + 0.01 + 1 + 0.81 + 0.04 = 1.9 \qquad SST = 36 + 9 + 1 + 16 + 36 = 98 \qquad R^2 = 1 - \frac{1.9}{98} \approx 0.98$$
+
+Distance explains about **98%** of the variation in these five delivery times. (Real data is messier. )
+
+| R² | Rough reading |
+|---|---|
+| 0.9 | explains most of the variation |
+| 0.5 | half; common and often useful in human/social data |
+| 0.1 | very little, but may still beat a naive guess |
+
+- In simple regression, $R^2 = r^2$.
+- **Adding predictors never lowers R²**, even useless ones. Use **adjusted R²** (penalises extra predictors) or, better, a score on **held-out data**:
+
+$$R^2_{adj} = 1 - (1 - R^2)\frac{n-1}{n-p-1} \quad (p = \text{number of predictors})$$
+
+> A high R² doesn't mean causation, doesn't promise good predictions on new data, and doesn't mean the line is the right *shape*. If R² = 0.99 seems too good to be true, check for **leakage** (e.g. predicting house price using the final sale price).

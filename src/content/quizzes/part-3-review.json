@@ -1,0 +1,50 @@
+{
+ "summary": "Check distributions: matching data to a shape and asking the right scipy question.",
+ "keyPoints": [
+  "Count with a fixed number of tries: binomial. Count in a window: Poisson.",
+  "For continuous data, probability is area.",
+  "For “at least k”, use sf(k − 1)."
+ ],
+ "questions": [
+  {
+   "q": "Customer complaints per day, with no fixed maximum?",
+   "options": [
+    {
+     "text": "Poisson",
+     "correct": true,
+     "why": "Right. Events in a time window with no upper limit."
+    },
+    {
+     "text": "Binomial",
+     "correct": false,
+     "why": "Binomial needs a fixed number of tries."
+    },
+    {
+     "text": "Beta",
+     "correct": false,
+     "why": "Beta is for rates between 0 and 1."
+    }
+   ]
+  },
+  {
+   "q": "Order values: most small, a few very large. Which shape is a natural first guess?",
+   "options": [
+    {
+     "text": "Log-normal",
+     "correct": true,
+     "why": "Right. Money tends to be multiplicative, so its log is roughly normal."
+    },
+    {
+     "text": "Normal",
+     "correct": false,
+     "why": "A normal is symmetric and allows negative values."
+    },
+    {
+     "text": "Uniform",
+     "correct": false,
+     "why": "Uniform would make every value equally likely."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+---
+title: "Expected value"
+part: "part-2"
+order: 23
+number: "2.7"
+difficulty: "beginner"
+minutes: 3
+playground: null
+kind: "lesson"
+sourceHeading: "2.7 Expected value: the long-run average"
+excerpt: "What you'd get on average if you repeated something many, many times."
+---
+
+## What is it?
+
+What you'd get **on average** if you repeated something many, many times. Multiply each outcome by its probability and add:
+
+$$E[X] = \sum x \cdot P(x)$$
+
+One fair die: $E[X] = (1+2+3+4+5+6)/6 = 3.5$.
+
+No roll ever shows 3.5! But roll a thousand times and the average creeps toward 3.5. That settling-down is called the **law of large numbers**.
+
+## Why should I care?
+
+Expected value turns *"it might work"* into a number you can make a decision with.
+
+## QuickBite example: should we send a discount coupon?
+
+```text
+A "please stay" coupon costs ₹5 per customer.
+A customer who stays is worth ₹100.
+The coupon convinces 10% of customers to stay.
+
+E[gain per customer] = 0.10 × 100 − 5 = +₹5   → worth it, on average ✅
+```
+
+If the coupon only worked 4% of the time: $0.04 \times 100 - 5 = -1$, a loss of ₹1 per customer on average. No
+
+## Common mistakes
+
+- Thinking the expected value is the *most likely* outcome. (3.5 is impossible on a die!)
+- Forgetting that "positive on average" can still lose money on any single try. Expected value is for decisions you'll repeat many times.

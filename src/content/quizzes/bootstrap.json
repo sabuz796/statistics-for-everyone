@@ -1,0 +1,50 @@
+{
+ "summary": "The bootstrap resamples your own data with replacement to put error bars on almost any statistic.",
+ "keyPoints": [
+  "Draw a sample of the same size, with replacement, thousands of times.",
+  "The spread of the recomputed statistic estimates its uncertainty.",
+  "Take the 2.5th and 97.5th percentiles for a 95% interval."
+ ],
+ "questions": [
+  {
+   "q": "What does one bootstrap resample look like?",
+   "options": [
+    {
+     "text": "n rows drawn from your data with replacement, so some repeat and some are left out",
+     "correct": true,
+     "why": "Right. That mimics drawing a fresh sample."
+    },
+    {
+     "text": "Your data in a random order",
+     "correct": false,
+     "why": "Shuffling without replacement gives the same statistic every time."
+    },
+    {
+     "text": "A brand new survey",
+     "correct": false,
+     "why": "The bootstrap reuses the data you already have."
+    }
+   ]
+  },
+  {
+   "q": "When is the bootstrap especially useful?",
+   "options": [
+    {
+     "text": "For statistics with no simple formula, like a median or a ratio",
+     "correct": true,
+     "why": "Right. It needs no formula for the standard error."
+    },
+    {
+     "text": "Only for the mean of normal data",
+     "correct": false,
+     "why": "That case already has a simple formula."
+    },
+    {
+     "text": "When you have no data",
+     "correct": false,
+     "why": "It needs a representative sample to resample from."
+    }
+   ]
+  }
+ ]
+}

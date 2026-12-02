@@ -1,0 +1,70 @@
+{
+ "summary": "Uniform, normal, log-normal, exponential, beta and t: the shapes measurements like to make.",
+ "keyPoints": [
+  "Normal: symmetric bell; 68, 95 and 99.7% within 1, 2 and 3 SDs.",
+  "Log-normal: money and other multiplied things; the log is normal.",
+  "Check normality with a Q-Q plot, not only with a test."
+ ],
+ "questions": [
+  {
+   "q": "Delivery times are normal with mean 30 and SD 5. About what share takes between 20 and 40 minutes?",
+   "options": [
+    {
+     "text": "95%",
+     "correct": true,
+     "why": "Right. 20 to 40 is 2 SDs either side of the mean."
+    },
+    {
+     "text": "68%",
+     "correct": false,
+     "why": "That is within 1 SD, 25 to 35 minutes."
+    },
+    {
+     "text": "99.7%",
+     "correct": false,
+     "why": "That is within 3 SDs, 15 to 45 minutes."
+    }
+   ]
+  },
+  {
+   "q": "Which distribution fits minutes until the next order arrives?",
+   "options": [
+    {
+     "text": "Exponential",
+     "correct": true,
+     "why": "Right. It models waiting times between random events."
+    },
+    {
+     "text": "Normal",
+     "correct": false,
+     "why": "Waiting times cannot be negative and have a long right tail."
+    },
+    {
+     "text": "Uniform",
+     "correct": false,
+     "why": "Uniform would mean every wait up to some limit is equally likely, which is rare."
+    }
+   ]
+  },
+  {
+   "q": "Why use a t-distribution instead of a normal with small samples?",
+   "options": [
+    {
+     "text": "Its fatter tails allow for the extra uncertainty of estimating the SD",
+     "correct": true,
+     "why": "Right. As n grows, t approaches the normal."
+    },
+    {
+     "text": "Because the data must be t-shaped",
+     "correct": false,
+     "why": "The data need not be t-shaped. t describes the uncertainty of the estimate."
+    },
+    {
+     "text": "It is just an older name for the normal",
+     "correct": false,
+     "why": "t and normal are different, though close for large samples."
+    }
+   ]
+  }
+ ]
+}

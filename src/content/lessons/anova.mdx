@@ -1,0 +1,24 @@
+---
+title: "ANOVA"
+part: "part-5"
+order: 48
+number: "5.9"
+difficulty: "advanced"
+minutes: 3
+playground: null
+kind: "lesson"
+sourceHeading: "5.9 ANOVA: comparing three or more groups"
+excerpt: "Comparing delivery times across five cities?"
+---
+
+Comparing delivery times across **five** cities? Running ten separate t-tests (every pair) inflates your false alarms (see 5.11). **ANOVA** ("analysis of variance") does it in one go.
+
+**The logic:** if all cities truly had the same average, how spread out would the city averages be, just by luck? If they're much more spread out than that, at least one city differs.
+
+$$F = \frac{\text{variation BETWEEN group averages}}{\text{variation WITHIN groups}}$$
+
+![Two panels of box plots: on the left all group means overlap; on the right one group is clearly separated, giving a large F](/figures/anova-boxplots.svg)
+
+- Big $F$, small $p$ → at least one group differs.
+- ANOVA does **not** say *which* one. Follow up with a **post-hoc** test such as Tukey's HSD.
+- It assumes roughly normal data and similar spreads. Otherwise use Welch's ANOVA or the rank-based **Kruskal-Wallis** test (Part 7).

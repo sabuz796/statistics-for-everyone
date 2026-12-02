@@ -1,0 +1,41 @@
+---
+import { url } from '../../lib/url';
+import catalog from '../../data/catalog.json';
+const year = new Date().getFullYear();
+const lessonCount = catalog.lessons.length;
+const playgroundCount = catalog.lessons.filter((l) => l.playground).length;
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <p class="colophon">
+      <strong>Statistics for Everyone</strong> is a free course built from one open guide: {lessonCount} lessons, {playgroundCount} playgrounds and one food delivery app called QuickBite that is not real. Your progress is saved in this browser only and never leaves it.
+    </p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a class="link" href={url('/learn')}>Learn</a></li>
+        <li><a class="link" href={url('/topics')}>Topics</a></li>
+        <li><a class="link" href={url('/progress')}>Progress</a></li>
+        <li><a class="link" href={url('/about')}>About</a></li>
+        <li><a class="link" href={url('/topics/glossary')}>Glossary</a></li>
+        <li><a class="link" href={url('/topics/formula-sheet')}>Formula sheet</a></li>
+      </ul>
+    </nav>
+    <p class="legal">MIT licence, {year}. Lesson text and figures come from statistics-for-everyone.md in this project.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { margin-top: var(--space-4xl); padding-block: var(--space-2xl); border-top: 1px solid var(--color-rule); background: var(--color-paper-2); }
+  .footer-grid { display: grid; gap: var(--space-xl); grid-template-columns: minmax(0, 1fr); }
+  .colophon { max-width: 60ch; color: var(--color-ink-2); line-height: 1.6; }
+  .colophon strong { color: var(--color-ink); font-weight: 600; }
+  ul { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); list-style: none; margin: 0; padding: 0; }
+  ul a { display: inline-flex; min-height: 32px; align-items: center; }
+  .legal { font-size: var(--text-sm); color: var(--color-muted); }
+  @media (min-width: 60rem) {
+    .footer-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; }
+    nav { justify-self: end; }
+    .legal { grid-column: 1 / -1; }
+  }
+</style>

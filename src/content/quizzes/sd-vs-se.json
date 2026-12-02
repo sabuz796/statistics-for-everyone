@@ -1,0 +1,50 @@
+{
+ "summary": "SD describes how individual values vary; SE describes how much an average would vary.",
+ "keyPoints": [
+  "SE = s ÷ √n.",
+  "More data shrinks the SE but not the SD.",
+  "Report SD to describe data, SE or an interval to describe certainty."
+ ],
+ "questions": [
+  {
+   "q": "100 deliveries have SD 12 minutes. What is the standard error of their mean?",
+   "options": [
+    {
+     "text": "1.2 minutes",
+     "correct": true,
+     "why": "Right. 12 ÷ √100 = 1.2."
+    },
+    {
+     "text": "12 minutes",
+     "correct": false,
+     "why": "That is the SD of individual deliveries."
+    },
+    {
+     "text": "0.12 minutes",
+     "correct": false,
+     "why": "Divide by √n, which is 10, not by n."
+    }
+   ]
+  },
+  {
+   "q": "You collect ten times more deliveries. What happens to the SD?",
+   "options": [
+    {
+     "text": "It stays about the same",
+     "correct": true,
+     "why": "Right. Customers do not become more alike because you counted more of them."
+    },
+    {
+     "text": "It shrinks by √10",
+     "correct": false,
+     "why": "That is what happens to the SE."
+    },
+    {
+     "text": "It grows",
+     "correct": false,
+     "why": "More data estimates the same spread more precisely."
+    }
+   ]
+  }
+ ]
+}

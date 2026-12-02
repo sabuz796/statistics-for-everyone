@@ -1,0 +1,38 @@
+---
+title: "Multiple regression"
+part: "part-6"
+order: 59
+number: "6.8"
+difficulty: "advanced"
+minutes: 3
+playground: null
+kind: "lesson"
+sourceHeading: "6.8 Multiple regression: more than one predictor"
+excerpt: "Real outcomes have many causes:"
+---
+
+Real outcomes have many causes:
+
+$$\text{delivery time} = b_0 + b_1 \cdot \text{distance} + b_2 \cdot \text{rain} + b_3 \cdot \text{peak hour} + \dots + e$$
+
+**The key change:** each coefficient now means "the effect of this variable **holding the others constant**". For example, "each extra km adds $b_1$ minutes, *for the same weather and time of day*".
+
+## Multicollinearity: when two predictors say the same thing
+
+If two predictors are near-duplicates (house area in m² and number of rooms; distance in km and expected travel minutes), the model can't tell which one deserves the credit. The coefficients become unstable: they swing wildly, flip sign, or get huge standard errors, even though the overall predictions stay fine.
+
+![Two panels: predictor directions 62 degrees apart (good, independent information) versus only 8 degrees apart (bad, nearly the same direction)](/figures/multicollinearity.svg)
+
+**Detect it with the VIF** (variance inflation factor):
+
+$$VIF_j = \frac{1}{1 - R_j^2}$$
+
+where $R_j^2$ is how well predictor $j$ can be predicted from the *other* predictors.
+
+| VIF | Reading |
+|---|---|
+| below 5 | fine |
+| 5 to 10 | some concern |
+| above 10 | serious problem |
+
+**Fixes:** drop one of the pair, combine them, or use **regularisation** (ridge or lasso regression), which shrinks coefficients and calms them down. Lasso can shrink some to exactly zero, so it also picks features.

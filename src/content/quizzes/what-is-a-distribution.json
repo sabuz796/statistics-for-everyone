@@ -1,0 +1,50 @@
+{
+ "summary": "A distribution describes every value something can take and how likely each one is.",
+ "keyPoints": [
+  "Discrete distributions count things; continuous ones measure them.",
+  "For continuous data, probability is the area under the curve, not its height.",
+  "The total probability is always 1."
+ ],
+ "questions": [
+  {
+   "q": "For a continuous variable like delivery time, what is P(exactly 30.000… minutes)?",
+   "options": [
+    {
+     "text": "0; probabilities come from areas over ranges",
+     "correct": true,
+     "why": "Right. Ask about a range, like 29.5 to 30.5 minutes."
+    },
+    {
+     "text": "The height of the curve at 30",
+     "correct": false,
+     "why": "The height is a density, not a probability."
+    },
+    {
+     "text": "1 in 60",
+     "correct": false,
+     "why": "Time is continuous, so any single exact value has probability 0."
+    }
+   ]
+  },
+  {
+   "q": "Which is a discrete variable?",
+   "options": [
+    {
+     "text": "Number of orders in an hour",
+     "correct": true,
+     "why": "Right. You count orders: 0, 1, 2…"
+    },
+    {
+     "text": "Delivery time",
+     "correct": false,
+     "why": "Time is measured, so it is continuous."
+    },
+    {
+     "text": "Rider’s speed",
+     "correct": false,
+     "why": "Speed is measured on a smooth scale."
+    }
+   ]
+  }
+ ]
+}

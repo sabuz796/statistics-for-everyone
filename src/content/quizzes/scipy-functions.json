@@ -1,0 +1,50 @@
+{
+ "summary": "Five scipy methods cover almost every distribution question: pmf or pdf, cdf, sf, ppf and rvs.",
+ "keyPoints": [
+  "cdf(x): chance of x or less. sf(x): chance of more than x.",
+  "ppf(q): the value with a share q below it, the inverse of cdf.",
+  "rvs(size): random draws for simulation."
+ ],
+ "questions": [
+  {
+   "q": "Which method gives the value below which 95% of delivery times fall?",
+   "options": [
+    {
+     "text": "ppf(0.95)",
+     "correct": true,
+     "why": "Right. ppf turns a probability into a value."
+    },
+    {
+     "text": "cdf(0.95)",
+     "correct": false,
+     "why": "cdf turns a value into a probability, the other direction."
+    },
+    {
+     "text": "pdf(0.95)",
+     "correct": false,
+     "why": "pdf gives a density height at the value 0.95."
+    }
+   ]
+  },
+  {
+   "q": "stats.norm.sf(40, loc=30, scale=5) returns…",
+   "options": [
+    {
+     "text": "The chance a delivery takes more than 40 minutes",
+     "correct": true,
+     "why": "Right. sf is the survival function, P(X > 40)."
+    },
+    {
+     "text": "The chance it takes less than 40 minutes",
+     "correct": false,
+     "why": "That is cdf(40)."
+    },
+    {
+     "text": "The 40th percentile",
+     "correct": false,
+     "why": "Percentiles come from ppf."
+    }
+   ]
+  }
+ ]
+}

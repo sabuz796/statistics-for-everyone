@@ -1,0 +1,35 @@
+---
+title: "Part 3 review"
+part: "part-3"
+order: 31
+number: null
+difficulty: "intermediate"
+minutes: 5
+playground: null
+kind: "review"
+sourceHeading: "Part 3 takeaway / Test yourself (Part 3)"
+excerpt: "Count with a fixed number of tries → binomial."
+---
+
+## Part 3 takeaway
+
+Count with a fixed number of tries → binomial. Count in a time window → Poisson. Waiting time → exponential. A rate you're unsure about → beta. Symmetric measurements and averages → normal. Money and other multiplied things → log-normal. And for "at least k", use `sf(k - 1)`.
+
+## Test yourself (Part 3)
+
+1. Which distribution? (a) Support tickets per hour. (b) Whether one user clicks an ad. (c) Clicks out of 1,000 ad views. (d) Minutes until the next ticket. (e) A conversion rate you're unsure about.
+2. A product has a 2% defect rate. You test 50 items. Chance of at least one defect?
+3. A shop averages 4 orders per hour. Chance of **no** orders in the next 30 minutes?
+4. Heights are $N(170, 8^2)$ cm. What share are taller than 186 cm? What height marks the tallest 5%?
+5. Your code says `stats.binom.sf(10, 100, 0.08)`. Your manager asked for "the chance of at least 10 successes". Is the code right?
+
+<details>
+<summary>Show answers</summary>
+
+1. (a) Poisson. (b) Bernoulli. (c) Binomial. (d) Exponential. (e) Beta.
+2. $1 - 0.98^{50} = 1 - 0.364 \approx$ **64%**. In scipy: `stats.binom.sf(0, 50, 0.02)`.
+3. Half an hour → $\lambda = 4 \times 0.5 = 2$. $P(0) = e^{-2} \approx$ **0.135, about 14%**.
+4. $z = (186 - 170)/8 = 2$, and `stats.norm.sf(2)` ≈ **2.3%**. The tallest 5% start at $170 + 1.645 \times 8 \approx$ **183.2 cm**.
+5. **No.** `sf(10)` is P(X > 10), i.e. "at least 11". For "at least 10" use `sf(9)`.
+
+</details>

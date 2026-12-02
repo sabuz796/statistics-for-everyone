@@ -1,0 +1,50 @@
+{
+ "summary": "Statistics asks whether an effect is real or would have happened anyway.",
+ "keyPoints": [
+  "Real data is noisy, so one good result can be luck.",
+  "The key question: is this effect real, or would it have happened anyway?",
+  "Statistics lets you say “I am 95% confident” instead of “I think so”."
+ ],
+ "questions": [
+  {
+   "q": "8 of 10 patients on a new medicine got better. What do you need before calling it effective?",
+   "options": [
+    {
+     "text": "How many people got better without it, such as on a sugar pill",
+     "correct": true,
+     "why": "Right. If 8 of 10 also recover on a sugar pill, the medicine did nothing."
+    },
+    {
+     "text": "Nothing: 80% is a high success rate",
+     "correct": false,
+     "why": "A high rate means little without a comparison. People often recover on their own."
+    },
+    {
+     "text": "A bigger number of patients who got better",
+     "correct": false,
+     "why": "More recoveries without a comparison group still cannot separate the medicine from luck."
+    }
+   ]
+  },
+  {
+   "q": "Why does statistics exist at all?",
+   "options": [
+    {
+     "text": "Because real data is noisy and we must decide anyway",
+     "correct": true,
+     "why": "Right. If data were perfectly clean, you would never need it."
+    },
+    {
+     "text": "Because computers need numbers",
+     "correct": false,
+     "why": "Computers are useful, but the need comes from uncertainty, not from machines."
+    },
+    {
+     "text": "To prove things with certainty",
+     "correct": false,
+     "why": "Statistics measures uncertainty. It rarely, if ever, gives certainty."
+    }
+   ]
+  }
+ ]
+}

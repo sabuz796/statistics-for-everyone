@@ -1,0 +1,70 @@
+{
+ "summary": "Three ways to describe a typical value, and why one long delivery can make the mean lie.",
+ "keyPoints": [
+  "The mean is the fair-share average and is dragged by outliers.",
+  "The median is the middle value and shrugs at outliers. Report it for skewed data.",
+  "The mode is the most common value and the only centre for categories."
+ ],
+ "questions": [
+  {
+   "q": "Deliveries took 22, 23, 24, 25 and 95 minutes. Which number best describes a typical delivery?",
+   "options": [
+    {
+     "text": "The median, 24 minutes",
+     "correct": true,
+     "why": "Right. Four of five deliveries took about 24 minutes, and the median says so."
+    },
+    {
+     "text": "The mean, 37.8 minutes",
+     "correct": false,
+     "why": "Nobody waited anywhere near 37.8 minutes. One lost rider pulled the mean up."
+    },
+    {
+     "text": "The mode",
+     "correct": false,
+     "why": "Every value appears once, so there is no mode here."
+    }
+   ]
+  },
+  {
+   "q": "House prices in a city have a long right tail. Which centre should a news report use?",
+   "options": [
+    {
+     "text": "The median",
+     "correct": true,
+     "why": "Right. A few mansions drag the mean up, so it describes almost nobody."
+    },
+    {
+     "text": "The mean",
+     "correct": false,
+     "why": "The mean gets pulled towards the expensive tail and overstates a typical price."
+    },
+    {
+     "text": "The mode",
+     "correct": false,
+     "why": "Prices rarely repeat exactly, so the mode is unstable and unhelpful here."
+    }
+   ]
+  },
+  {
+   "q": "Which centre works for T-shirt sizes S, M, M, L, M, S, M?",
+   "options": [
+    {
+     "text": "The mode, M",
+     "correct": true,
+     "why": "Right. The mode is the only centre that works on labels."
+    },
+    {
+     "text": "The mean",
+     "correct": false,
+     "why": "You cannot add “M” and “L”, so there is no mean."
+    },
+    {
+     "text": "None of them",
+     "correct": false,
+     "why": "The mode works fine on categories: M appears most often."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+---
+title: "Part 6 review"
+part: "part-6"
+order: 62
+number: null
+difficulty: "intermediate"
+minutes: 6
+playground: null
+kind: "review"
+sourceHeading: "Test yourself (Part 6)"
+excerpt: ""
+---
+
+1. Regressing monthly spend (₹) on customer age gives slope 120 and intercept 800. What does each mean? Trust the intercept?
+2. R² = 0.85, but the residual plot shows a clear U shape. Good enough?
+3. One store is ten times bigger than the rest. With it, the slope of sales on floor area is 0.4; without it, 2.1. What's this point called, and what do you report?
+4. Version B converts better than A overall, but worse than A on mobile **and** worse on desktop. How?
+5. A churn model has coefficient 0.69 on `filed_complaint`. A colleague says "a complaint doubles the chance of churning." Fix the sentence.
+6. Model A: R² 0.95 on training, 0.60 on test. Model B: 0.80 and 0.78. Which do you ship?
+
+<details>
+<summary>Show answers</summary>
+
+1. Each extra year of age goes with **₹120 more spend per month**, on average. The intercept says a newborn spends ₹800/month . Age 0 is far outside the data, so the intercept just anchors the line.
+2. **No.** A U shape means the wrong form; the errors are predictable. Try a transform or a squared term, then recheck. R² can't detect the wrong shape.
+3. A **high-leverage, influential point**. Check whether it's an error or a different kind of store. Report the fit with and without it, and explain. Don't quietly delete it.
+4. **Simpson's paradox.** B got far more of the segment that converts well overall (e.g. desktop). Compare within segments, where A wins. Then ask why the device mix differs: in a fair random split both groups should look alike, so run an SRM check per segment.
+5. $e^{0.69} \approx 2$, so a complaint goes with about **double the odds** of churning. That's close to "double the chance" only if churn is rare. And it's an **association**: unhappy customers both complain *and* leave.
+6. **Model B.** A's big drop from training to test means it memorised noise. The test score is the honest one, and B wins there.
+
+</details>

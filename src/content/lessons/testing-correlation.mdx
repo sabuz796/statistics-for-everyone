@@ -1,0 +1,18 @@
+---
+title: "Testing a correlation"
+part: "part-5"
+order: 49
+number: "5.10"
+difficulty: "intermediate"
+minutes: 3
+playground: null
+kind: "lesson"
+sourceHeading: "5.10 Testing a correlation"
+excerpt: "Is a correlation real, or a fluke of a small sample?"
+---
+
+Is a correlation $r$ real, or a fluke of a small sample?
+
+$$t = r\sqrt{\frac{n-2}{1-r^2}}, \qquad df = n - 2$$
+
+With a million rows, $r = 0.01$ is "highly significant" and completely useless for prediction. **Always report $r$ itself, not just the p-value.**

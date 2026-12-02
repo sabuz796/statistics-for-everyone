@@ -1,0 +1,79 @@
+---
+title: "t-tests"
+part: "part-5"
+order: 46
+number: "5.7"
+difficulty: "intermediate"
+minutes: 4
+playground: null
+kind: "lesson"
+sourceHeading: "5.7 t-tests: comparing averages"
+excerpt: "A t-test checks whether an average differs from a target value, or whether two averages differ from each other, when you estimate the spread from the data itself (which is almost a"
+---
+
+## What is it?
+
+A **t-test** checks whether an average differs from a target value, or whether two averages differ from each other, when you estimate the spread from the data itself (which is almost always).
+
+**Every t-statistic has the same shape:**
+
+$$t = \frac{\text{what you observed} - \text{what } H_0 \text{ predicts}}{\text{standard error}}$$
+
+Read it as: **"how many standard errors away from 'no effect' is my result?"** Around 2 or more (in either direction) usually means a small p-value.
+
+It uses the **t-distribution** (Part 3), whose fatter tails account for estimating the SD from your sample. Use it whenever the population SD is unknown. There's no magic "n = 30" cut-off; with large samples, t and z simply agree.
+
+![The Student t density with five degrees of freedom beside the standard normal, tail regions shaded](/figures/t-vs-normal-tails.svg)
+
+## One-sample t-test: "is our average different from a target?"
+
+$$t = \frac{\bar{x} - \mu_0}{s/\sqrt{n}}, \qquad df = n - 1$$
+
+($df$, **degrees of freedom**, is roughly "how many independent pieces of information you have". It picks the exact t-curve.)
+
+**Example:** QuickBite promises an average rating of 75/100 for partner restaurants. 25 reviews of one restaurant average **78**, SD **10**. Is it different from 75?
+
+$$t = \frac{78 - 75}{10/\sqrt{25}} = \frac{3}{2} = 1.5, \quad df = 24 \quad \Rightarrow \quad p \approx 0.147$$
+
+Not significant: we **fail to reject** $H_0$. The 95% CI tells the same story *and more*: $78 \pm 2.064 \times 2 = (73.9,\ 82.1)$. It contains 75, and it shows the true average could be anywhere from about 74 to 82. A test gives yes/no; an interval gives the range.
+
+## Two-sample t-test: "are two separate groups different?"
+
+$$t = \frac{\bar{x}_1 - \bar{x}_2}{\sqrt{\dfrac{s_1^2}{n_1} + \dfrac{s_2^2}{n_2}}}$$
+
+Use **Welch's version** (it doesn't assume the two groups have equal spread). It's the safe default, and barely less powerful when the spreads *are* equal. In scipy you must ask for it: `stats.ttest_ind(a, b, equal_var=False)`, because the default is still the older equal-variance version.
+
+## Paired t-test: "the same people, before and after"
+
+When each "before" value has a matching "after" value (same customer, same restaurant, same rider), test the **differences**:
+
+$$t = \frac{\bar{d}}{s_d / \sqrt{n}}, \qquad d_i = \text{after}_i - \text{before}_i$$
+
+**Why pairing is a superpower:** six riders' average delivery times, before and after a new route app:
+
+```python
+import numpy as np
+from scipy import stats
+before = np.array([200, 210, 190, 220, 205, 198])   # seconds per km
+after  = np.array([190, 195, 180, 200, 195, 185])
+
+t, p = stats.ttest_rel(after, before)   # paired ✅
+print(round(t, 2), round(p, 4))          # -7.96 0.0005
+t, p = stats.ttest_ind(after, before)   # wrongly treated as unrelated groups ❌
+print(round(t, 2), round(p, 4))          # -2.5 0.0315
+```
+
+Same twelve numbers, a p-value **60 times smaller** when you respect the pairing. Riders differ a lot from each other (190 to 220), but *every* rider improved by 10 to 20. Pairing removes the rider-to-rider noise and looks only at the improvements.
+
+## How big is the difference? (effect size)
+
+A p-value tells you "is it real?", not "does it matter?". **Cohen's d** measures the gap in SD units:
+
+$$d = \frac{\bar{x}_1 - \bar{x}_2}{s_{\text{pooled}}}$$
+
+Rough guide: 0.2 small, 0.5 medium, 0.8 large. A significant result with $d = 0.05$ is real but tiny. **Report both.**
+
+## Common mistakes
+
+- Using an independent test on paired data (throwing away power).
+- Trusting t-tests on heavily skewed data with outliers and small samples. Use a log transform or a rank-based test (Part 7).

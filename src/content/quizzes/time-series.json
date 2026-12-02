@@ -1,0 +1,50 @@
+{
+ "summary": "When order matters, rows are not independent: trends, seasons and autocorrelation change the rules.",
+ "keyPoints": [
+  "Split a series into trend, season and noise.",
+  "Stationary means the mean and spread do not drift over time.",
+  "Never shuffle time series for testing; train on the past, test on the future."
+ ],
+ "questions": [
+  {
+   "q": "Why not use a random train and test split on daily order data?",
+   "options": [
+    {
+     "text": "It leaks the future into training; train on earlier days, test on later ones",
+     "correct": true,
+     "why": "Right. Real forecasts never see tomorrow."
+    },
+    {
+     "text": "Random splits are always fine",
+     "correct": false,
+     "why": "With time order, shuffling lets the model peek ahead."
+    },
+    {
+     "text": "Because there is too much data",
+     "correct": false,
+     "why": "Size is not the issue; order is."
+    }
+   ]
+  },
+  {
+   "q": "Orders rise every weekend. What is that pattern called?",
+   "options": [
+    {
+     "text": "Seasonality",
+     "correct": true,
+     "why": "Right. A pattern that repeats on a fixed cycle."
+    },
+    {
+     "text": "A trend",
+     "correct": false,
+     "why": "A trend is a long-run drift up or down."
+    },
+    {
+     "text": "Noise",
+     "correct": false,
+     "why": "A regular weekly repeat is signal, not noise."
+    }
+   ]
+  }
+ ]
+}

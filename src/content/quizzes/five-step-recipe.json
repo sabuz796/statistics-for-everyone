@@ -1,0 +1,50 @@
+{
+ "summary": "Every test follows one recipe: hypotheses, α, the right test, the p-value, and a decision in plain words.",
+ "keyPoints": [
+  "1. State H0 and H1. 2. Pick α before the data.",
+  "3. Choose the test that fits the data. 4. Compute the statistic and p.",
+  "5. Decide, and report the effect size with its interval."
+ ],
+ "questions": [
+  {
+   "q": "When should α be chosen?",
+   "options": [
+    {
+     "text": "Before seeing the data",
+     "correct": true,
+     "why": "Right. Choosing it afterwards lets the result decide the rules."
+    },
+    {
+     "text": "After seeing the p-value",
+     "correct": false,
+     "why": "That turns any result into the one you wanted."
+    },
+    {
+     "text": "It does not matter",
+     "correct": false,
+     "why": "It matters a lot: it is the false-alarm rate you accept."
+    }
+   ]
+  },
+  {
+   "q": "What belongs in the final report besides “significant” or “not”?",
+   "options": [
+    {
+     "text": "The effect size and its confidence interval",
+     "correct": true,
+     "why": "Right. Readers need to know how big the effect is and how sure you are."
+    },
+    {
+     "text": "Only the p-value",
+     "correct": false,
+     "why": "A p-value alone hides the size of the effect."
+    },
+    {
+     "text": "The code you used",
+     "correct": false,
+     "why": "Useful, but the effect and its interval are what decisions need."
+    }
+   ]
+  }
+ ]
+}

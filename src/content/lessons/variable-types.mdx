@@ -1,0 +1,20 @@
+---
+title: "Types of variables"
+part: "part-0"
+order: 6
+number: "0.5"
+difficulty: "beginner"
+minutes: 3
+playground: null
+kind: "lesson"
+sourceHeading: "0.5 Types of variables"
+excerpt: "Not all data is numbers you can average."
+---
+
+import Tree from '../../components/diagrams/Tree.astro';
+
+Not all data is numbers you can average. Knowing the type tells you which tools are allowed.
+
+<Tree caption="Every column is one of four kinds." root={{"label":"Data","children":[{"label":"Categorical","note":"labels","children":[{"label":"Nominal","note":"no order: city, blood group, payment method"},{"label":"Ordinal","note":"has an order: 1 to 5 stars, small, medium, large"}]},{"label":"Numerical","note":"quantities","children":[{"label":"Discrete","note":"you count it: items in an order = 3"},{"label":"Continuous","note":"you measure it: delivery time = 27.4 min"}]}]}} />
+
+You can average delivery times. You **cannot** average cities. "The average customer lives in… Mumbelhi?" Nope.

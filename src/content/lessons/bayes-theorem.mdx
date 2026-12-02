@@ -1,0 +1,87 @@
+---
+title: "Bayes' theorem"
+part: "part-2"
+order: 21
+number: "2.5"
+difficulty: "intermediate"
+minutes: 7
+playground: "Bayes"
+kind: "lesson"
+sourceHeading: "2.5 Bayes' theorem: thinking backwards"
+excerpt: "A formula for flipping a conditional probability around: from \"how likely is this evidence if the cause is true?\" to \"how likely is the cause, now that I've seen the evidence?\" In "
+---
+
+import Playground_Bayes from '../../components/playgrounds/Bayes.tsx';
+
+<Playground_Bayes client:visible />
+
+## What is it?
+
+A formula for **flipping** a conditional probability around: from "how likely is this evidence if the cause is true?" to "how likely is the cause, now that I've seen the evidence?" In other words: **updating your beliefs when new evidence arrives.**
+
+## The famous medical test (understand this and you understand Bayes)
+
+```text
+A disease affects 1 in 1,000 people.                 P(D)          = 0.001
+The test catches 99% of real cases (sensitivity).    P(+ | D)      = 0.99
+It also wrongly flags 5% of healthy people.          P(+ | healthy) = 0.05
+```
+
+**You test positive. What's the chance you actually have the disease?**
+
+Most people say "99%!" The real answer is about **2%**. Let's see why, with plain counting. Imagine 100,000 people:
+
+| 100,000 people | Have disease | Healthy | Total |
+|---|---|---|---|
+| **Test positive** | 99 | 4,995 | **5,094** |
+| **Test negative** | 1 | 94,905 | 94,906 |
+| **Total** | 100 | 99,900 | 100,000 |
+
+- 100 people have the disease; the test catches 99 of them.
+- 99,900 are healthy, but 5% of them (4,995!) also test positive.
+
+Out of everyone who tests positive, only 99 out of 5,094 are actually sick:
+
+$$P(D \mid +) = \frac{99}{5094} \approx 0.019 \approx 2\%$$
+
+> **Think of it this way:** You're looking for a few needles in a giant haystack, using a detector that also beeps at some straw. When there's tons of straw and very few needles, **most beeps are straw**.
+
+This is called the **base rate fallacy**: ignoring how rare something is to begin with. It's why screening for rare diseases always needs a confirmation test, and why fraud-detection systems drown in false alarms.
+
+## The math (don't panic!)
+
+$$P(A \mid B) = \frac{P(B \mid A)\; P(A)}{P(B)}$$
+
+| Piece | Name | In the example |
+|---|---|---|
+| $P(A)$ | **prior**: what you believed before | 0.001 (disease is rare) |
+| $P(B \mid A)$ | **likelihood**: how expected the evidence is if A is true | 0.99 |
+| $P(B)$ | **total chance of the evidence** (via the law of total probability) | $0.99 \times 0.001 + 0.05 \times 0.999 \approx 0.051$ |
+| $P(A \mid B)$ | **posterior**: what you believe after | $0.00099 / 0.051 \approx 0.019$ |
+
+**Evidence stacks up.** Take a second, independent test, and it's positive too. Today's answer (2%) becomes tomorrow's prior:
+
+```text
+after test 1:  0.1%  →  about 2%
+after test 2:  2%    →  about 28%
+```
+
+```python
+def update(prior, sens=0.99, false_alarm=0.05):
+    """Belief in disease after one more positive test."""
+    return sens * prior / (sens * prior + false_alarm * (1 - prior))
+
+one = update(0.001)
+print(round(one, 4), round(update(one), 4))   # 0.0194 0.2818
+```
+
+## In data science
+
+- **Spam filters** (Naive Bayes): "given these words, how likely is spam?" Fast and surprisingly good, even though its "naive" assumption (words are independent) is false.
+- **Fraud and anomaly detection:** the base rate is tiny, so even a "99% accurate" model mostly flags innocent people. Bayes tells you how many alarms will be real.
+- **Bayesian A/B testing** reports "the probability B beats A", which many teams find easier to act on.
+- **Medical AI:** a model's precision depends heavily on how common the condition is in the population you use it on.
+
+## Quick takeaway
+
+A positive result is only as meaningful as the base rate allows. Bayes = start with a belief, let evidence move it, and remember rare things stay fairly unlikely even after decent evidence.

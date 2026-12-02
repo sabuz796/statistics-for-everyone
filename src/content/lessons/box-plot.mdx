@@ -1,0 +1,35 @@
+---
+title: "The box plot"
+part: "part-1"
+order: 13
+number: "1.5"
+difficulty: "beginner"
+minutes: 4
+playground: "BoxPlot"
+kind: "lesson"
+sourceHeading: "1.5 The box plot: five numbers in one picture"
+excerpt: "A box plot draws the quartiles so you can compare groups at a glance."
+---
+
+import Playground_BoxPlot from '../../components/playgrounds/BoxPlot.tsx';
+
+A **box plot** draws the quartiles so you can compare groups at a glance.
+
+![Box plot labelled min, Q1, median and Q3, with the upper whisker stopping at 7 and the value 9 drawn as an outlier dot](/figures/boxplot-anatomy.svg)
+
+**How to read it:**
+
+- The **box** runs from Q1 to Q3: the middle 50% of the data. A wide box = lots of spread.
+- The **line inside** the box is the median.
+- The **whiskers** reach out to the furthest values still inside the fences.
+- **Dots** beyond the whiskers are the flagged outliers (here, 9).
+
+Its superpower is **comparison**. Two kitchens with the same median prep time:
+
+![Two box plots, Kitchen A and Kitchen B, with the same median of 6 minutes but very different spreads](/figures/boxplots-two-groups.svg)
+
+Kitchen A is reliable. Kitchen B is a lottery. The medians alone would have hidden that completely.
+
+> **Habit that pays off forever:** before building any model, plot your target split by its main category. Ten seconds of looking beats ten summary numbers.
+
+<Playground_BoxPlot client:visible />

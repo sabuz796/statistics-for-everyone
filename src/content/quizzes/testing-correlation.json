@@ -1,0 +1,50 @@
+{
+ "summary": "A correlation test asks whether r could be a fluke of a small sample; always report r itself too.",
+ "keyPoints": [
+  "t = r √((n − 2) ÷ (1 − r²)), with n − 2 degrees of freedom.",
+  "With huge n, a useless r = 0.01 can be “significant”.",
+  "Use Spearman for curves or outliers."
+ ],
+ "questions": [
+  {
+   "q": "With a million rows, r = 0.01 has p < 0.001. Is the relationship useful?",
+   "options": [
+    {
+     "text": "No; it is real but explains almost nothing",
+     "correct": true,
+     "why": "Right. r² = 0.0001, so it predicts nothing."
+    },
+    {
+     "text": "Yes, it is highly significant",
+     "correct": false,
+     "why": "Significant only means unlikely to be exactly zero."
+    },
+    {
+     "text": "The test must be wrong",
+     "correct": false,
+     "why": "Huge samples make tiny correlations significant."
+    }
+   ]
+  },
+  {
+   "q": "Ten points give r = 0.6. What should you worry about?",
+   "options": [
+    {
+     "text": "With so few points, r could be a fluke; test it and plot it",
+     "correct": true,
+     "why": "Right. Small samples produce big r values by chance."
+    },
+    {
+     "text": "Nothing, 0.6 is strong",
+     "correct": false,
+     "why": "Strength without enough data can be luck."
+    },
+    {
+     "text": "That r is too high to be real",
+     "correct": false,
+     "why": "It can be real. You need more evidence to tell."
+    }
+   ]
+  }
+ ]
+}

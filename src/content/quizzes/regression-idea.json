@@ -1,0 +1,50 @@
+{
+ "summary": "Regression draws the line that predicts one number from another, like delivery time from distance.",
+ "keyPoints": [
+  "ŷ = b0 + b1x: an intercept plus a slope times x.",
+  "The slope is the change in y for each extra unit of x.",
+  "Predict inside the range you have data for, not far beyond it."
+ ],
+ "questions": [
+  {
+   "q": "The fitted line is ŷ = 11.7 + 3.1 × km. What does 3.1 mean?",
+   "options": [
+    {
+     "text": "Each extra km adds about 3.1 minutes on average",
+     "correct": true,
+     "why": "Right. The slope is the change in y per unit of x."
+    },
+    {
+     "text": "Every delivery takes 3.1 minutes",
+     "correct": false,
+     "why": "That is the slope, not a delivery time."
+    },
+    {
+     "text": "3.1% of deliveries are late",
+     "correct": false,
+     "why": "The slope is in minutes per km."
+    }
+   ]
+  },
+  {
+   "q": "Your data covers 1 to 5 km. Should you trust the line’s prediction for 40 km?",
+   "options": [
+    {
+     "text": "No; that is far outside the data, and the pattern may change",
+     "correct": true,
+     "why": "Right. Extrapolation assumes the straight line keeps going."
+    },
+    {
+     "text": "Yes, the line goes on forever",
+     "correct": false,
+     "why": "The maths does; the real world may not, for example with traffic or highways."
+    },
+    {
+     "text": "Only if R² is high",
+     "correct": false,
+     "why": "A good fit inside the range says nothing about far outside it."
+    }
+   ]
+  }
+ ]
+}

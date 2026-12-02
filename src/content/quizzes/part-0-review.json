@@ -1,0 +1,50 @@
+{
+ "summary": "Check the foundations: populations and samples, variable types and measurement scales.",
+ "keyPoints": [
+  "Know your population versus your sample.",
+  "Know the variable type before you calculate anything.",
+  "Statistics is careful thinking about uncertainty."
+ ],
+ "questions": [
+  {
+   "q": "Average delivery time of all orders ever placed is a…",
+   "options": [
+    {
+     "text": "Parameter",
+     "correct": true,
+     "why": "Right. It describes the whole population and is usually unknown."
+    },
+    {
+     "text": "Statistic",
+     "correct": false,
+     "why": "A statistic comes from a sample you measured."
+    },
+    {
+     "text": "Variable",
+     "correct": false,
+     "why": "The variable is delivery time; its population average is the parameter."
+    }
+   ]
+  },
+  {
+   "q": "Which of these can you sensibly average?",
+   "options": [
+    {
+     "text": "Delivery time in minutes",
+     "correct": true,
+     "why": "Right. It is a ratio-scale quantity."
+    },
+    {
+     "text": "City",
+     "correct": false,
+     "why": "City is nominal. Count it instead."
+    },
+    {
+     "text": "Blood group",
+     "correct": false,
+     "why": "Blood group is nominal. The mode is the only centre that works."
+    }
+   ]
+  }
+ ]
+}

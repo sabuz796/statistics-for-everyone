@@ -1,0 +1,36 @@
+---
+title: "Skew"
+part: "part-1"
+order: 12
+number: "1.4"
+difficulty: "beginner"
+minutes: 3
+playground: null
+kind: "lesson"
+sourceHeading: "1.4 Skew: which way does the tail point?"
+excerpt: "Skew describes a lopsided distribution with a long tail on one side."
+---
+
+## What is it?
+
+**Skew** describes a lopsided distribution with a long tail on one side.
+
+![Three distribution shapes: right-skewed, symmetric and left-skewed, with lines marking the mode, median and mean](/figures/skewness-three-panels.svg)
+
+- **Right skew (positive):** most values are small, a few are huge. Income, house prices, delivery times, order values, YouTube views. Usually **mean > median**.
+- **Left skew (negative):** most values are high, a few are very low. Scores on an easy exam where most people get 90+. Usually **mean &lt; median**.
+- **Symmetric:** mean ≈ median.
+
+> **Think of it this way:** The mean is a dog on a leash, and the tail is a squirrel. The mean gets dragged toward the tail. The median is a cat. It doesn't care.
+
+## In data science
+
+Lots of business data is right-skewed. Common fixes: report the median and IQR, or take the **log** of the values (Part 7 explains why that works so well).
+
+```python
+import pandas as pd
+order_values = pd.Series([2, 4, 4, 4, 5, 5, 7, 9, 200])
+print(round(order_values.skew(), 2))  # 2.99: big and positive → long right tail
+```
+
+> "mean > median → right skew" is a good rule of thumb, **not** a law. Odd shapes can break it. Plot the data to be sure.

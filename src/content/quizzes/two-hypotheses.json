@@ -1,0 +1,50 @@
+{
+ "summary": "H0 says nothing is going on; H1 says something is. You test H0.",
+ "keyPoints": [
+  "H0, the null: no difference, no effect.",
+  "H1, the alternative: the effect you suspect.",
+  "Write both down before you look at the data."
+ ],
+ "questions": [
+  {
+   "q": "Testing whether the new button changes conversion, what is H0?",
+   "options": [
+    {
+     "text": "The new button’s conversion rate equals the old one’s",
+     "correct": true,
+     "why": "Right. The null is “no difference”."
+    },
+    {
+     "text": "The new button converts better",
+     "correct": false,
+     "why": "That is a one-sided alternative."
+    },
+    {
+     "text": "The new button converts at 12%",
+     "correct": false,
+     "why": "H0 is about the comparison, not a specific rate you hope for."
+    }
+   ]
+  },
+  {
+   "q": "When should you write down your hypotheses?",
+   "options": [
+    {
+     "text": "Before looking at the data",
+     "correct": true,
+     "why": "Right. Choosing them after peeking makes surprising results too easy to find."
+    },
+    {
+     "text": "After seeing which group did better",
+     "correct": false,
+     "why": "That bends the test to fit the data."
+    },
+    {
+     "text": "Only if the result is significant",
+     "correct": false,
+     "why": "Hypotheses come first, whatever the result."
+    }
+   ]
+  }
+ ]
+}

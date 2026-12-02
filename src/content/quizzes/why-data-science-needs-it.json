@@ -1,0 +1,50 @@
+{
+ "summary": "Every data science project collects, describes, models and decides, and statistics powers each step.",
+ "keyPoints": [
+  "The data science loop: collect, describe, model, decide.",
+  "Sampling and bias decide what data you get; tests and intervals decide what you can claim.",
+  "Machine learning models lean on probability and regression underneath."
+ ],
+ "questions": [
+  {
+   "q": "Your model scores 92% accuracy on one test set. What would statistics ask next?",
+   "options": [
+    {
+     "text": "How much that number would wobble on different data",
+     "correct": true,
+     "why": "Right. One score is a sample; an error bar tells you how far to trust it."
+    },
+    {
+     "text": "Nothing; 92% is a fact",
+     "correct": false,
+     "why": "It is a fact about this test set. Another set could easily give 89% or 94%."
+    },
+    {
+     "text": "Whether the model uses Python",
+     "correct": false,
+     "why": "The language does not matter. The question is how reliable the score is."
+    }
+   ]
+  },
+  {
+   "q": "Which step of the loop do sampling and bias belong to?",
+   "options": [
+    {
+     "text": "Collect",
+     "correct": true,
+     "why": "Right. Who ends up in your data is decided before any analysis starts."
+    },
+    {
+     "text": "Describe",
+     "correct": false,
+     "why": "Describing summarises data you already have. Bias creeps in earlier, at collection."
+    },
+    {
+     "text": "Decide",
+     "correct": false,
+     "why": "Deciding uses tests and intervals. Sampling problems are made at the collection step."
+    }
+   ]
+  }
+ ]
+}

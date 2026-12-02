@@ -1,0 +1,28 @@
+---
+title: "Leverage and influence"
+part: "part-6"
+order: 56
+number: "6.5"
+difficulty: "advanced"
+minutes: 3
+playground: null
+kind: "lesson"
+sourceHeading: "6.5 Leverage and influence: the bully point"
+excerpt: "Example: eight deliveries from 1 to 8 km give a slope of about 3.0 minutes per km."
+---
+
+- **Leverage:** how unusual a point is in $x$ (does it sit alone, far from the others?).
+- **Influence:** how much the fitted line changes if you delete that point.
+
+![A scatter with a fitted line and two highlighted points, one with a large residual and one isolated in x with high leverage](/figures/leverage-influence.svg)
+
+**Example:** eight deliveries from 1 to 8 km give a slope of about **3.0 minutes per km**. Add one 20 km delivery that took only 40 minutes (a rider on a motorbike, a clear highway):
+
+| | Slope |
+|---|---|
+| Without the 20 km order | 3.02 min/km |
+| With it | **1.28 min/km** |
+
+One order out of nine cut the slope by more than half! Its leverage is 0.85 (on a 0 to 1 scale) and its **Cook's distance** (a standard influence score; above 1 is a common red flag) is about 20.
+
+**What to do:** don't just delete it. Check whether it's a typo, a different *kind* of delivery (motorbike vs bicycle), or a sign the line bends at long distances. Then report the fit both ways.

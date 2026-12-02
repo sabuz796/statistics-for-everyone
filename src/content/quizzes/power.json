@@ -1,0 +1,50 @@
+{
+ "summary": "Power is the chance a test catches a real effect; work out the sample size before the experiment.",
+ "keyPoints": [
+  "Power rises with a bigger effect, more data, less noise or a larger α.",
+  "A lift from 10% to 11% needs about 15,000 users per group.",
+  "An underpowered test that finds nothing tells you almost nothing."
+ ],
+ "questions": [
+  {
+   "q": "About how many users per version detect a lift from 10% to 11% conversion with 80% power at α = 0.05?",
+   "options": [
+    {
+     "text": "About 15,000",
+     "correct": true,
+     "why": "Right. Small lifts on small base rates need big samples."
+    },
+    {
+     "text": "About 150",
+     "correct": false,
+     "why": "Far too few. The test would almost always miss a one-point lift."
+    },
+    {
+     "text": "About 1,500",
+     "correct": false,
+     "why": "Still roughly ten times too few."
+    }
+   ]
+  },
+  {
+   "q": "A small test finds “no effect”. Why is that weak evidence?",
+   "options": [
+    {
+     "text": "With low power, it would likely have missed a real effect anyway",
+     "correct": true,
+     "why": "Right. Absence of evidence is not evidence of absence."
+    },
+    {
+     "text": "Small tests are always wrong",
+     "correct": false,
+     "why": "They are not wrong, just unable to see small effects."
+    },
+    {
+     "text": "It is strong evidence there is no effect",
+     "correct": false,
+     "why": "Only a well-powered test can say that."
+    }
+   ]
+  }
+ ]
+}

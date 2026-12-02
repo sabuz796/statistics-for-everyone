@@ -1,0 +1,50 @@
+{
+ "summary": "Nominal, ordinal, interval and ratio scales tell you what maths a column can take.",
+ "keyPoints": [
+  "Nominal: labels only. Use counts and the mode.",
+  "Ordinal: ordered, but gaps are not equal. Prefer the median.",
+  "Ratio has a true zero, so “twice as much” makes sense; interval does not."
+ ],
+ "questions": [
+  {
+   "q": "Why is 20°C not “twice as hot” as 10°C?",
+   "options": [
+    {
+     "text": "Celsius has no true zero; 0°C is not “no temperature”",
+     "correct": true,
+     "why": "Right. Celsius is an interval scale, so ratios mislead."
+    },
+    {
+     "text": "Because temperature is ordinal",
+     "correct": false,
+     "why": "Temperature has equal gaps, so it is interval, not ordinal."
+    },
+    {
+     "text": "Because 20 is not twice 10",
+     "correct": false,
+     "why": "The numbers are, but the quantity is not, because the zero is arbitrary."
+    }
+   ]
+  },
+  {
+   "q": "Star ratings from 1 to 5 are which scale?",
+   "options": [
+    {
+     "text": "Ordinal",
+     "correct": true,
+     "why": "Right. 5 beats 4, but the gap from 1 to 2 stars need not equal the gap from 4 to 5."
+    },
+    {
+     "text": "Ratio",
+     "correct": false,
+     "why": "Ratio needs a true zero and equal gaps. Zero stars is not “no satisfaction” on an equal scale."
+    },
+    {
+     "text": "Nominal",
+     "correct": false,
+     "why": "Nominal has no order. Ratings clearly do."
+    }
+   ]
+  }
+ ]
+}

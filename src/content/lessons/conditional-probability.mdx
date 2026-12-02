@@ -1,0 +1,74 @@
+---
+title: "Conditional probability"
+part: "part-2"
+order: 20
+number: "2.4"
+difficulty: "intermediate"
+minutes: 4
+playground: null
+kind: "lesson"
+sourceHeading: "2.4 Conditional probability: \"given that…\""
+excerpt: "The chance of A given that you already know B happened."
+---
+
+import Tree from '../../components/diagrams/Tree.astro';
+
+## What is it?
+
+The chance of A **given that** you already know B happened. Written $P(A \mid B)$, read "probability of A given B".
+
+## Why should I care?
+
+Almost every interesting question is conditional: "Given this customer is on the free plan, how likely are they to leave?" "Given the test is positive, how likely is the disease?"
+
+## For coders: it's just a filter!
+
+**Keep only the rows where B is true, then find the share where A is true.**
+
+$$P(A \mid B) = \frac{P(A \text{ and } B)}{P(B)}$$
+
+Dividing by $P(B)$ is exactly what "keep only those rows" looks like as a formula.
+
+## QuickBite example: who cancels their subscription?
+
+Ten subscribers, six on the Basic plan and four on Gold:
+
+| Plan | Basic | Basic | Basic | Basic | Basic | Basic | Gold | Gold | Gold | Gold |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Cancelled? | Yes | Yes | Yes | No | No | No | Yes | No | No | No |
+
+- $P(\text{cancel})$ = 4 / 10 = **0.4**
+- $P(\text{cancel} \mid \text{Basic})$: filter to the 6 Basic rows, 3 cancelled → **0.5**
+- $P(\text{Basic} \mid \text{cancel})$: filter to the 4 cancellers, 3 are Basic → **0.75**
+
+```python
+import pandas as pd
+df = pd.DataFrame({"plan": ["Basic"] * 6 + ["Gold"] * 4,
+                   "cancel": [1, 1, 1, 0, 0, 0, 1, 0, 0, 0]})
+print(df["cancel"].mean())                                      # 0.4
+print(df.loc[df["plan"] == "Basic", "cancel"].mean())           # 0.5
+print(df.loc[df["cancel"] == 1, "plan"].eq("Basic").mean())     # 0.75
+```
+
+> **The #1 probability mistake:** $P(A \mid B)$ and $P(B \mid A)$ are **different questions**.
+>
+> - $P(\text{fever} \mid \text{flu})$ is **high**: most people with flu have a fever.
+> - $P(\text{flu} \mid \text{fever})$ is **low**: most fevers are not flu.
+
+## A probability tree (drawing without putting back)
+
+A bag has 3 red and 2 blue marbles. Draw two, without putting the first back. What's P(second is red | first was red)?
+
+<Tree caption="Two draws from a bag of 3 red and 2 blue, without putting back. The four endings add up to 20/20." root={{"label":"Bag: 3 red, 2 blue","children":[{"label":"Left: 2 red, 2 blue","edge":"red 3/5","children":[{"label":"Both red","edge":"red 2/4","note":"3/5 × 2/4 = 6/20"},{"label":"Red, then blue","edge":"blue 2/4","note":"6/20"}]},{"label":"Left: 3 red, 1 blue","edge":"blue 2/5","children":[{"label":"Blue, then red","edge":"red 3/4","note":"6/20"},{"label":"Both blue","edge":"blue 1/4","note":"2/20"}]}]}} />
+
+$$P(\text{2nd red} \mid \text{1st red}) = \frac{P(\text{both red})}{P(\text{1st red})} = \frac{6/20}{3/5} = \frac{6/20}{12/20} = \frac{1}{2}$$
+
+**Sanity check by thinking:** after one red is gone, the bag has 2 red and 2 blue, so the next red is 2/4 = 1/2. Yes The formula agrees. Always try a check like this.
+
+## The law of total probability ("split it into cases")
+
+60% of QuickBite orders come from the app, 40% from the website. App visitors order 20% of the time; website visitors 50%. What's the overall order rate?
+
+$$P(\text{order}) = \underbrace{0.20 \times 0.60}_{\text{app}} + \underbrace{0.50 \times 0.40}_{\text{web}} = 0.12 + 0.20 = 0.32$$
+
+In general: $P(A) = \sum_i P(A \mid B_i)\,P(B_i)$, a weighted average over the cases. Dashboards do this all the time.

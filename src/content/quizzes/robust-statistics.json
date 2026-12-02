@@ -1,0 +1,50 @@
+{
+ "summary": "Robust statistics like the median and MAD barely move when a few values go wild.",
+ "keyPoints": [
+  "Breakdown point: the share of bad values a statistic survives. The median survives up to half.",
+  "MAD is a robust standard deviation; scale it by 1.4826 to compare with SD.",
+  "Several outliers can mask each other under the usual z-score; robust z-scores catch them."
+ ],
+ "questions": [
+  {
+   "q": "Why can the usual z-score fail to flag several big outliers at once?",
+   "options": [
+    {
+     "text": "They inflate the mean and SD, so none of them looks extreme",
+     "correct": true,
+     "why": "Right. That is masking. Robust z-scores use the median and MAD."
+    },
+    {
+     "text": "z-scores only work on small values",
+     "correct": false,
+     "why": "z-scores work on any values; outliers distort the yardstick."
+    },
+    {
+     "text": "Because z-scores ignore outliers",
+     "correct": false,
+     "why": "The opposite: outliers change the mean and SD z relies on."
+    }
+   ]
+  },
+  {
+   "q": "What is the breakdown point of the mean?",
+   "options": [
+    {
+     "text": "0%: a single wild value can move it anywhere",
+     "correct": true,
+     "why": "Right. The median, by contrast, survives up to 50%."
+    },
+    {
+     "text": "50%",
+     "correct": false,
+     "why": "That is the median’s."
+    },
+    {
+     "text": "25%",
+     "correct": false,
+     "why": "The IQR has a breakdown point of 25%. The mean breaks with one value."
+    }
+   ]
+  }
+ ]
+}

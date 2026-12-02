@@ -1,0 +1,50 @@
+{
+ "summary": "A few yes or no questions point to the right distribution for your data.",
+ "keyPoints": [
+  "Count with a fixed number of tries: binomial. Count in a time window: Poisson.",
+  "Waiting time: exponential. A rate between 0 and 1: beta.",
+  "Symmetric measurements and averages: normal. Money: log-normal."
+ ],
+ "questions": [
+  {
+   "q": "How many of 50 customers reorder this month?",
+   "options": [
+    {
+     "text": "Binomial",
+     "correct": true,
+     "why": "Right. Fixed tries, each a yes or no."
+    },
+    {
+     "text": "Poisson",
+     "correct": false,
+     "why": "There is a fixed maximum of 50, so binomial fits better."
+    },
+    {
+     "text": "Exponential",
+     "correct": false,
+     "why": "Exponential is for waiting times, not counts."
+    }
+   ]
+  },
+  {
+   "q": "Your uncertainty about a conversion rate, given 40 sign-ups from 500 visitors?",
+   "options": [
+    {
+     "text": "Beta",
+     "correct": true,
+     "why": "Right. Beta lives between 0 and 1, like any rate."
+    },
+    {
+     "text": "Normal",
+     "correct": false,
+     "why": "A normal can wander below 0 or above 1. Beta cannot."
+    },
+    {
+     "text": "Geometric",
+     "correct": false,
+     "why": "Geometric counts tries until a first success."
+    }
+   ]
+  }
+ ]
+}

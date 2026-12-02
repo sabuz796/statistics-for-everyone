@@ -1,0 +1,50 @@
+{
+ "summary": "A residual plot shows what the line missed: random scatter is good, curves and funnels are warnings.",
+ "keyPoints": [
+  "Random cloud around zero: the line fits.",
+  "A curve: the relationship is not straight. Transform or add terms.",
+  "A funnel: the spread changes. Try log y or robust errors."
+ ],
+ "questions": [
+  {
+   "q": "Residuals form a U shape against fitted values. What does it mean?",
+   "options": [
+    {
+     "text": "The relationship is curved, and a straight line misses it",
+     "correct": true,
+     "why": "Right. Add a squared term or transform."
+    },
+    {
+     "text": "The model is perfect",
+     "correct": false,
+     "why": "A pattern in residuals means the model missed something."
+    },
+    {
+     "text": "There are too many points",
+     "correct": false,
+     "why": "The number of points does not create a U shape."
+    }
+   ]
+  },
+  {
+   "q": "Residuals fan out as fitted values grow. What is the problem?",
+   "options": [
+    {
+     "text": "The spread is not constant",
+     "correct": true,
+     "why": "Right. Bigger predictions are less precise, so standard errors mislead."
+    },
+    {
+     "text": "The data is perfectly normal",
+     "correct": false,
+     "why": "A funnel is about spread, not normality."
+    },
+    {
+     "text": "The slope is negative",
+     "correct": false,
+     "why": "The funnel shape says nothing about the slope’s sign."
+    }
+   ]
+  }
+ ]
+}

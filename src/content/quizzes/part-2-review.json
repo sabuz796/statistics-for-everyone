@@ -1,0 +1,50 @@
+{
+ "summary": "Check probability: rules, conditional thinking, Bayes, independence and expected value.",
+ "keyPoints": [
+  "Use the complement for “at least one”.",
+  "Never flip a conditional probability without Bayes.",
+  "Expected value guides repeated decisions."
+ ],
+ "questions": [
+  {
+   "q": "A test is “99% accurate” for a rare fraud. Most flagged cases are…",
+   "options": [
+    {
+     "text": "Possibly false alarms, depending on how rare fraud is",
+     "correct": true,
+     "why": "Right. With a low base rate, false positives can outnumber real cases."
+    },
+    {
+     "text": "99% certainly fraud",
+     "correct": false,
+     "why": "Accuracy is not P(fraud | flagged). The base rate matters."
+    },
+    {
+     "text": "Impossible to judge without code",
+     "correct": false,
+     "why": "You can judge it with natural frequencies and Bayes on paper."
+    }
+   ]
+  },
+  {
+   "q": "Two events are independent. P(A) = 0.5 and P(B) = 0.2. What is P(A and B)?",
+   "options": [
+    {
+     "text": "0.1",
+     "correct": true,
+     "why": "Right. For independent events, multiply: 0.5 × 0.2."
+    },
+    {
+     "text": "0.7",
+     "correct": false,
+     "why": "That adds them, which is the start of the “or” rule, not “and”."
+    },
+    {
+     "text": "0.5",
+     "correct": false,
+     "why": "That ignores B entirely."
+    }
+   ]
+  }
+ ]
+}

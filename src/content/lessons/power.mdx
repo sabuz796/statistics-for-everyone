@@ -1,0 +1,32 @@
+---
+title: "Power and sample size"
+part: "part-5"
+order: 43
+number: "5.4"
+difficulty: "advanced"
+minutes: 3
+playground: null
+kind: "lesson"
+sourceHeading: "5.4 Power: how many users do I need?"
+excerpt: "Power goes up with: a bigger true effect, more data, less noisy data, or a larger ."
+---
+
+Power goes **up** with: a bigger true effect, more data, less noisy data, or a larger $\alpha$.
+
+**Do this before the experiment, not after.**
+
+```python
+from statsmodels.stats.power import NormalIndPower
+from statsmodels.stats.proportion import proportion_effectsize
+
+# can we detect a lift from 10% to 11% conversion, with 80% power?
+h = proportion_effectsize(0.11, 0.10)
+n = NormalIndPower().solve_power(effect_size=h, power=0.8, alpha=0.05)
+print(round(n))   # 14744 users PER VERSION
+```
+
+A one-point lift on a 10% base needs about **15,000 users in each group**. If your site gets 2,000 visitors a week, that test takes months. Knowing this *before* launch saves a lot of wasted experiments.
+
+A handy back-of-envelope rule (5% significance, 80% power): **users per group ≈ $16\, p(1-p) / \delta^2$**, where $p$ is the base rate and $\delta$ the lift you want to detect. For 10% → 11%: $16 \times 0.105 \times 0.895 / 0.01^2 \approx 15{,}000$. Yes
+
+> An **underpowered** test that finds "nothing" tells you almost nothing. "We didn't detect an effect" ≠ "there is no effect".

@@ -1,0 +1,26 @@
+---
+title: "Why data science needs statistics"
+part: "part-0"
+order: 3
+number: "0.2"
+difficulty: "beginner"
+minutes: 3
+playground: null
+kind: "lesson"
+sourceHeading: "0.2 Why data science can't escape it"
+excerpt: "Every data project walks the same road, and statistics shows up at every stop:"
+---
+
+import Flow from '../../components/diagrams/Flow.astro';
+
+Every data project walks the same road, and statistics shows up at every stop:
+
+<Flow caption="The data science loop, and the part of this course that powers each step." steps={[{"title":"Collect","note":"Sampling and bias (Part 4)"},{"title":"Describe","note":"Averages, spread, charts (Part 1)"},{"title":"Model","note":"Probability, distributions, regression (Parts 2, 3, 6)"},{"title":"Decide","note":"Tests, confidence intervals, A/B tests (Parts 4, 5)"}]} />
+
+When someone says *"our model is 94% accurate!"*, a statistician asks:
+
+- Accurate **on what** data? The data it trained on, or new data?
+- How many examples was that?
+- What would a **dumb guess** score? (If 94% of emails are not spam, a "model" that always says "not spam" is also 94% accurate. )
+
+> **Think of it this way:** Machine learning is the fast car. Statistics is the brakes, the mirrors, and the seatbelt.

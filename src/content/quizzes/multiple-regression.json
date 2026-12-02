@@ -1,0 +1,50 @@
+{
+ "summary": "Multiple regression uses several predictors at once; each coefficient holds the others fixed.",
+ "keyPoints": [
+  "Each slope is the effect of one predictor with the others held constant.",
+  "Multicollinearity: predictors that say the same thing make coefficients unstable.",
+  "VIF above 5 deserves a look; above 10 is a serious problem."
+ ],
+ "questions": [
+  {
+   "q": "Delivery time is modelled on distance and rain. What does the distance coefficient mean?",
+   "options": [
+    {
+     "text": "The change in time per km, holding rain fixed",
+     "correct": true,
+     "why": "Right. That is what “controlling for” means."
+    },
+    {
+     "text": "The total effect of distance and rain",
+     "correct": false,
+     "why": "Each coefficient belongs to one predictor."
+    },
+    {
+     "text": "The correlation between distance and time",
+     "correct": false,
+     "why": "A coefficient is a slope in minutes per km, not r."
+    }
+   ]
+  },
+  {
+   "q": "Distance in km and distance in miles are both in the model. What happens?",
+   "options": [
+    {
+     "text": "Severe multicollinearity: coefficients become unstable and VIF explodes",
+     "correct": true,
+     "why": "Right. Drop one of them."
+    },
+    {
+     "text": "The model gets twice as accurate",
+     "correct": false,
+     "why": "They carry the same information."
+    },
+    {
+     "text": "Nothing",
+     "correct": false,
+     "why": "Perfectly related predictors break the estimates."
+    }
+   ]
+  }
+ ]
+}

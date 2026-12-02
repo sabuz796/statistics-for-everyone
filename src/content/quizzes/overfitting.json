@@ -1,0 +1,50 @@
+{
+ "summary": "An overfit model memorises noise and fails on new data; cross-validation gives an honest score.",
+ "keyPoints": [
+  "Training score always rises with complexity; the test score tells the truth.",
+  "Underfitting misses the pattern; overfitting chases noise.",
+  "k-fold cross-validation tests on every block exactly once."
+ ],
+ "questions": [
+  {
+   "q": "A degree-9 polynomial scores 0.98 on training data and 0.64 on new data. What happened?",
+   "options": [
+    {
+     "text": "Overfitting: it learned the noise",
+     "correct": true,
+     "why": "Right. A simpler model would generalise better."
+    },
+    {
+     "text": "Underfitting",
+     "correct": false,
+     "why": "Underfitting scores badly on training data too."
+    },
+    {
+     "text": "The new data is wrong",
+     "correct": false,
+     "why": "The drop is the classic sign of overfitting."
+    }
+   ]
+  },
+  {
+   "q": "Why use cross-validation instead of one train and test split?",
+   "options": [
+    {
+     "text": "Every row gets a turn in the test set, so the estimate is steadier",
+     "correct": true,
+     "why": "Right. Averaging several scores reduces luck."
+    },
+    {
+     "text": "It makes the model more accurate",
+     "correct": false,
+     "why": "It measures accuracy more honestly; it does not improve the model."
+    },
+    {
+     "text": "It uses less data",
+     "correct": false,
+     "why": "It uses all the data, in turns."
+    }
+   ]
+  }
+ ]
+}

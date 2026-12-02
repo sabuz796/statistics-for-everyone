@@ -1,0 +1,50 @@
+{
+ "summary": "Check the whole toolkit for describing data: centres, spreads, quartiles, z-scores and correlation.",
+ "keyPoints": [
+  "Report a centre and a spread together.",
+  "Skewed or outlier-heavy data: median and IQR. Symmetric data: mean and SD.",
+  "Plot before you summarise."
+ ],
+ "questions": [
+  {
+   "q": "Which pair is most robust to one wild outlier?",
+   "options": [
+    {
+     "text": "Median and IQR",
+     "correct": true,
+     "why": "Right. Neither moves much when one value goes wild."
+    },
+    {
+     "text": "Mean and standard deviation",
+     "correct": false,
+     "why": "Both are pulled hard by one extreme value."
+    },
+    {
+     "text": "Range and mean",
+     "correct": false,
+     "why": "The range depends entirely on the two most extreme values."
+    }
+   ]
+  },
+  {
+   "q": "Two delivery teams have the same mean time. What else must you check before calling them equal?",
+   "options": [
+    {
+     "text": "Their spreads",
+     "correct": true,
+     "why": "Right. Same average, very different reliability is common."
+    },
+    {
+     "text": "Nothing",
+     "correct": false,
+     "why": "An average alone hides how predictable each team is."
+    },
+    {
+     "text": "Their modes",
+     "correct": false,
+     "why": "The mode rarely matters for times. The spread is the missing piece."
+    }
+   ]
+  }
+ ]
+}

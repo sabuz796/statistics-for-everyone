@@ -1,0 +1,50 @@
+{
+ "summary": "A hypothesis test works like a trial: assume no effect, then ask whether the evidence is too strong to be luck.",
+ "keyPoints": [
+  "Start by assuming nothing is going on, like “innocent until proven guilty”.",
+  "Reject that assumption only when the data would be very surprising under it.",
+  "“Not guilty” is not “innocent”: no evidence is not proof of no effect."
+ ],
+ "questions": [
+  {
+   "q": "In the courtroom picture, what plays the role of “innocent until proven guilty”?",
+   "options": [
+    {
+     "text": "The null hypothesis: no effect",
+     "correct": true,
+     "why": "Right. The test assumes no effect until the evidence says otherwise."
+    },
+    {
+     "text": "The alternative hypothesis",
+     "correct": false,
+     "why": "The alternative is the claim the evidence has to establish."
+    },
+    {
+     "text": "The p-value",
+     "correct": false,
+     "why": "The p-value measures the evidence against the assumption."
+    }
+   ]
+  },
+  {
+   "q": "A test finds no significant difference. What is the honest conclusion?",
+   "options": [
+    {
+     "text": "Not enough evidence of a difference yet",
+     "correct": true,
+     "why": "Right. Like a “not guilty” verdict, it does not prove there is no difference."
+    },
+    {
+     "text": "The two versions are identical",
+     "correct": false,
+     "why": "A test cannot prove that. The sample may simply be too small."
+    },
+    {
+     "text": "The test failed",
+     "correct": false,
+     "why": "The test worked. It just did not find strong evidence."
+    }
+   ]
+  }
+ ]
+}

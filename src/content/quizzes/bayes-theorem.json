@@ -1,0 +1,50 @@
+{
+ "summary": "Bayes’ theorem updates a belief with evidence, and shows why a positive test for something rare is often a false alarm.",
+ "keyPoints": [
+  "Posterior = likelihood × prior ÷ total chance of the evidence.",
+  "When the condition is rare, most positives are false alarms: the base rate matters.",
+  "Natural frequencies (out of 100,000 people) make Bayes easy to check."
+ ],
+ "questions": [
+  {
+   "q": "A disease affects 1 in 1,000. The test catches 99% of cases and flags 5% of healthy people. You test positive. Roughly what is the chance you are sick?",
+   "options": [
+    {
+     "text": "About 2%",
+     "correct": true,
+     "why": "Right. 99 real positives against about 4,995 false alarms per 100,000 people: 99 ÷ 5,094 ≈ 1.9%."
+    },
+    {
+     "text": "99%",
+     "correct": false,
+     "why": "That is the sensitivity, P(positive | sick). You need P(sick | positive)."
+    },
+    {
+     "text": "95%",
+     "correct": false,
+     "why": "That is one minus the false positive rate. It ignores how rare the disease is."
+    }
+   ]
+  },
+  {
+   "q": "What would raise that 2% the most?",
+   "options": [
+    {
+     "text": "Testing a group where the disease is more common",
+     "correct": true,
+     "why": "Right. A higher prior turns more positives into real cases."
+    },
+    {
+     "text": "A test that catches 100% instead of 99% of cases",
+     "correct": false,
+     "why": "Sensitivity barely matters here. The flood of false alarms from healthy people is the problem."
+    },
+    {
+     "text": "Testing more people at random",
+     "correct": false,
+     "why": "More random tests give the same mix of true and false positives."
+    }
+   ]
+  }
+ ]
+}

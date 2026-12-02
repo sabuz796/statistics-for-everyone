@@ -1,0 +1,47 @@
+---
+title: "Least squares"
+part: "part-6"
+order: 53
+number: "6.2"
+difficulty: "intermediate"
+minutes: 5
+playground: "Regression"
+kind: "lesson"
+sourceHeading: "6.2 Least squares: what \"best fit\" means"
+excerpt: "Each point's vertical gap from the line is its residual: (actual minus predicted; is read \"y-hat\")."
+---
+
+import Playground_Regression from '../../components/playgrounds/Regression.tsx';
+
+Each point's vertical gap from the line is its **residual**: $e_i = y_i - \hat{y}_i$ (actual minus predicted; $\hat{y}$ is read "y-hat"). The best line makes the **sum of squared residuals** as small as possible.
+
+![A scatter with the fitted line and vertical residual gaps, the largest residual highlighted](/figures/regression-residuals.svg)
+
+**Why square them?** Same reason as variance: positive and negative misses would cancel out, and squaring punishes big misses more. (The flip side: one wild point can drag the whole line toward itself. More on that in 6.5.)
+
+<Playground_Regression client:visible />
+
+## The formulas (and a worked example)
+
+$$b_1 = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sum (x_i - \bar{x})^2} = r \cdot \frac{s_y}{s_x} \qquad\qquad b_0 = \bar{y} - b_1 \bar{x}$$
+
+Using our table from Part 1 (where we already found $\sum (x_i - \bar{x})(y_i - \bar{y}) = 31$), and $\sum (x_i - \bar{x})^2 = 4 + 1 + 0 + 1 + 4 = 10$:
+
+$$b_1 = \frac{31}{10} = 3.1 \qquad b_0 = 21 - 3.1 \times 3 = 11.7$$
+
+Notice $b_1 = r \cdot s_y / s_x$: **the slope is the correlation, rescaled into real units.** They always share a sign.
+
+## In data science
+
+**Mean squared error (MSE)** is exactly this "average squared residual". It's the standard loss function of linear regression, and the "best fit line" and the "minimum-loss model" are the same thing.
+
+```python
+import numpy as np
+from scipy import stats
+km = np.array([1, 2, 3, 4, 5]); minutes = np.array([15, 18, 20, 25, 27])
+fit = stats.linregress(km, minutes)
+print(round(fit.slope, 2), round(fit.intercept, 2), round(fit.rvalue ** 2, 3))   # 3.1 11.7 0.981
+print(round(fit.intercept + fit.slope * 6, 1))                                    # 30.3 minutes for 6 km
+```
+
+> **Extrapolation warning:** predicting for 40 km gives 135.7 minutes, but your data only covers 1 to 5 km. The line has no idea about highways, rider shifts or cold pizza. Trust predictions **inside** your data's range.

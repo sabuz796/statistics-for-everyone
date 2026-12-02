@@ -1,0 +1,50 @@
+{
+ "summary": "P(A | B) is the chance of A once you know B happened, and it is not the same as P(B | A).",
+ "keyPoints": [
+  "P(A | B) = P(A and B) ÷ P(B): shrink the world to B, then look for A.",
+  "P(A | B) and P(B | A) can be wildly different.",
+  "Trees and two-way tables make conditional questions easy."
+ ],
+ "questions": [
+  {
+   "q": "Most people with flu have a fever. Does that mean most people with a fever have flu?",
+   "options": [
+    {
+     "text": "No; P(fever | flu) and P(flu | fever) are different questions",
+     "correct": true,
+     "why": "Right. Many other things cause fevers."
+    },
+    {
+     "text": "Yes, it is the same statement",
+     "correct": false,
+     "why": "Flipping the condition changes the question, and often the answer."
+    },
+    {
+     "text": "Only in winter",
+     "correct": false,
+     "why": "The season does not make the two probabilities equal."
+    }
+   ]
+  },
+  {
+   "q": "A bag has 3 red and 2 blue. You draw two without putting back. What is the chance both are red?",
+   "options": [
+    {
+     "text": "6/20, or 0.3",
+     "correct": true,
+     "why": "Right. 3/5 for the first, then 2/4 for the second: 3/5 × 2/4 = 6/20."
+    },
+    {
+     "text": "9/25",
+     "correct": false,
+     "why": "That assumes you put the first ball back. Without replacement the second draw changes."
+    },
+    {
+     "text": "3/5",
+     "correct": false,
+     "why": "That is only the first draw."
+    }
+   ]
+  }
+ ]
+}

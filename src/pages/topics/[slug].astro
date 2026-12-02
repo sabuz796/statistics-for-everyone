@@ -1,0 +1,150 @@
+---
+import { url } from '../../lib/url';
+import 'katex/dist/katex.min.css';
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Quiz from '../../components/lesson/Quiz.tsx';
+import LessonComplete from '../../components/lesson/LessonComplete.tsx';
+import LessonStatus from '../../components/lesson/LessonStatus.tsx';
+import Figure from '../../components/lesson/Figure.astro';
+import catalog from '../../data/catalog.json';
+import { LEVELS } from '../../lib/progress';
+
+export async function getStaticPaths() {
+  const lessons = (await getCollection('lessons')).sort((a, b) => a.data.order - b.data.order);
+  return lessons.map((lesson, i) => ({
+    params: { slug: lesson.id },
+    props: { lesson, prev: lessons[i - 1] ?? null, next: lessons[i + 1] ?? null },
+  }));
+}
+
+const { lesson, prev, next } = Astro.props;
+const { Content, headings } = await render(lesson);
+const check = await getEntry('quizzes', lesson.id);
+const part = catalog.parts.find((p) => p.id === lesson.data.part)!;
+const toc = headings.filter((h) => h.depth === 2);
+const description = check?.data.summary ?? lesson.data.excerpt;
+const keyPoints = check?.data.keyPoints ?? [lesson.data.excerpt];
+---
+
+<BaseLayout title={lesson.data.title} description={description}>
+  <div class="container lesson-grid">
+    <aside class="lesson-side" aria-label="In this lesson">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a class="link" href={url('/topics')}>Topics</a>
+        <span aria-hidden="true">/</span>
+        <a class="link" href={url(`/topics?part=${part.id}`)}>{part.short}</a>
+      </nav>
+      {
+        toc.length > 2 && (
+          <nav class="toc" aria-label="Sections">
+            <p class="toc-title">On this page</p>
+            <ol>
+              {toc.map((h) => (
+                <li>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+              {check?.data.questions.length ? (
+                <li>
+                  <a href="#quiz-title">Check yourself</a>
+                </li>
+              ) : null}
+              <li>
+                <a href="#finish-title">What to keep</a>
+              </li>
+            </ol>
+          </nav>
+        )
+      }
+    </aside>
+
+    <article class="lesson-main">
+      <header class="lesson-head">
+        <h1 class="lesson-title">{lesson.data.title}</h1>
+        <div class="lesson-meta">
+          <span>{part.number !== null ? `Part ${part.number}, ${part.title}` : part.title}</span>
+          <span>{lesson.data.minutes} min</span>
+          <span class="chip">{LEVELS[lesson.data.difficulty]}</span>
+          {lesson.data.playground && <span class="chip">Playground</span>}
+          <LessonStatus client:load slug={lesson.id} />
+        </div>
+      </header>
+
+      <div class="prose">
+        <Content components={{ img: Figure }} />
+      </div>
+
+      {check && check.data.questions.length > 0 && <Quiz client:idle slug={lesson.id} questions={check.data.questions} />}
+
+      <LessonComplete client:idle slug={lesson.id} keyPoints={keyPoints} next={next ? { slug: next.id, title: next.data.title } : null} />
+
+      <nav class="pager" aria-label="Lessons">
+        {
+          prev ? (
+            <a href={url(`/topics/${prev.id}`)} class="pager-link">
+              <span class="pager-dir">Previous</span>
+              <span class="pager-title">{prev.data.title}</span>
+            </a>
+          ) : (
+            <span />
+          )
+        }
+        {
+          next && (
+            <a href={url(`/topics/${next.id}`)} class="pager-link pager-next">
+              <span class="pager-dir">Next</span>
+              <span class="pager-title">{next.data.title}</span>
+            </a>
+          )
+        }
+      </nav>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .lesson-grid { display: grid; gap: var(--space-xl); grid-template-columns: minmax(0, 1fr); padding-top: var(--space-xl); }
+  .crumbs { display: flex; gap: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
+  .toc { display: none; }
+  .lesson-main { min-width: 0; max-width: 46rem; }
+  .lesson-title { font-size: var(--text-display-s); max-width: 22ch; }
+  .lesson-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-ink-2); }
+  .lesson-head { padding-bottom: var(--space-xl); border-bottom: 1px solid var(--color-rule); margin-bottom: var(--space-xl); }
+  .pager { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-md); margin-top: var(--space-2xl); padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); }
+  .pager-link { display: grid; gap: var(--space-3xs); padding: var(--space-sm) 0; text-decoration: none; color: var(--color-ink); min-width: 0; }
+  .pager-next { text-align: right; }
+  .pager-dir { font-size: var(--text-sm); color: var(--color-muted); }
+  .pager-title { font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-rule-2); text-underline-offset: 0.2em; transition: text-decoration-color var(--dur-short) var(--ease-out); }
+  .pager-link:hover .pager-title { text-decoration-color: var(--color-accent-2); }
+  .pager-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 2px; }
+  @media (min-width: 64rem) {
+    .lesson-grid { grid-template-columns: 15rem minmax(0, 1fr); gap: var(--space-3xl); }
+    .lesson-side { position: sticky; top: 96px; align-self: start; max-height: calc(100dvh - 120px); overflow-y: auto; padding-bottom: var(--space-lg); }
+    .toc { display: block; margin-top: var(--space-xl); }
+    .toc-title { font-size: var(--text-sm); font-weight: 600; color: var(--color-ink); }
+    .toc ol { list-style: none; margin: var(--space-sm) 0 0; padding: 0; border-left: 1px solid var(--color-rule); }
+    .toc a { display: block; padding: var(--space-2xs) 0 var(--space-2xs) var(--space-md); margin-left: -1px; border-left: 2px solid transparent; font-size: var(--text-sm); line-height: 1.4; color: var(--color-muted); text-decoration: none; transition: color var(--dur-short) var(--ease-out); }
+    .toc a:hover { color: var(--color-ink); }
+    .toc a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 0; }
+    .toc a.is-current { color: var(--color-ink); border-left-color: var(--color-ink); }
+  }
+</style>
+
+<script>
+  // mark the section in view in the table of contents
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+  const targets = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean) as HTMLElement[];
+  if (targets.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          links.forEach((a) => a.classList.toggle('is-current', a.hash === `#${e.target.id}`));
+        }
+      },
+      { rootMargin: '-20% 0px -70% 0px' },
+    );
+    targets.forEach((t) => io.observe(t));
+  }
+</script>

@@ -1,0 +1,143 @@
+---
+title: "Should QuickBite pay to keep customers?"
+part: "part-8"
+order: 70
+number: null
+difficulty: "advanced"
+minutes: 6
+playground: null
+kind: "lesson"
+sourceHeading: "The plan / The code (simulated data, so a real signal is built in) / What we found, step by step / How to defend this analysis in an interview / You Made It!"
+excerpt: "Step 1–2: Describe first."
+---
+
+import Flow from '../../components/diagrams/Flow.astro';
+
+*The big one. Your boss: "About a third of our QuickBite Gold subscribers cancel. Should we offer them a discount to stay? And if so, to whom?"*
+
+This project uses **every part** of the guide. Re-read it before any data science interview.
+
+## The plan
+
+<Flow caption="The project, part by part." steps={[{"title":"Describe","note":"Part 1"},{"title":"Test what is real","note":"Parts 4 and 5"},{"title":"Model the risk","note":"Part 6"},{"title":"Decide with expected value","note":"Part 2"},{"title":"Confirm with an A/B test","note":"Part 5"}]} />
+
+## The code (simulated data, so a real signal is built in)
+
+```python
+import numpy as np, pandas as pd
+from scipy import stats
+import statsmodels.formula.api as smf
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import roc_auc_score
+
+# 1. simulate 5,000 QuickBite Gold subscribers (a real signal is built in)
+rng = np.random.default_rng(42)
+n = 5000
+tenure   = rng.integers(1, 72, n)                          # months subscribed
+monthly  = np.round(rng.lognormal(3.6, 0.6, n), 2)          # monthly spend, skewed
+plan     = rng.choice(["Basic", "Standard", "Premium"], n, p=[0.5, 0.3, 0.2])
+support  = rng.poisson(1.5, n)                             # support chats
+contract = rng.choice(["Month-to-month", "One year", "Two year"], n, p=[0.55, 0.3, 0.15])
+logit = (-0.03 * tenure + 0.8 * (contract == "Month-to-month")
+         - 0.25 * support + 0.5 * (plan == "Basic"))
+churn = (rng.random(n) < 1 / (1 + np.exp(-logit))).astype(int)
+df = pd.DataFrame({"tenure": tenure, "monthly": monthly, "plan": plan,
+                   "support": support, "contract": contract, "churn": churn})
+
+# 2. describe first (Part 1)
+print(f"churn rate = {df['churn'].mean():.1%}")                       # 33.8%
+print(f"monthly spend skew = {df['monthly'].skew():.2f}")              # 2.18 → use medians
+print(df.groupby("contract")["churn"].mean().round(3))
+
+# 3. is it real? (Part 5)
+ct = pd.crosstab(df["contract"], df["churn"])
+chi2, p, dof, _ = stats.chi2_contingency(ct)
+print(f"contract vs churn: p = {p:.2g}, Cramer's V = {np.sqrt(chi2 / ct.values.sum()):.3f}")
+churned, stayed = df.loc[df.churn == 1, "monthly"], df.loc[df.churn == 0, "monthly"]
+print(f"spend, Mann-Whitney p = {stats.mannwhitneyu(churned, stayed).pvalue:.3f}")
+res = stats.ttest_ind(df.loc[df.churn == 1, "tenure"], df.loc[df.churn == 0, "tenure"], equal_var=False)
+ci = res.confidence_interval()
+print(f"tenure gap 95% CI = ({ci.low:.1f}, {ci.high:.1f}) months")
+
+# 4. model on 75%, score on the held-out 25% (Part 6)
+train, test = train_test_split(df, test_size=0.25, random_state=42, stratify=df["churn"])
+model = smf.logit("churn ~ tenure + np.log(monthly) + support + C(contract) + C(plan)",
+                  data=train).fit(disp=0)
+print(np.exp(model.params).round(2))                                   # odds ratios
+pred = model.predict(test)
+print(f"held-out AUC = {roc_auc_score(test['churn'], pred):.3f}")
+
+# 5. decide with expected value (Part 2)
+value, cost, save_rate = 100, 5, 0.25
+gain = pred * save_rate * value - cost
+for rule, mask in [("everyone", pred >= 0), ("p >= 0.5", pred >= 0.5), ("p >= 0.2", pred >= 0.2)]:
+    print(f"{rule:9s}: {mask.sum():4d} offers, expected gain {gain[mask].sum():6.0f}")
+```
+
+## What we found, step by step
+
+**Step 1–2: Describe first.** Churn is **33.8%**. Monthly spend has skew 2.18 (strongly right-skewed), so we compare **medians**, not means. Month-to-month subscribers churn at **42%**, versus about 23–24% on yearly contracts.
+
+**Step 3: Is it real?**
+
+| Question | Test | Result | Plain English |
+|---|---|---|---|
+| Does contract type relate to churn? | chi-square | p ≈ 1e-42, Cramér's V = 0.20 | very real, small-to-medium strength |
+| Do churners spend differently? | Mann-Whitney (skewed data) | p = 0.10 | no clear difference |
+| Are churners newer customers? | Welch t-test with CI | gap of 9.2 to 11.5 months | yes: churners are about 10 months newer |
+
+This shows **association**, not causation. We can't randomly assign people to contracts.
+
+**Step 4: Model the risk.** A logistic regression scores **AUC ≈ 0.73** on held-out customers: decent, far from perfect. Reading the odds ratios: a one-year contract has about **0.39 times** the odds of churning compared with month-to-month; each support chat multiplies the odds by about **0.77**.
+
+**Step 5: Decide with expected value.** Say a discount costs ₹5, a saved customer is worth ₹100, and the offer saves 1 in 4 customers who were about to leave. For a customer with churn probability $p$:
+
+$$E[\text{gain}] = p \times 0.25 \times 100 - 5 \quad > 0 \quad \text{whenever} \quad p > 0.2$$
+
+| Who gets the offer | Offers | Expected gain (₹) |
+|---|---|---|
+| Everyone | 1,250 | 4,515 |
+| Only if $p \ge 0.5$ (the "default" cut-off) | 244 | 2,396 |
+| Only if $p \ge 0.2$ (the cost-based cut-off) | 968 | **4,946** Yes |
+
+The usual 0.5 threshold leaves half the money on the table. **The right threshold comes from the costs, not from the model.**
+
+**Step 6: Confirm causally.** Run an A/B test of the offer on high-risk customers. Some customers would leave no matter what, and some would stay anyway. The money is in the ones the offer actually *changes* (this idea is called **uplift modelling**).
+
+## How to defend this analysis in an interview
+
+1. "I checked **data quality** first: missing values, duplicates, units, class balance, and whether rows are independent."
+2. "I looked at **distributions** before choosing summaries, and used medians because spend is skewed."
+3. "I picked a **test that fits each variable type** and checked assumptions instead of assuming them."
+4. "I reported **effect sizes and confidence intervals**, not just p-values, and the **baseline** next to every relative number."
+5. "I validated on **held-out data** with a stratified split, and compared with a **naive baseline**."
+6. "I set the decision threshold from **costs**, using expected value."
+7. "I'm careful about **causation**: this is observational data, so I'd confirm with an **A/B test**."
+8. "I know the **limits**: unmeasured confounders (income, competitor offers), and customer behaviour drifts over time."
+
+Every line of that list is a concept from this guide.
+
+## You Made It!
+
+Look at what you can do now:
+
+- **Describe** any dataset with a centre *and* a spread, and spot when the mean is lying. (Part 1)
+- **Reason** about chance without falling for the base-rate trap. (Part 2)
+- **Match** data to the right distribution. (Part 3)
+- **Estimate** from samples, with honest error bars. (Part 4)
+- **Test** claims without being fooled by luck, peeking or p-hacking. (Part 5)
+- **Model** relationships, and know when a line is lying to you. (Part 6)
+- **Survive** skew, outliers, time order and messy data. (Part 7)
+- **Turn** all of it into a business decision. (Part 8)
+
+Three ideas run through everything:
+
+1. **There is always uncertainty.** Your job is to measure it and say it out loud, not to hide it behind one confident number.
+2. **Assumptions matter more than formulas.** Check them.
+3. **A number without context is meaningless.** Give the effect size, the interval, the baseline, and who was in your sample.
+
+Statistics is less about memorising formulas and more about one habit: asking, of every number, ***"how sure can I be, and why?"***
+
+So… was it really that scary?
+
+*End of guide. Now go plot something.*

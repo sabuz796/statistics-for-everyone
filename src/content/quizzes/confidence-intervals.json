@@ -1,0 +1,70 @@
+{
+ "summary": "A confidence interval gives plausible values for a true number; 95% describes how often the method catches it.",
+ "keyPoints": [
+  "95% CI for a mean ≈ mean ± 1.96 × s ÷ √n (t for small samples).",
+  "The 95% belongs to the method, not to one interval.",
+  "Wider intervals mean more confidence or less data."
+ ],
+ "questions": [
+  {
+   "q": "100 deliveries: mean 32, SD 12. What is the 95% CI?",
+   "options": [
+    {
+     "text": "About 29.65 to 34.35 minutes",
+     "correct": true,
+     "why": "Right. SE = 1.2, margin = 1.96 × 1.2 ≈ 2.35."
+    },
+    {
+     "text": "8.5 to 55.5 minutes",
+     "correct": false,
+     "why": "That uses the SD, not the SE. It describes deliveries, not their mean."
+    },
+    {
+     "text": "30.8 to 33.2 minutes",
+     "correct": false,
+     "why": "That is ± 1 SE, about a 68% interval."
+    }
+   ]
+  },
+  {
+   "q": "Which statement about a 95% CI of 29.65 to 34.35 is correct?",
+   "options": [
+    {
+     "text": "If we repeated the study many times, about 95% of such intervals would contain the true mean",
+     "correct": true,
+     "why": "Right. Confidence is about the method."
+    },
+    {
+     "text": "There is a 95% chance the true mean is in this interval",
+     "correct": false,
+     "why": "The true mean is fixed; this interval either contains it or not."
+    },
+    {
+     "text": "95% of deliveries take between 29.65 and 34.35 minutes",
+     "correct": false,
+     "why": "The interval is about the average, not individual deliveries."
+    }
+   ]
+  },
+  {
+   "q": "You switch from 95% to 99% confidence. What happens to the interval?",
+   "options": [
+    {
+     "text": "It gets wider",
+     "correct": true,
+     "why": "Right. To catch the truth more often, you cast a wider net."
+    },
+    {
+     "text": "It gets narrower",
+     "correct": false,
+     "why": "More confidence needs more room."
+    },
+    {
+     "text": "It stays the same",
+     "correct": false,
+     "why": "The critical value grows from 1.96 to about 2.58."
+    }
+   ]
+  }
+ ]
+}

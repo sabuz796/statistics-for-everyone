@@ -1,0 +1,50 @@
+{
+ "summary": "You already use statistics every day; this course just writes those instincts down carefully.",
+ "keyPoints": [
+  "Statistics is making good decisions when you cannot be 100% sure.",
+  "Every lesson follows one invented company, QuickBite, so the ideas connect.",
+  "You need adding, multiplying, dividing and squaring. Code is optional."
+ ],
+ "questions": [
+  {
+   "q": "You trust a restaurant rated 4.6 from 2,000 reviews more than one rated 5.0 from 3 reviews. Which idea are you using?",
+   "options": [
+    {
+     "text": "Sample size",
+     "correct": true,
+     "why": "Right. Three reviews can be a fluke; two thousand are much harder to fake by luck."
+    },
+    {
+     "text": "The mode",
+     "correct": false,
+     "why": "The mode is the most common value. The point here is how many reviews stand behind the rating."
+    },
+    {
+     "text": "Correlation",
+     "correct": false,
+     "why": "Correlation is about two things moving together. Here you are judging how much evidence there is."
+    }
+   ]
+  },
+  {
+   "q": "What is the one-sentence definition of statistics used in this course?",
+   "options": [
+    {
+     "text": "The art of making good decisions when you cannot be 100% sure",
+     "correct": true,
+     "why": "Right. Uncertainty is the whole reason statistics exists."
+    },
+    {
+     "text": "The study of averages",
+     "correct": false,
+     "why": "Averages are one tool. Statistics is about deciding well despite uncertainty."
+    },
+    {
+     "text": "Advanced mathematics with Greek letters",
+     "correct": false,
+     "why": "The maths is the notation, not the point. Every symbol here gets a plain translation."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+---
+title: "Which tool do I use?"
+part: "reference"
+order: 72
+number: null
+difficulty: "intermediate"
+minutes: 3
+playground: null
+kind: "reference"
+sourceHeading: "B. Which Tool Do I Use? Cheat Tables"
+excerpt: "Skewed, ranked or outlier-heavy data?"
+---
+
+import DecisionTree from '../../components/diagrams/DecisionTree.tsx';
+
+## B.1 Which test?
+
+<DecisionTree client:visible title="Which test do I use?" start="what" nodes={{"what":{"q":"What are you comparing?","options":[{"label":"One average against a target","to":"one"},{"label":"Two averages","to":"two"},{"label":"Three or more averages","to":"anova"},{"label":"Counts in categories","to":"counts"},{"label":"A relationship between two columns","to":"rel"},{"label":"Not sure, or the data is nasty","to":"boot"}]},"two":{"q":"Are the same subjects measured twice?","options":[{"label":"No, two separate groups","to":"welch"},{"label":"Yes, before and after","to":"paired"}]},"counts":{"q":"Is every expected count at least 5?","options":[{"label":"Yes","to":"chi"},{"label":"No","to":"fisher"}]},"rel":{"q":"A straight-line pattern with no wild outliers?","options":[{"label":"Yes","to":"pearson"},{"label":"No","to":"spearman"}]},"one":{"result":"One-sample t-test","note":"Is our mean delivery time different from the promised 30 minutes?"},"welch":{"result":"Welch's t-test","note":"Does the new button change average order value?"},"paired":{"result":"Paired t-test","note":"Did the same riders get faster after training?"},"anova":{"result":"ANOVA, then Tukey","note":"Do three cities have different average delivery times?"},"chi":{"result":"Chi-square test","note":"Is payment method related to city?"},"fisher":{"result":"Fisher's exact test","note":"The same question with small counts."},"pearson":{"result":"Pearson r","note":"Distance and delivery time."},"spearman":{"result":"Spearman ρ","note":"Ranks: curved patterns or outliers."},"boot":{"result":"Bootstrap or permutation test","note":"Let the data simulate chance for you."}}} />
+
+**Skewed, ranked or outlier-heavy data?** Try a log transform; if that fails, swap in the rank-based version:
+
+| Classic test | Rank-based swap |
+|---|---|
+| Welch's t-test | Mann-Whitney U |
+| Paired t-test | Wilcoxon signed-rank |
+| One-way ANOVA | Kruskal-Wallis |
+| Repeated-measures ANOVA | Friedman |
+| Pearson r | Spearman rho |
+
+**Want to predict rather than compare?** A number → linear regression. Yes/no → logistic regression.
+
+## B.2 Which distribution?
+
+| Your data is… | Try |
+|---|---|
+| one yes/no | Bernoulli |
+| successes out of $n$ tries | Binomial |
+| events per time window | Poisson (negative binomial if variance ≫ mean) |
+| tries until first success | Geometric |
+| sampling without replacement from a small group | Hypergeometric |
+| time until next event | Exponential |
+| an unknown rate between 0 and 1 | Beta |
+| symmetric measurements, or averages | Normal |
+| positive with a long right tail (money, time) | Log-normal |
+| a small-sample average with estimated SD | Student's t |
+
+## B.3 Choosing a significance level
+
+| Situation | α |
+|---|---|
+| everyday business work | 0.05 |
+| medical or safety decisions | 0.01 or stricter |
+| many comparisons | correct (Holm, Benjamini-Hochberg) |
+
+**Never change α after seeing the data.**
+
+## B.4 Effect size rough guide
+
+| Measure | Small | Medium | Large |
+|---|---|---|---|
+| Pearson $r$ | 0.1 | 0.3 | 0.5 |
+| Cohen's $d$ | 0.2 | 0.5 | 0.8 |
+| Cramér's V (2×2) | 0.1 | 0.3 | 0.5 |
+| η² (ANOVA) | 0.01 | 0.06 | 0.14 |
+
+These are generic defaults. Your business context matters more.

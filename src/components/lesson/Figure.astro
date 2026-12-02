@@ -1,0 +1,6 @@
+---
+// Lesson images: the guide writes /figures/x.svg, so add the deploy base in front.
+import { url } from '../../lib/url';
+const { src, ...rest } = Astro.props;
+---
+<img src={typeof src === 'string' && src.startsWith('/') ? url(src) : src} loading="lazy" decoding="async" {...rest} />

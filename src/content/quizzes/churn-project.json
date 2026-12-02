@@ -1,0 +1,50 @@
+{
+ "summary": "One project end to end: describe churn, test what is real, model the risk, decide with expected value, then confirm with an A/B test.",
+ "keyPoints": [
+  "Describe before modelling: churn was 33.8%, and month-to-month customers churned most.",
+  "Pick the offer threshold from the costs, not the model’s default of 0.5.",
+  "Observational data shows association; an A/B test of the offer shows cause."
+ ],
+ "questions": [
+  {
+   "q": "A discount costs ₹5, a saved customer is worth ₹100 and the offer saves 1 in 4 at-risk customers. Above what churn probability is the offer worth sending?",
+   "options": [
+    {
+     "text": "0.2",
+     "correct": true,
+     "why": "Right. p × 0.25 × 100 − 5 > 0 when p > 0.2."
+    },
+    {
+     "text": "0.5",
+     "correct": false,
+     "why": "That is the model’s default cut-off, which leaves money on the table here."
+    },
+    {
+     "text": "0.05",
+     "correct": false,
+     "why": "At p = 0.05 the expected gain is 0.05 × 25 − 5, a loss."
+    }
+   ]
+  },
+  {
+   "q": "Month-to-month customers churn more. Can you conclude contracts cause loyalty?",
+   "options": [
+    {
+     "text": "No; customers choose their contracts, so this is association",
+     "correct": true,
+     "why": "Right. Run an experiment before claiming cause."
+    },
+    {
+     "text": "Yes, the chi-square p-value is tiny",
+     "correct": false,
+     "why": "A tiny p shows the link is real, not that it is causal."
+    },
+    {
+     "text": "Yes, if AUC is above 0.7",
+     "correct": false,
+     "why": "Model accuracy does not prove cause."
+    }
+   ]
+  }
+ ]
+}

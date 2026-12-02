@@ -1,0 +1,152 @@
+---
+title: "Continuous distributions"
+part: "part-3"
+order: 28
+number: "3.3"
+difficulty: "intermediate"
+minutes: 12
+playground: "Normal"
+kind: "lesson"
+sourceHeading: "3.3 Continuous distributions (for measuring things)"
+excerpt: "Every value between and is equally likely: a flat line."
+---
+
+import Playground_Normal from '../../components/playgrounds/Normal.tsx';
+
+![Four density curves side by side: uniform, normal, exponential and beta](/figures/distribution-shapes.svg)
+
+<Playground_Normal client:visible />
+
+## Uniform: everything equally likely
+
+Every value between $a$ and $b$ is equally likely: a flat line.
+
+$$E[X] = \frac{a+b}{2} \qquad \text{Var}(X) = \frac{(b-a)^2}{12}$$
+
+**Example:** a random number generator; the arrival minute of someone who "will come sometime between 2 and 3 pm". Mostly used in simulations.
+
+## Normal (Gaussian): the famous bell curve
+
+**What is it?** A symmetric, bell-shaped curve. Most values cluster near the middle, and extreme values get rare quickly in both directions. Mean = median = mode, all at the centre.
+
+![Bell curve of exam scores with mean 70 and SD 10, with the 95% range from 50.4 to 89.6 shaded](/figures/normal-bell.svg)
+
+**Why should I care?**
+
+1. Many natural measurements are roughly normal: heights, measurement errors, exam scores.
+2. **Averages** of almost anything become normal (the Central Limit Theorem, Part 4). This is the big reason it's everywhere.
+3. It's described by just two numbers: the mean $\mu$ (where the centre is) and the SD $\sigma$ (how wide it is).
+
+**The formula** (you will never need to compute this by hand, but here it is so it's not mysterious):
+
+$$f(x) = \frac{1}{\sigma\sqrt{2\pi}}\; e^{-\frac{(x-\mu)^2}{2\sigma^2}}$$
+
+In plain English: the height of the curve drops off fast as $x$ moves away from $\mu$, and the $\sigma$ controls how fast. The fraction in front just makes the total area equal 1.
+
+> **Notation trap:** $N(\mu, \sigma^2)$ takes the **variance**, not the SD. So $N(70, 100)$ has SD 10.
+
+## The 68-95-99.7 rule (the Empirical Rule)
+
+For normal data:
+
+![Normal curve with the 68.3%, 95.4% and 99.7% regions shaded at one, two and three standard deviations](/figures/normal-empirical-rule.svg)
+
+| Within… | Share of data | Exam example ($\mu = 70$, $\sigma = 10$) |
+|---|---|---|
+| ±1 SD | about **68%** | 60 to 80 |
+| ±2 SD | about **95%** (exactly 95% at ±1.96) | 50 to 90 |
+| ±3 SD | about **99.7%** | 40 to 100 |
+
+So a score outside 40 to 100 would be very rare. Compare Chebyshev's guarantee from Part 1 (at least 75% within 2 SD for *any* shape): the normal shape "buys" you the extra 20%.
+
+## Standard normal and z-scores
+
+Converting to z-scores ($z = (x - \mu)/\sigma$) turns *any* normal distribution into the **standard normal**: mean 0, SD 1. That's why one table (or one line of code) answers every normal question.
+
+**Worked example:** exam scores are $N(70, 10^2)$. What share score above 85?
+
+$$z = \frac{85 - 70}{10} = 1.5 \qquad P(Z > 1.5) = 1 - 0.933 = 0.067$$
+
+About 6.7% of students.
+
+```python
+from scipy import stats
+print(round(stats.norm.sf(85, loc=70, scale=10), 4))   # 0.0668  area to the RIGHT of 85
+print(round(stats.norm.ppf(0.95), 3))                  # 1.645   the z with 95% to its left
+```
+
+**z values worth memorising:**
+
+| Percentile | 90th | 95th | 97.5th | 99th | 99.5th |
+|---|---|---|---|---|---|
+| $z$ | 1.28 | 1.645 | **1.96** | 2.33 | 2.576 |
+
+> **Two-sided vs one-sided:** a 95% range around the middle leaves 2.5% in *each* tail, so it uses $z = 1.96$. A one-sided "top 5%" cut-off puts all 5% in one tail, so it uses $z = 1.645$. Mixing these up is a classic exam and coding mistake.
+
+## Is my data normal? Look, don't (only) test
+
+The best check is a **Q-Q plot**: it lines up your sorted data against where a perfect normal distribution says the values *should* be. Normal data hugs a straight line. A curve bending upward at the right end = a long right tail.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy import stats
+
+rng = np.random.default_rng(4)
+income = rng.lognormal(mean=10, sigma=1, size=5000)   # skewed, like real income
+fig, axes = plt.subplots(1, 2, figsize=(9, 3.5))
+stats.probplot(income, plot=axes[0]);         axes[0].set_title("raw income: curves away")
+stats.probplot(np.log(income), plot=axes[1]); axes[1].set_title("log(income): straight line")
+plt.tight_layout(); plt.show()
+```
+
+Formal tests like Shapiro-Wilk exist, but they mislead in both directions: with 50,000 rows they flag tiny, harmless wiggles; with 15 rows they miss big problems. Trust the picture, and ask whether the bend is big enough to matter.
+
+> **Don't assume normal** for income, prices, city sizes, waiting times, YouTube views or most engagement counts. They're right-skewed. Many are…
+
+## Log-normal: when the *log* is normal
+
+**What:** a variable whose logarithm follows a normal distribution. Always positive, with a long right tail.
+
+**Why it appears:** anything that grows by **multiplying** (a 10% raise, a 5% price jump, compounding) rather than by adding. Incomes, house prices, order values, app response times.
+
+$$\text{median} = e^{\mu} \qquad \text{mean} = e^{\mu + \sigma^2/2} \quad (\text{always above the median})$$
+
+Here $\mu$ and $\sigma$ are the mean and SD **of the log**. With $\mu = 10$ and $\sigma = 1$: median $= e^{10} \approx 22{,}026$, mean $= e^{10.5} \approx 36{,}316$. The mean sits 65% above the median, purely because of the tail. That's the CEO salary story from Part 1, now with a formula.
+
+**What to do:** take logs, analyse on the log scale, translate back. Results then read as "20% higher" rather than "₹4,000 higher" (more in Part 7).
+
+## Exponential: waiting times
+
+**What:** the time until the next event, when events happen at a constant random rate $\lambda$.
+
+$$f(x) = \lambda e^{-\lambda x} \qquad P(X > t) = e^{-\lambda t} \qquad E[X] = \text{SD} = \frac{1}{\lambda}$$
+
+**Memory hook:** the mean and the SD are the same number.
+
+**Worked example:** riders become free at random, on average one every 10 minutes ($\lambda = 0.1$ per minute). Chance a customer waits more than 15 minutes for a rider?
+
+$$P(X > 15) = e^{-0.1 \times 15} = e^{-1.5} \approx 0.22$$
+
+**Memoryless:** if you've already waited 10 minutes, your *expected extra* wait is the same as if you'd just arrived. Past waiting tells you nothing. (Real machines and customers "age", so for "how long until this breaks?" people often use the **Weibull** distribution instead.)
+
+```python
+from scipy import stats
+print(round(stats.expon.sf(15, scale=10), 3))   # 0.223  ← scipy wants scale = 1/lambda (the MEAN wait), not the rate!
+```
+
+**Poisson vs exponential:** they're two views of the same process. Poisson asks "**how many** events in a minute?" Exponential asks "**how long** until the next one?" 3 orders per minute ⟷ an average gap of 1/3 minute (20 seconds).
+
+## Beta: a distribution for an unknown probability
+
+**What:** values between 0 and 1, used to describe your **uncertainty about a rate**, like a conversion rate.
+
+$$E[X] = \frac{a}{a+b}$$
+
+**Example:** before any data, you have no idea how biased a coin is: Beta(1, 1), a flat line. After 7 heads and 3 tails, your belief becomes Beta(1+7, 1+3) = **Beta(8, 4)**: centred near 0.67, but still wide (SD about 0.13), because 10 tosses isn't much. The update rule: **add successes to $a$, failures to $b$**.
+
+You can then ask direct questions: "How likely is it that this coin favours heads?" → `stats.beta.sf(0.5, 8, 4)` ≈ 0.89. This is the engine of **Bayesian A/B testing** and of "multi-armed bandits" that decide which ad to show.
+
+## Student's t: the normal's cautious cousin
+
+Bell-shaped like the normal, but with **fatter tails**. It's used when you estimate the SD from a small sample (Part 5). The extra tail weight is honest humility about that estimate. As the sample grows, it becomes the normal.

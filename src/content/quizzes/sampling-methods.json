@@ -1,0 +1,50 @@
+{
+ "summary": "Simple random, systematic, stratified and cluster sampling, and why convenience samples mislead.",
+ "keyPoints": [
+  "Stratified for accuracy, cluster for cost.",
+  "Never draw conclusions from a convenience or voluntary-response sample.",
+  "train_test_split(stratify=y) is stratified sampling."
+ ],
+ "questions": [
+  {
+   "q": "You want every city represented in proportion. Which method?",
+   "options": [
+    {
+     "text": "Stratified",
+     "correct": true,
+     "why": "Right. Sample randomly within each city."
+    },
+    {
+     "text": "Convenience",
+     "correct": false,
+     "why": "Whoever is easy to reach will not match the city mix."
+    },
+    {
+     "text": "Cluster",
+     "correct": false,
+     "why": "Cluster picks whole groups, so some cities may be left out entirely."
+    }
+   ]
+  },
+  {
+   "q": "An online poll on your app asks “Do you love our new feature?” What is the main problem?",
+   "options": [
+    {
+     "text": "Voluntary response: people with strong opinions answer far more",
+     "correct": true,
+     "why": "Right. The result reflects who chose to answer."
+    },
+    {
+     "text": "The sample is too large",
+     "correct": false,
+     "why": "Size cannot fix who chose to answer."
+    },
+    {
+     "text": "Polls are always accurate online",
+     "correct": false,
+     "why": "Self-selected polls are a classic source of bias."
+    }
+   ]
+  }
+ ]
+}

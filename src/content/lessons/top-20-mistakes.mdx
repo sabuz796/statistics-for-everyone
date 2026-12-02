@@ -1,0 +1,43 @@
+---
+title: "The top 20 mistakes"
+part: "reference"
+order: 75
+number: null
+difficulty: "intermediate"
+minutes: 3
+playground: null
+kind: "reference"
+sourceHeading: "E. The Top 20 Statistical Mistakes"
+excerpt: "Print this."
+---
+
+*Print this. Stick it near your desk. *
+
+| # | Mistake | The fix |
+|---|---|---|
+| 1 | Reporting only a p-value | Add the effect size and a confidence interval |
+| 2 | Treating "significant" as "important" | With huge samples, tiny useless effects are significant. Report the size. |
+| 3 | Skipping data-quality checks | Look for missing values, duplicates and unit errors first |
+| 4 | Random train/test split on time-ordered data | Split by time: train on the past, test on the future |
+| 5 | Mean and SD on skewed data | Median and IQR, or log-transform first |
+| 6 | Assuming normality without looking | Q-Q plot; rank-based tests if needed |
+| 7 | Reporting accuracy on training data | Always score on held-out data |
+| 8 | No naive baseline | If you can't beat "always predict the majority" or "same as last week", don't ship |
+| 9 | Using mean/SD to hunt outliers | They're already corrupted by the outliers. Use the IQR or MAD. |
+| 10 | Dropping missing rows without thinking | Ask whether it's MCAR, MAR or MNAR |
+| 11 | Treating a convenience sample as representative | The most common fatal flaw in projects |
+| 12 | Claiming causation from observational data | Say "associated with" and propose an experiment |
+| 13 | Data leakage | Features must be known *before* the outcome |
+| 14 | Running 100 tests and reporting the best | Correct for multiple comparisons |
+| 15 | Ignoring residual plots | Check for curves and funnels |
+| 16 | A relative number without the baseline | "50% lower" from 2% to 1% is 1 point (NNT 100) |
+| 17 | Peeking at A/B tests | Fix the sample size with a power analysis; look once |
+| 18 | Averaging star ratings as if gaps were equal | Medians and rank-based methods for ordinal data |
+| 19 | Tweaking until the test-set score looks good | The test set is used up the first time you look |
+| 20 | Trusting one metric | Pair it with a second view: a CI, a confusion matrix, a plot |
+
+**Three habits that prevent almost all of them:**
+
+1. **Plot first.** Histogram, box plot, scatter plot, before any number.
+2. **Ask "what could make this number wrong?"** before you report it.
+3. **State your assumptions** and check each one. A checked assumption is a strength; an unchecked one is a surprise waiting for your boss.

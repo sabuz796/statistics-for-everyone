@@ -1,0 +1,50 @@
+{
+ "summary": "The p-value is the chance of data at least this extreme if there were truly no effect.",
+ "keyPoints": [
+  "Small p: the data would be surprising if H0 were true.",
+  "p is not the chance H0 is true, nor the size of the effect.",
+  "Run an A/A test: with no real difference, about 1 in 20 tests still gives p < 0.05."
+ ],
+ "questions": [
+  {
+   "q": "p = 0.03 means…",
+   "options": [
+    {
+     "text": "If there were no real difference, results this extreme would appear 3% of the time",
+     "correct": true,
+     "why": "Right. It is a probability about the data, assuming H0."
+    },
+    {
+     "text": "There is a 3% chance there is no real difference",
+     "correct": false,
+     "why": "p is computed assuming H0 is true, so it cannot be the chance H0 is true."
+    },
+    {
+     "text": "The effect is 3% big",
+     "correct": false,
+     "why": "p says nothing about effect size."
+    }
+   ]
+  },
+  {
+   "q": "A test with a million users gives p < 0.0001 for a 0.01-point lift. What should you conclude?",
+   "options": [
+    {
+     "text": "The lift is probably real but too small to matter",
+     "correct": true,
+     "why": "Right. Significance is not importance. Report the effect and its interval."
+    },
+    {
+     "text": "It is a huge win",
+     "correct": false,
+     "why": "A tiny p with a tiny effect is still a tiny effect."
+    },
+    {
+     "text": "The test is broken",
+     "correct": false,
+     "why": "Large samples detect tiny effects. That is expected."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "summary": "Trustworthy slopes and intervals need linearity, independence, constant spread and roughly normal residuals.",
+ "keyPoints": [
+  "The assumptions are about the residuals, not about x or y themselves.",
+  "Check linearity and spread with a residual plot, normality with a Q-Q plot.",
+  "Independence comes from how the data was collected."
+ ],
+ "questions": [
+  {
+   "q": "Must x and y be normally distributed for regression?",
+   "options": [
+    {
+     "text": "No; the assumptions are about the residuals",
+     "correct": true,
+     "why": "Right. A very common misconception."
+    },
+    {
+     "text": "Yes, both must be normal",
+     "correct": false,
+     "why": "Neither needs to be normal."
+    },
+    {
+     "text": "Only y must be normal",
+     "correct": false,
+     "why": "It is the residuals that should be roughly normal, mainly for small samples."
+    }
+   ]
+  },
+  {
+   "q": "Daily orders are measured over a year. Which assumption is most at risk?",
+   "options": [
+    {
+     "text": "Independence; nearby days influence each other",
+     "correct": true,
+     "why": "Right. Time series need models that allow for this."
+    },
+    {
+     "text": "Linearity",
+     "correct": false,
+     "why": "Possibly, but the clearer risk is that days are not independent."
+    },
+    {
+     "text": "None, daily data is always fine",
+     "correct": false,
+     "why": "Order in time is exactly what breaks independence."
+    }
+   ]
+  }
+ ]
+}

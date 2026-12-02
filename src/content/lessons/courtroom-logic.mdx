@@ -1,0 +1,36 @@
+---
+title: "The courtroom logic"
+part: "part-5"
+order: 40
+number: "5.1"
+difficulty: "beginner"
+minutes: 3
+playground: null
+kind: "lesson"
+sourceHeading: "5.1 The core logic (it's like a courtroom)"
+excerpt: "There are two explanations for the jump to 65%:"
+---
+
+*The design team changed the "Order Now" button from grey to orange. Clicks went from 60% to 65%. Your boss wants to ship it today. Is orange actually better, or did you just get a lucky week?*
+
+**By the end of this part you can:** plan how many users an experiment needs, choose the right test, read a p-value without the usual myths, and spot the habits (peeking, testing everything) that fill reports with fake wins.
+
+There are two explanations for the jump to 65%:
+
+1. The orange button **really is** better.
+2. Nothing changed, and **random luck** produced 65% even though the true rate is still 60%.
+
+A hypothesis test picks between these while keeping mistakes under control. The trick:
+
+> **Assume the boring explanation is true** ("nothing changed"). Then ask: *if nothing changed, how surprising is my data?* If it's very surprising, reject the boring explanation.
+
+**How many people you watched changes everything.** If the true rate is still 60%:
+
+| You saw 65% from… | How often luck alone gives 65% or more |
+|---|---|
+| 20 users (13+ clicks) | **42%** of the time. Totally normal. |
+| 2,000 users (1,300+ clicks) | about **0.0002%** of the time. Hard to blame luck. |
+
+Same 65%. With 20 users it means nothing. With 2,000 it's convincing.
+
+> Like a jury, you never *prove* innocence. You either find enough evidence against "nothing changed", or you don't.

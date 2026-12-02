@@ -1,0 +1,50 @@
+{
+ "summary": "Check hypothesis testing: logic, errors, p-values, the right test and the traps.",
+ "keyPoints": [
+  "A p-value is a probability about the data, assuming no effect.",
+  "Pick the test from the question and the data type.",
+  "Plan sample size and analysis before looking."
+ ],
+ "questions": [
+  {
+   "q": "Comparing average order value between two separate groups of customers?",
+   "options": [
+    {
+     "text": "Welch’s t-test",
+     "correct": true,
+     "why": "Right. Two independent groups, comparing averages."
+    },
+    {
+     "text": "Chi-square",
+     "correct": false,
+     "why": "Chi-square is for counts in categories."
+    },
+    {
+     "text": "Paired t-test",
+     "correct": false,
+     "why": "Paired needs the same customers measured twice."
+    }
+   ]
+  },
+  {
+   "q": "“We found no significant effect, so the feature does nothing.” What is the flaw?",
+   "options": [
+    {
+     "text": "No evidence is not evidence of no effect, especially with low power",
+     "correct": true,
+     "why": "Right. The test may simply have been too small."
+    },
+    {
+     "text": "Nothing, that is the definition",
+     "correct": false,
+     "why": "A non-significant result never proves the null."
+    },
+    {
+     "text": "They should have used α = 0.01",
+     "correct": false,
+     "why": "A stricter α would make detecting effects even harder."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+---
+title: "The log transform"
+part: "part-7"
+order: 63
+number: "7.1"
+difficulty: "intermediate"
+minutes: 3
+playground: null
+kind: "lesson"
+sourceHeading: "7.1 Transform first: the log trick"
+excerpt: "Most money-and-time data is right-skewed (Part 3, log-normal)."
+---
+
+*Your boss: "The data is skewed, full of outliers, and some of it is in time order. Can we still trust any of this?" Yes, if you use the right tools.*
+
+**By the end of this part you can:** choose tests that survive skew and outliers, describe messy data without letting one bad row win, report an A/B lift honestly, avoid the classic time-series traps, and put an error bar on *anything* with the bootstrap.
+
+Most money-and-time data is right-skewed (Part 3, log-normal). A **log transform** often fixes it:
+
+![A right-skewed income distribution before and after a log transform, which makes it roughly bell-shaped](/figures/log-transform.svg)
+
+**Why it works:** the log squeezes big values and stretches small ones. It turns "multiplying" into "adding":
+
+$$\log(2x) - \log(x) = \log 2 \quad \text{whatever } x \text{ is}$$
+
+So "doubled" means the same step everywhere, whether ₹100 → ₹200 or ₹10,000 → ₹20,000. Results on the log scale read naturally as **percentages**.
+
+Use `np.log` for strictly positive values, `np.log1p` (= log(1 + x)) when zeros are possible.
+
+**Your options, best first:**
+
+| Option | When |
+|---|---|
+| **Transform** (log, square root) | positive, right-skewed data; keeps the power of normal-based tests |
+| **Rank-based test** | ratings, heavy outliers, or the transform didn't help |
+| **Robust summaries** (median, MAD) | *describing* messy data |
+| **Bootstrap** | when you have no formula at all (7.6) |

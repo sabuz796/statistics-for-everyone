@@ -1,0 +1,50 @@
+{
+ "summary": "Quartiles split sorted data into four equal parts; the IQR is the spread of the middle half.",
+ "keyPoints": [
+  "The pth percentile has p% of values below it. The median is the 50th.",
+  "IQR = Q3 − Q1, and outliers do not move it.",
+  "The 1.5 × IQR fences flag values worth a second look, not values to delete."
+ ],
+ "questions": [
+  {
+   "q": "A delivery time is at the 90th percentile. What does that mean?",
+   "options": [
+    {
+     "text": "About 90% of deliveries were faster",
+     "correct": true,
+     "why": "Right. Percentiles tell you the share of values below."
+    },
+    {
+     "text": "It took 90 minutes",
+     "correct": false,
+     "why": "Percentiles are positions, not values in minutes."
+    },
+    {
+     "text": "It was 90% late",
+     "correct": false,
+     "why": "A percentile says nothing about lateness on its own; it ranks the value."
+    }
+   ]
+  },
+  {
+   "q": "Q1 is 4 and Q3 is 5.5. Where is the upper fence?",
+   "options": [
+    {
+     "text": "7.75",
+     "correct": true,
+     "why": "Right. IQR is 1.5, so the fence is 5.5 + 1.5 × 1.5 = 7.75."
+    },
+    {
+     "text": "7",
+     "correct": false,
+     "why": "That adds the IQR once. The fence adds 1.5 times the IQR."
+    },
+    {
+     "text": "8.25",
+     "correct": false,
+     "why": "Check the arithmetic: 1.5 × 1.5 = 2.25, and 5.5 + 2.25 = 7.75."
+    }
+   ]
+  }
+ ]
+}

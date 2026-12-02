@@ -1,0 +1,47 @@
+---
+title: "Part 5 review"
+part: "part-5"
+order: 51
+number: null
+difficulty: "intermediate"
+minutes: 6
+playground: null
+kind: "review"
+sourceHeading: "5.12 Part 5 cheat sheet / Test yourself (Part 5)"
+excerpt: "Always report: the effect size, a confidence interval, and the p-value."
+---
+
+## 5.12 Part 5 cheat sheet
+
+| Situation | Test | Python (`scipy.stats`) |
+|---|---|---|
+| One average vs a target value | one-sample t | `ttest_1samp` |
+| Two separate groups' averages | Welch's t | `ttest_ind(..., equal_var=False)` |
+| Same subjects before/after | paired t | `ttest_rel` |
+| 3+ groups' averages | one-way ANOVA | `f_oneway` |
+| Two categorical variables | chi-square | `chi2_contingency` |
+| Counts vs planned shares (SRM) | chi-square goodness of fit | `chisquare` |
+| Two proportions (A/B test) | 2×2 chi-square or z-test | `chi2_contingency` |
+| Is a correlation real? | t-test on $r$ | `pearsonr` |
+| Skewed, ranked or outlier-heavy data | rank-based tests (Part 7) | `mannwhitneyu`, `wilcoxon`, `kruskal` |
+
+**Always report:** the effect size, a confidence interval, and the p-value. A lonely p-value is half a sentence.
+
+## Test yourself (Part 5)
+
+1. A test gives p = 0.03. Your boss says "so there's a 97% chance the new design is better." What do you say?
+2. You want to detect a lift from 20% to 22% with 80% power. Compared with the 10% → 11% example, do you need more or fewer users per group? Why?
+3. Eight users rate the app before and after a redesign. Which t-test, and why not the independent one?
+4. Your A/B tool shows 10,300 users in control and 9,700 in treatment, on a planned 50/50 split. What do you do?
+5. You test 15 page designs against control at $\alpha = 0.05$, and one "wins" with p = 0.04. Ship it?
+
+<details>
+<summary>Show answers</summary>
+
+1. p = 0.03 means: *if the designs were truly equal*, data this extreme would appear 3% of the time. It is **not** the probability that either design is better. Report the size of the lift with its confidence interval.
+2. **Fewer** (about 6,500 per group instead of about 14,700). The lift is 2 points instead of 1: a bigger effect is easier to see.
+3. **Paired** (`ttest_rel`). The same users are measured twice, so their scores are linked. Pairing removes the user-to-user differences and makes the test far more sensitive.
+4. Run an **SRM check**: `stats.chisquare([10_300, 9_700])` gives p ≈ 0.00002. The split is broken. **Don't trust any result** until you find the assignment or logging bug.
+5. **Probably not.** With 15 tests, the chance of at least one p &lt; 0.05 by luck is $1 - 0.95^{15} \approx 54\%$. Bonferroni's bar is $0.05/15 \approx 0.0033$, and 0.04 doesn't clear it. Re-test that design on fresh traffic.
+
+</details>

@@ -1,0 +1,50 @@
+{
+ "summary": "Seven words do most of the work: population, sample, variable, observation, parameter, statistic and unit of analysis.",
+ "keyPoints": [
+  "A parameter describes the population and is usually unknown; a statistic is computed from your sample.",
+  "Greek letters (μ, σ) usually mean population; Latin letters (x̄, s) mean sample.",
+  "Decide what one row stands for before you calculate anything."
+ ],
+ "questions": [
+  {
+   "q": "QuickBite surveys 400 users and finds an average rating of 4.2. What is 4.2?",
+   "options": [
+    {
+     "text": "A statistic",
+     "correct": true,
+     "why": "Right. It is calculated from the sample of 400."
+    },
+    {
+     "text": "A parameter",
+     "correct": false,
+     "why": "A parameter would be the average rating of all users, which nobody measured."
+    },
+    {
+     "text": "A population",
+     "correct": false,
+     "why": "The population is the group of all users, not a number."
+    }
+   ]
+  },
+  {
+   "q": "What does x̄ (x-bar) usually stand for?",
+   "options": [
+    {
+     "text": "The mean of a sample",
+     "correct": true,
+     "why": "Right. Latin letters are for sample quantities."
+    },
+    {
+     "text": "The mean of the whole population",
+     "correct": false,
+     "why": "That is μ, “mew”. Greek letters are for the population."
+    },
+    {
+     "text": "The number of observations",
+     "correct": false,
+     "why": "That is n."
+    }
+   ]
+  }
+ ]
+}

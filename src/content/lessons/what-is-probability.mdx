@@ -1,0 +1,46 @@
+---
+title: "What probability means"
+part: "part-2"
+order: 17
+number: "2.1"
+difficulty: "beginner"
+minutes: 3
+playground: null
+kind: "lesson"
+sourceHeading: "2.1 What does \"probability\" even mean?"
+excerpt: "A probability is a number between 0 and 1 that measures how likely something is."
+---
+
+*Your boss asks: "What are the chances a new customer orders again?" To answer questions like that, you need the language of uncertainty.*
+
+**By the end of this part you can:** combine chances with a few simple rules, count possibilities, read "given that" questions like a coder, use Bayes' theorem to avoid a very famous trap, and put a money value on a risky decision.
+
+## What is it?
+
+A **probability** is a number between 0 and 1 that measures how likely something is.
+
+| Probability | Meaning | Example |
+|---|---|---|
+| 0 | impossible | rolling a 7 on a normal die |
+| 0.5 | coin flip | heads on a fair coin |
+| 1 | certain | the sun rises tomorrow (practically speaking) |
+
+The everyday reading: **the share of times it happens in the long run.**
+
+$$P(A) = \frac{\text{number of times } A \text{ happens}}{\text{total number of tries}} \quad \text{(in the long run)}$$
+
+> "Heads has probability 0.5" does **not** tell you what the next toss will be. It says: toss a fair coin a million times, and about half will be heads.
+
+Watch the long run settle down:
+
+```python
+import numpy as np
+rng = np.random.default_rng(1)
+for n in [10, 100, 1000, 100_000]:
+    heads = rng.random(n) < 0.5
+    print(n, heads.mean())   # 0.5, 0.46, 0.508, 0.50041
+```
+
+Ten tosses can land anywhere. A hundred thousand sit very close to 0.5. **Small samples are noisy.** Remember this sentence. It comes back in every single part of this guide.
+
+When outcomes are equally likely, you can just count: one die, chance of a 5 or 6 = favourable outcomes / all outcomes = 2/6 = 1/3.

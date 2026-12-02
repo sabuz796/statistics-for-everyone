@@ -1,0 +1,70 @@
+---
+title: "Rank-based tests"
+part: "part-7"
+order: 64
+number: "7.2"
+difficulty: "advanced"
+minutes: 3
+playground: null
+kind: "lesson"
+sourceHeading: "7.2 Rank-based (non-parametric) tests"
+excerpt: "Throw away the actual values and keep only their ranks (1st, 2nd, 3rd…), then test the ranks."
+---
+
+## What is it?
+
+Throw away the actual values and keep only their **ranks** (1st, 2nd, 3rd…), then test the ranks.
+
+```text
+Values:   12    5000    15    9000    13
+Ranks:     1       4     3       5     2     ← the test only sees this row
+```
+
+## Why should I care?
+
+Ranks have no outliers, no skew and no units. A billionaire's salary becomes just "1st place". These tests are **far less fooled** by the exact problems that break t-tests. The cost: a little less power when the data actually *is* nicely bell-shaped.
+
+| Rank-based test | Replaces | Use for |
+|---|---|---|
+| **Mann-Whitney U** | two-sample t-test | two independent groups |
+| **Wilcoxon signed-rank** | paired t-test | the same subjects before/after |
+| **Kruskal-Wallis** | one-way ANOVA | three or more groups |
+| **Friedman** | repeated-measures ANOVA | 3+ conditions on the same subjects |
+| **Spearman** | Pearson correlation | ranked or curved-but-monotonic relationships |
+| **Sign test** | anything paired | ultra-safe: only counts ups vs downs |
+
+**Example: one crazy value**
+
+```python
+import numpy as np
+from scipy import stats
+a = np.array([12, 15, 14, 13, 900, 14, 12, 13, 15, 14])   # one 900 (a logging glitch?)
+b = np.array([20, 22, 21, 19, 23, 21, 20, 22, 21, 23])
+
+print(round(stats.ttest_ind(a, b, equal_var=False).pvalue, 2))          # 0.38 ← fooled by the 900
+print(round(stats.mannwhitneyu(a, b, alternative="two-sided").pvalue, 4))  # 0.0027 ← b is clearly higher
+```
+
+The single 900 inflates group A's mean and SD so much that the t-test sees nothing. The rank test notices that nine of A's ten values sit below every value in B.
+
+> **Fine print:** Mann-Whitney really tests "does one group tend to produce larger values?". It reads as "the medians differ" only if both groups have a similar shape. Plot both groups before interpreting.
+
+## The permutation test: "what would pure chance do?"
+
+If the group labels meant nothing, shuffling them shouldn't matter. So: shuffle the labels thousands of times, recompute the gap each time, and count how often a shuffled gap is at least as big as your real one. **That share is your p-value.** No bell-curve assumption, and it works for any statistic you like: means, medians, ratios, anything.
+
+```python
+import numpy as np
+rng = np.random.default_rng(9)
+a = np.array([12, 15, 14, 13, 16, 14, 12, 13])
+b = np.array([20, 22, 21, 19, 23, 21, 20, 22])
+observed = b.mean() - a.mean()
+pool = np.concatenate([a, b])
+gaps = []
+for _ in range(10_000):
+    s = rng.permutation(pool)
+    gaps.append(s[8:].mean() - s[:8].mean())
+print(observed, (np.abs(gaps) >= abs(observed)).mean())   # 7.375 and about 0.0002
+```
+
+(`scipy.stats.permutation_test` does this in one call.)

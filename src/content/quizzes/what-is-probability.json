@@ -1,0 +1,50 @@
+{
+ "summary": "Probability is a number from 0 to 1 for how likely something is, read as a long-run frequency or a degree of belief.",
+ "keyPoints": [
+  "0 means impossible, 1 means certain.",
+  "Long-run frequency: the share of times it happens if you repeat forever.",
+  "Short runs are noisy; long runs settle down."
+ ],
+ "questions": [
+  {
+   "q": "“70% chance of rain tomorrow” best means…",
+   "options": [
+    {
+     "text": "On days like this one, it rains about 7 times in 10",
+     "correct": true,
+     "why": "Right. It is a long-run frequency for similar conditions."
+    },
+    {
+     "text": "It will rain for 70% of the day",
+     "correct": false,
+     "why": "The forecast is about whether it rains, not how long."
+    },
+    {
+     "text": "70% of the city will get rain",
+     "correct": false,
+     "why": "It is a chance for your area, not a share of land."
+    }
+   ]
+  },
+  {
+   "q": "A fair coin lands heads 7 times in 10 flips. What does that tell you?",
+   "options": [
+    {
+     "text": "Very little; 10 flips is too few to judge the coin",
+     "correct": true,
+     "why": "Right. Short runs wobble a lot. Probability shows up in the long run."
+    },
+    {
+     "text": "The coin is biased towards heads",
+     "correct": false,
+     "why": "Seven or more heads in ten flips happens to a fair coin about 17% of the time."
+    },
+    {
+     "text": "The next flip will be tails to balance it",
+     "correct": false,
+     "why": "Coins have no memory. That is the gambler’s fallacy."
+    }
+   ]
+  }
+ ]
+}

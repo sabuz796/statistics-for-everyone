@@ -1,0 +1,58 @@
+---
+title: "Multiple testing and p-hacking"
+part: "part-5"
+order: 50
+number: "5.11"
+difficulty: "advanced"
+minutes: 3
+playground: null
+kind: "lesson"
+sourceHeading: "5.11 Multiple testing and p-hacking"
+excerpt: "Run 20 independent tests on pure noise at :"
+---
+
+Run **20** independent tests on pure noise at $\alpha = 0.05$:
+
+$$P(\text{at least one false alarm}) = 1 - 0.95^{20} \approx 0.64$$
+
+**64%!** Test enough things and something will "work" by luck. (Remember the 20 servers in Part 2? Same math.)
+
+Ways people fool themselves (often without meaning to):
+
+- **p-hacking:** trying analysis after analysis until one crosses 0.05.
+- **HARKing** ("Hypothesising After the Results are Known"): presenting a pattern you stumbled on as if you'd predicted it.
+- **Peeking (optional stopping):** checking the A/B dashboard every day and stopping the moment $p < 0.05$.
+- **The garden of forking paths:** every choice (which outliers to drop, how to bin ages, which metric to report) is a fork. Choosing them *after* seeing the data inflates false positives even if you only run one final analysis. Fix choices in advance, or confirm on fresh data.
+
+**How bad is peeking?** Simulate two *identical* versions, check after every 100 users per group (20 looks), and stop at the first "significant" result:
+
+```python
+import numpy as np
+rng = np.random.default_rng(9)
+runs, looks, step, false_wins = 2000, 20, 100, 0
+for _ in range(runs):
+    a = rng.random(looks * step) < 0.10        # both versions convert at 10%
+    b = rng.random(looks * step) < 0.10
+    for k in range(1, looks + 1):
+        n = k * step
+        pa, pb = a[:n].mean(), b[:n].mean()
+        pooled = (pa + pb) / 2
+        se = np.sqrt(2 * pooled * (1 - pooled) / n)
+        if abs(pa - pb) / se > 1.96:           # "significant!" → stop and ship 🚢
+            false_wins += 1
+            break
+print(false_wins / runs)                       # about 0.24, not 0.05
+```
+
+About **1 in 4** of these do-nothing tests "wins". Peeking nearly **quintuples** the false-alarm rate.
+
+**The fixes:**
+
+| Fix | Idea |
+|---|---|
+| **Bonferroni** | test each at $\alpha / m$ (simple, strict) |
+| **Holm** | a smarter step-by-step Bonferroni (more power) |
+| **Benjamini-Hochberg (FDR)** | control the *share* of false discoveries; good for thousands of tests |
+| **Fixed sample size** | decide $n$ with a power analysis, look **once** at the end |
+| **Sequential methods** | designs built for repeated looks |
+| **Fresh data** | confirm exploratory findings on new data |

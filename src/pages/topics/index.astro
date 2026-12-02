@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TopicLibrary, { type LibraryLesson } from '../../components/library/TopicLibrary.tsx';
+import catalog from '../../data/catalog.json';
+
+const lessons = (await getCollection('lessons')).sort((a, b) => a.data.order - b.data.order);
+const checks = new Map((await getCollection('quizzes')).map((q) => [q.id, q.data]));
+const items: LibraryLesson[] = lessons.map((l) => ({
+  slug: l.id,
+  title: l.data.title,
+  part: l.data.part,
+  number: l.data.number,
+  kind: l.data.kind,
+  difficulty: l.data.difficulty,
+  minutes: l.data.minutes,
+  playground: l.data.playground,
+  summary: checks.get(l.id)?.summary ?? l.data.excerpt,
+}));
+---
+
+<BaseLayout title="Topics" description="Every lesson in the course, searchable by name, part, level and your progress.">
+  <div class="container topics">
+    <header class="topics-head">
+      <h1>All topics</h1>
+      <p class="lead">Search by name, or filter by part, level and how far you got.</p>
+    </header>
+    <TopicLibrary client:load lessons={items} parts={catalog.parts} upcoming={catalog.upcoming as any} />
+  </div>
+</BaseLayout>
+
+<style>
+  .topics { padding-top: var(--space-2xl); }
+  .topics-head { display: grid; gap: var(--space-sm); margin-bottom: var(--space-xl); }
+  .topics-head h1 { font-size: var(--text-display-s); }
+</style>

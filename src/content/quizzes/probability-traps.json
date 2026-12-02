@@ -1,0 +1,50 @@
+{
+ "summary": "The classic traps: flipping conditions, the gambler’s fallacy, base rates, detailed stories and mixing up expected with likely.",
+ "keyPoints": [
+  "Coins have no memory: tails is never “due”.",
+  "A 1-in-100 event can happen twice in a row, or not in 300 tries.",
+  "Every extra “and” in a story keeps or lowers its chance."
+ ],
+ "questions": [
+  {
+   "q": "Heads came up five times in a row. What is the chance of tails next, for a fair coin?",
+   "options": [
+    {
+     "text": "50%",
+     "correct": true,
+     "why": "Right. Each flip is independent of the last five."
+    },
+    {
+     "text": "Higher than 50%, tails is due",
+     "correct": false,
+     "why": "That is the gambler’s fallacy. The coin does not remember."
+    },
+    {
+     "text": "Lower than 50%, the coin is on a streak",
+     "correct": false,
+     "why": "Streaks in fair coins are luck, not momentum."
+    }
+   ]
+  },
+  {
+   "q": "Which is more likely for a random person?",
+   "options": [
+    {
+     "text": "Works at a bank",
+     "correct": true,
+     "why": "Right. Adding “and codes in Python” can only keep or shrink the chance."
+    },
+    {
+     "text": "Works at a bank and codes in Python",
+     "correct": false,
+     "why": "A more detailed story feels more likely but never is."
+    },
+    {
+     "text": "They are equally likely",
+     "correct": false,
+     "why": "Only if every bank worker coded in Python, which is not the case."
+    }
+   ]
+  }
+ ]
+}

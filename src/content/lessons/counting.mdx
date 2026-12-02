@@ -1,0 +1,34 @@
+---
+title: "Permutations and combinations"
+part: "part-2"
+order: 19
+number: "2.3"
+difficulty: "intermediate"
+minutes: 3
+playground: null
+kind: "lesson"
+sourceHeading: "2.3 Counting: permutations and combinations"
+excerpt: "You need counting whenever you ask \"how many ways can this happen?\": passwords, lottery tickets, teams, feature combinations."
+---
+
+You need counting whenever you ask "how many ways can this happen?": passwords, lottery tickets, teams, feature combinations.
+
+| Question | Order matters? | Formula | Example |
+|---|---|---|---|
+| Gold, silver, bronze from 5 runners | Yes yes | **Permutations** $P(n,r) = \dfrac{n!}{(n-r)!}$ | $5 \times 4 \times 3 = 60$ |
+| Pick a 3-person team from 5 | No no | **Combinations** $C(n,r) = \dfrac{n!}{r!\,(n-r)!}$ | $60 / 3! = 10$ |
+| 4-digit PIN (digits can repeat) | Yes yes | $n^r$ | $10^4 = 10{,}000$ |
+
+$n!$ ("n factorial") means $n \times (n-1) \times \dots \times 1$. So $5! = 120$.
+
+**Why does the team count equal 60 ÷ 6?** Each team of 3 people can be lined up in $3! = 6$ orders, and the podium count treats those 6 as different. Teams don't.
+
+**Memory hook:** **C**ombination = **C**ommittee (order doesn't count). **P**ermutation = **P**odium (order counts).
+
+**In data science:** with $p$ features, there are $2^p$ possible feature subsets (each feature is in or out). With 30 features that's over a **billion** models. That's why "just try every combination" dies fast, and why smarter feature selection exists.
+
+```python
+from math import comb, perm
+print(perm(5, 3), comb(5, 3))   # 60 10
+print(2 ** 30)                   # 1073741824 feature subsets from 30 features
+```

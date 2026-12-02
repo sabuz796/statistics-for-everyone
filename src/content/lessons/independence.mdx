@@ -1,0 +1,41 @@
+---
+title: "Independence"
+part: "part-2"
+order: 22
+number: "2.6"
+difficulty: "intermediate"
+minutes: 3
+playground: null
+kind: "lesson"
+sourceHeading: "2.6 Independence"
+excerpt: "Two events are independent if knowing one tells you nothing about the other."
+---
+
+## What is it?
+
+Two events are **independent** if knowing one tells you **nothing** about the other.
+
+$$P(A \text{ and } B) = P(A) \times P(B) \qquad \text{equivalently} \qquad P(A \mid B) = P(A)$$
+
+- Two coin tosses: independent.
+- Height and favourite colour: independent.
+- Height and weight: **not** independent (taller people tend to weigh more).
+
+**Checking it in data:** in the subscription table, $P(\text{cancel}) = 0.4$ but $P(\text{cancel} \mid \text{Basic}) = 0.5$. Knowing the plan changes the cancellation rate, so they're not independent in this data. (With only ten rows, the gap could be luck. Part 5 shows how to test it.)
+
+## "Mutually exclusive" is NOT "independent"
+
+This trips up almost everyone at first.
+
+| | Mutually exclusive | Independent |
+|---|---|---|
+| Meaning | can't **both** happen | one tells you **nothing** about the other |
+| Formula | $P(A \text{ and } B) = 0$ | $P(A \text{ and } B) = P(A)\,P(B)$ |
+| Example | one die: "roll is 2" and "roll is 5" | two dice: "first is 6" and "second is 6" |
+
+If A and B are mutually exclusive (and both possible), they're actually **strongly dependent**: knowing A happened tells you B definitely didn't!
+
+## In data science
+
+- **A/B tests work because of independence:** random assignment makes "which version you saw" independent of "who you are", so any difference is down to the version.
+- **Many models assume independent rows.** Time series (today depends on yesterday) and repeated customers break this, which can make results look far more certain than they are (Parts 6 and 7).

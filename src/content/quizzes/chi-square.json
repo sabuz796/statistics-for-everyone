@@ -1,0 +1,50 @@
+{
+ "summary": "The chi-square test checks whether two categorical variables are related by comparing observed and expected counts.",
+ "keyPoints": [
+  "Expected count = row total × column total ÷ grand total.",
+  "It needs counts, not percentages, and expected counts of at least 5.",
+  "Use it to catch a sample ratio mismatch in A/B tests."
+ ],
+ "questions": [
+  {
+   "q": "Version A: 120 clicks of 500. Version B: 95 of 500. If version did not matter, how many clicks would you expect for A?",
+   "options": [
+    {
+     "text": "107.5",
+     "correct": true,
+     "why": "Right. The overall rate is 215 ÷ 1,000 = 21.5%, and 21.5% of 500 is 107.5."
+    },
+    {
+     "text": "120",
+     "correct": false,
+     "why": "That is what A observed, not what you would expect under no relationship."
+    },
+    {
+     "text": "250",
+     "correct": false,
+     "why": "That would be half of all users, not half of all clicks."
+    }
+   ]
+  },
+  {
+   "q": "An A/B test meant to split users 50/50 ends up 5,300 versus 4,700. What should you do first?",
+   "options": [
+    {
+     "text": "Check for a sample ratio mismatch before trusting any result",
+     "correct": true,
+     "why": "Right. A chi-square test shows this split is very unlikely by chance, so something is broken."
+    },
+    {
+     "text": "Ignore it and read the conversion results",
+     "correct": false,
+     "why": "A broken split can bias every result."
+    },
+    {
+     "text": "Delete users until the groups match",
+     "correct": false,
+     "why": "That hides the bug instead of finding it."
+    }
+   ]
+  }
+ ]
+}

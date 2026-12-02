@@ -1,0 +1,50 @@
+{
+ "summary": "A few rules govern every probability: the complement, addition, multiplication and total probability.",
+ "keyPoints": [
+  "P(not A) = 1 − P(A): often the easiest route to “at least one”.",
+  "P(A or B) = P(A) + P(B) − P(A and B), so you never double count.",
+  "Split a hard question into cases, then add them up."
+ ],
+ "questions": [
+  {
+   "q": "Each order has a 2% chance of a complaint. What is the chance of at least one complaint in 50 independent orders?",
+   "options": [
+    {
+     "text": "About 64%",
+     "correct": true,
+     "why": "Right. 1 − 0.98^50 ≈ 1 − 0.364 = 0.636."
+    },
+    {
+     "text": "100%",
+     "correct": false,
+     "why": "Adding 50 × 2% gives 100%, but that double counts overlaps. Use the complement."
+    },
+    {
+     "text": "2%",
+     "correct": false,
+     "why": "That is the chance for one order, not for at least one of fifty."
+    }
+   ]
+  },
+  {
+   "q": "40% of customers order pizza, 30% order dessert and 15% order both. What share orders pizza or dessert?",
+   "options": [
+    {
+     "text": "55%",
+     "correct": true,
+     "why": "Right. 40 + 30 − 15: subtract the overlap so it is counted once."
+    },
+    {
+     "text": "70%",
+     "correct": false,
+     "why": "That counts the 15% who order both twice."
+    },
+    {
+     "text": "12%",
+     "correct": false,
+     "why": "That multiplies the two, which only gives “both”, and only if they were independent."
+    }
+   ]
+  }
+ ]
+}

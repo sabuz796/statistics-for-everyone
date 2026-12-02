@@ -1,0 +1,50 @@
+{
+ "summary": "A point far out in x has leverage; if it also sits off the line, it has influence and can bend the whole fit.",
+ "keyPoints": [
+  "Leverage: how unusual a point’s x value is.",
+  "Influence (Cook’s distance): how much the fit changes without that point.",
+  "Refit without the point and compare before deciding anything."
+ ],
+ "questions": [
+  {
+   "q": "A point has a very unusual x value but sits right on the line. What does it have?",
+   "options": [
+    {
+     "text": "High leverage, low influence",
+     "correct": true,
+     "why": "Right. It could move the line but does not, because it agrees with it."
+    },
+    {
+     "text": "High influence",
+     "correct": false,
+     "why": "Influence needs the point to pull the line away. This one agrees with it."
+    },
+    {
+     "text": "Nothing unusual",
+     "correct": false,
+     "why": "Its x value is unusual, so it has high leverage."
+    }
+   ]
+  },
+  {
+   "q": "How do you check whether one point is driving your conclusion?",
+   "options": [
+    {
+     "text": "Refit the model without it and compare",
+     "correct": true,
+     "why": "Right. Cook’s distance summarises the same idea."
+    },
+    {
+     "text": "Delete it and report the new fit only",
+     "correct": false,
+     "why": "Deleting silently hides it. Report both."
+    },
+    {
+     "text": "Look at R² only",
+     "correct": false,
+     "why": "R² can stay high while one point bends the line."
+    }
+   ]
+  }
+ ]
+}

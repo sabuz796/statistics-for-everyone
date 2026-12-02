@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Dashboard from '../components/dashboard/Dashboard.tsx';
+---
+
+<BaseLayout title="Learn" description="Your next lesson, today's goal, your run of days and the whole learning path.">
+  <div class="container learn">
+    <h1 class="learn-title">Learn</h1>
+    <Dashboard client:load />
+  </div>
+</BaseLayout>
+
+<style>
+  .learn { padding-top: var(--space-2xl); }
+  .learn-title { font-size: var(--text-3xl); margin-bottom: var(--space-xl); }
+</style>

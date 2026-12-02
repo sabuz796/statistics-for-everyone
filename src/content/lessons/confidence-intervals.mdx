@@ -1,0 +1,93 @@
+---
+title: "Confidence intervals"
+part: "part-4"
+order: 38
+number: "4.7"
+difficulty: "intermediate"
+minutes: 8
+playground: "ConfidenceInterval"
+kind: "lesson"
+sourceHeading: "4.7 Confidence intervals"
+excerpt: "A confidence interval (CI) is a range of plausible values for a true population number, built so that the method captures the truth a stated share of the time (usually 95%)."
+---
+
+import Playground_ConfidenceInterval from '../../components/playgrounds/ConfidenceInterval.tsx';
+
+<Playground_ConfidenceInterval client:visible />
+
+## What is it?
+
+A **confidence interval (CI)** is a range of plausible values for a true population number, built so that the *method* captures the truth a stated share of the time (usually 95%).
+
+## The recipe (95% CI for a mean)
+
+$$\bar{x} \;\pm\; \underbrace{1.96 \times \frac{s}{\sqrt{n}}}_{\text{margin of error}}$$
+
+| Step | What | Example: 100 deliveries, mean 32, SD 12 |
+|---|---|---|
+| 1 | compute $\bar{x}$ and $s$ | $\bar{x} = 32$, $s = 12$ |
+| 2 | standard error $= s/\sqrt{n}$ | $12/10 = 1.2$ |
+| 3 | critical value (95% → 1.96) | 1.96 |
+| 4 | margin of error = critical value × SE | $1.96 \times 1.2 \approx 2.35$ |
+| 5 | CI = mean ± margin | **(29.65, 34.35)** minutes |
+
+For small samples, swap 1.96 for a slightly bigger number from the **t-distribution** ($t_{0.975,\,n-1}$; for $n = 25$ it's 2.064). It pays for not knowing the true SD with a slightly wider, *honest* interval. With 5 data points, a z-interval that promises 95% actually delivers only about 88%; the t-interval keeps its promise.
+
+## How to say it correctly (the part everyone gets wrong)
+
+Yes **Correct:** "We are 95% confident that the true average delivery time lies between 29.65 and 34.35 minutes."
+
+No **Wrong-ish:** "There's a 95% chance the true average is between 29.65 and 34.35."
+
+Why the fuss? The true average is a **fixed** number. It's either in your interval or it isn't. What's random is **the interval**: if you repeated the whole study many times, about 95% of the intervals you'd build would contain the truth.
+
+![Twenty independently computed 95% confidence intervals, nineteen covering the fixed true mean and one missing it](/figures/ci-coverage.svg)
+
+> **Think of it this way:** the true value is a fish that doesn't move. Your interval is a net you throw. Your net-throwing *technique* catches the fish 95% of the time. Any single throw either caught it or didn't.
+
+> **Second trap:** a CI for the **mean** is not a range for **individual** values. (29.65, 34.35) says where the *average* probably is. Individual deliveries spread far wider: roughly $32 \pm 1.96 \times 12$, i.e. 8.5 to 55.5 minutes. That wider range is called a **prediction interval**.
+
+## Choosing the confidence level
+
+| Level | Critical $z$ | Interval |
+|---|---|---|
+| 90% | 1.645 | narrower, less sure |
+| **95%** | **1.96** | **the usual default** |
+| 99% | 2.576 | wider, more sure (use when mistakes are very costly) |
+
+You can't have "more confident" *and* "narrower" for free. The only way to get both is more data.
+
+## CI for a percentage (proportion)
+
+$$\hat{p} \pm 1.96\sqrt{\frac{\hat{p}(1-\hat{p})}{n}}$$
+
+This textbook version (the "Wald" interval) behaves badly for small samples or percentages near 0% or 100%. For 3 successes out of 20 it gives (−0.006, 0.306): a **negative** conversion rate! Use the **Wilson** interval instead: it gives a sensible (0.052, 0.360).
+
+```python
+from statsmodels.stats.proportion import proportion_confint
+print(proportion_confint(3, 20, method="wilson"))   # (0.052..., 0.360...)
+```
+
+## How big a sample do I need?
+
+To estimate a percentage within ±E with 95% confidence (worst case, true value near 50%):
+
+$$n = \frac{1.96^2 \times 0.5 \times 0.5}{E^2} = \frac{0.9604}{E^2}$$
+
+| Margin | ±3% | ±2% | ±1% |
+|---|---|---|---|
+| Sample size | 1,068 | 2,401 | 9,604 |
+
+**Notice what's missing: the population size.** About 1,068 people give ±3% whether you're studying a city or an entire country (as long as the population is much bigger than the sample). Remember the soup: one spoonful works for a small pot or a huge one, *if you stir*.
+
+For a mean: $n = (1.96\,\sigma / E)^2$. Always round **up**.
+
+## In data science
+
+- **A/B tests:** report the lift *with* its confidence interval, never a lonely point estimate.
+- **Model evaluation:** "accuracy 87% ± 2%" (from cross-validation or a bootstrap) is far more honest than "87%".
+- **Dashboards:** small segments (a city with 30 orders) have wide intervals. Don't celebrate or panic over their swings.
+
+## Quick takeaway
+
+The CLT makes averages bell-shaped. The SE ($s/\sqrt{n}$) measures how much an average wobbles. A 95% CI is "estimate ± 1.96 SE": a net that catches the truth 95% of the time.

@@ -1,0 +1,44 @@
+---
+title: "Part 1 review"
+part: "part-1"
+order: 16
+number: null
+difficulty: "beginner"
+minutes: 6
+playground: null
+kind: "review"
+sourceHeading: "1.8 Part 1 cheat sheet / Test yourself (Part 1)"
+excerpt: ""
+---
+
+## 1.8 Part 1 cheat sheet
+
+| Measure | Answers | Hurt by outliers? | Works on categories? |
+|---|---|---|---|
+| Mean | typical value (fair share) | yes | No |
+| Median | typical value (middle) | no | No (ordinal Yes) |
+| Mode | most common | no | Yes |
+| Range | total spread | yes | No |
+| Variance / SD | typical distance from mean | yes | No |
+| IQR | spread of the middle half | no | No |
+| z-score | how unusual one value is | yes | No |
+| Correlation $r$ | straight-line togetherness | yes | No |
+
+## Test yourself (Part 1)
+
+1. Five delivery times: 22, 25, 24, 23, 95 minutes. Which centre do you report, and why?
+2. Data: 3, 5, 6, 7, 30 with Q1 = 5 and Q3 = 7. Is 30 an outlier by the box plot rule?
+3. A column has mean 40 and median 25. Which way is the skew?
+4. App time and monthly spend have $r = 0.6$. What share of the variation lines up? Does more app time *cause* more spend?
+5. You add 10 to every value in a column. What happens to the mean and SD? What if you multiply every value by 3?
+
+<details>
+<summary>Show answers</summary>
+
+1. The **median, 24**. The mean (37.8) is dragged up by one disaster delivery and describes nobody.
+2. **Yes.** IQR = 2, upper fence = 7 + 1.5 × 2 = 10. 30 is far beyond it.
+3. **Right skew.** A tail of large values pulls the mean above the median.
+4. $r^2 = 0.36$, so about **36%**. And **no**, that's only a link. Fans of the brand may both open the app more *and* buy more.
+5. Adding 10: the mean goes up by 10, the **SD doesn't change** (everything shifts together, nothing spreads out). Multiplying by 3: the mean and SD **both triple**, and the variance becomes 9 times bigger. That's exactly why scaling matters before distance-based models.
+
+</details>

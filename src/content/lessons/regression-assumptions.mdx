@@ -1,0 +1,25 @@
+---
+title: "The four assumptions"
+part: "part-6"
+order: 57
+number: "6.6"
+difficulty: "intermediate"
+minutes: 3
+playground: null
+kind: "lesson"
+sourceHeading: "6.6 The four regression assumptions"
+excerpt: "For the p-values and confidence intervals on the slope to be trustworthy:"
+---
+
+For the p-values and confidence intervals on the slope to be trustworthy:
+
+| Assumption | Plain meaning | How to check | If it fails |
+|---|---|---|---|
+| **1. Linearity** | the relationship is roughly a straight line | residuals vs fitted: no curve | transform, add terms |
+| **2. Independence** | rows don't influence each other | think about how data was collected | time-series models, clustered errors |
+| **3. Constant spread** | residual spread is the same everywhere | no funnel | log $y$, robust errors |
+| **4. Normal residuals** | residuals are roughly bell-shaped (matters mainly for small samples) | Q-Q plot of residuals | larger $n$, transform, bootstrap |
+
+> **Super common misconception:** regression does **not** require $x$ or $y$ to be normally distributed. The assumptions are about the **residuals**.
+
+**Independence is the one most often broken** in real data: daily sales (today resembles yesterday), multiple orders from the same customer, students in the same class.

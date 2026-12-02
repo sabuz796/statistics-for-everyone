@@ -1,0 +1,66 @@
+---
+title: "The rules of probability"
+part: "part-2"
+order: 18
+number: "2.2"
+difficulty: "beginner"
+minutes: 3
+playground: null
+kind: "lesson"
+sourceHeading: "2.2 The rules everything must obey"
+excerpt: "These few rules (the official ones are called axioms) are all of probability."
+---
+
+These few rules (the official ones are called **axioms**) are all of probability. Everything else is built from them.
+
+**Rule 1:** Every probability is between 0 and 1: $0 \le P(A) \le 1$.
+
+**Rule 2:** Something in the list of all possible outcomes (the **sample space**, $S$) must happen: $P(S) = 1$.
+
+**Rule 3 (adding):** If two events **can't happen together** (they're **mutually exclusive**), just add:
+
+$$P(A \text{ or } B) = P(A) + P(B) \quad \text{(only if A and B can't both happen)}$$
+
+One die, roll a 5 or a 6: $1/6 + 1/6 = 1/3$. Yes One roll can't be both.
+
+## The complement rule (the most useful trick in this whole part)
+
+The **complement** of A ("not A", written $A'$ or $\bar{A}$) is everything except A.
+
+$$P(\text{not } A) = 1 - P(A)$$
+
+Its superpower is **"at least one"** questions. Counting all the ways to get *at least one* is painful. Counting the single way to get *none* is easy.
+
+**Example: servers.** QuickBite runs 20 servers. Each fails on a given day with chance 1%, independently.
+
+```text
+P(no server fails)       = 0.99 × 0.99 × ... (20 times) = 0.99^20 ≈ 0.818
+P(at least one fails)    = 1 − 0.818 ≈ 0.18   → about 18% of days!
+```
+
+Each server looks super safe on its own. Together, *something* breaks about one day in five. (The same math explains why running 20 statistical tests almost guarantees a false alarm, Part 5.)
+
+## The general addition rule (when events overlap)
+
+$$P(A \text{ or } B) = P(A) + P(B) - P(A \text{ and } B)$$
+
+You subtract the overlap because you counted it twice.
+
+Draw one card. King **or** Heart?
+
+$$\frac{4}{52} + \frac{13}{52} - \frac{1}{52} = \frac{16}{52}$$
+
+(The King of Hearts is both a King and a Heart, so it was double-counted.)
+
+```text
+        S (all 52 cards)
+   ┌──────────────────────────────────┐
+   │     Kings        Hearts          │
+   │    ┌───────┬──┬───────────┐      │
+   │    │   3   │1 │    12     │      │   3 + 1 + 12 = 16 cards
+   │    └───────┴──┴───────────┘      │
+   │          the overlap: K♥         │
+   └──────────────────────────────────┘
+```
+
+**Two dice are different from one die:** both *can* show a 6, so P(at least one 6) $= 1/6 + 1/6 - 1/36 = 11/36$, not $1/3$.

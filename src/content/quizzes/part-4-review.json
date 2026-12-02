@@ -1,0 +1,50 @@
+{
+ "summary": "Check sampling and estimation: fair samples, the central limit theorem, SE and intervals.",
+ "keyPoints": [
+  "How you sample matters more than how much.",
+  "SE shrinks with √n; SD does not.",
+  "Always report an estimate with its interval."
+ ],
+ "questions": [
+  {
+   "q": "To halve a confidence interval’s width, how much more data do you need?",
+   "options": [
+    {
+     "text": "About four times as much",
+     "correct": true,
+     "why": "Right. Width scales with 1 ÷ √n."
+    },
+    {
+     "text": "Twice as much",
+     "correct": false,
+     "why": "Doubling n only shrinks the width by about 29%."
+    },
+    {
+     "text": "Half as much",
+     "correct": false,
+     "why": "Less data makes intervals wider."
+    }
+   ]
+  },
+  {
+   "q": "Which sample can support conclusions about all customers?",
+   "options": [
+    {
+     "text": "A random sample of customers",
+     "correct": true,
+     "why": "Right. Random selection protects against bias."
+    },
+    {
+     "text": "Your friends who use the app",
+     "correct": false,
+     "why": "A convenience sample reflects your friends."
+    },
+    {
+     "text": "Users who left a review",
+     "correct": false,
+     "why": "Reviewers choose themselves, so opinions are extreme."
+    }
+   ]
+  }
+ ]
+}

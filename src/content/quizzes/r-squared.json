@@ -1,0 +1,50 @@
+{
+ "summary": "R² is the share of the variation in y that the line explains, from 0 to 1.",
+ "keyPoints": [
+  "R² = 1 − SSE ÷ SST.",
+  "R² = 0.98: the line explains 98% of the variation in delivery times.",
+  "A high R² does not prove causation, nor that the model is right."
+ ],
+ "questions": [
+  {
+   "q": "R² = 0.98 for delivery time on distance. What does it mean?",
+   "options": [
+    {
+     "text": "Distance explains 98% of the variation in delivery times in this data",
+     "correct": true,
+     "why": "Right. Only 2% is left unexplained."
+    },
+    {
+     "text": "98% of predictions are exactly right",
+     "correct": false,
+     "why": "R² is about explained variation, not exact hits."
+    },
+    {
+     "text": "Distance causes 98% of delays",
+     "correct": false,
+     "why": "R² measures fit, not cause."
+    }
+   ]
+  },
+  {
+   "q": "Can R² be high while the model is wrong?",
+   "options": [
+    {
+     "text": "Yes; a curve fitted with a straight line can still score high, and a residual plot shows it",
+     "correct": true,
+     "why": "Right. Always look at the residuals."
+    },
+    {
+     "text": "No, high R² means the model is right",
+     "correct": false,
+     "why": "R² cannot see a systematic pattern the line missed."
+    },
+    {
+     "text": "Only if R² is above 1",
+     "correct": false,
+     "why": "R² cannot exceed 1 for a least squares fit with an intercept."
+    }
+   ]
+  }
+ ]
+}

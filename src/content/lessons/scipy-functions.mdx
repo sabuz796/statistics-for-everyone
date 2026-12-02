@@ -1,0 +1,22 @@
+---
+title: "The five scipy functions"
+part: "part-3"
+order: 30
+number: "3.5"
+difficulty: "intermediate"
+minutes: 3
+playground: null
+kind: "lesson"
+sourceHeading: "3.5 The five scipy functions (learn once, use everywhere)"
+excerpt: "Every distribution in scipy.stats has the same tools:"
+---
+
+Every distribution in `scipy.stats` has the same tools:
+
+| Function | Question | Example |
+|---|---|---|
+| `pmf` / `pdf` | how tall is the bar / curve at x? | `binom.pmf(3, 10, 0.5)` = P(exactly 3) |
+| `cdf` | P(X ≤ x), area to the **left** | `norm.cdf(1.5)` = 0.933 |
+| `sf` | P(X > x), area to the **right** | `norm.sf(1.5)` = 0.067 |
+| `ppf` | which x has this much area to its left? (`cdf` backwards) | `norm.ppf(0.975)` = 1.96 |
+| `rvs` | give me random samples | `norm.rvs(size=1000)` |

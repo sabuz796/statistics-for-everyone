@@ -1,0 +1,50 @@
+{
+ "summary": "Two things can move together without one causing the other: confounders, reverse causation and chance.",
+ "keyPoints": [
+  "Ice cream and drownings both rise in hot weather: a confounder.",
+  "Simpson’s paradox: a trend can flip when you split by a hidden group.",
+  "Randomised experiments are the cleanest way to show causation."
+ ],
+ "questions": [
+  {
+   "q": "Ice cream sales and drownings rise together. Why?",
+   "options": [
+    {
+     "text": "Hot weather drives both",
+     "correct": true,
+     "why": "Right. Temperature is a confounder."
+    },
+    {
+     "text": "Ice cream causes drowning",
+     "correct": false,
+     "why": "Banning ice cream would not stop drownings."
+    },
+    {
+     "text": "Drowning makes people buy ice cream",
+     "correct": false,
+     "why": "Reverse causation makes no sense here."
+    }
+   ]
+  },
+  {
+   "q": "What best shows that a new app feature causes more orders?",
+   "options": [
+    {
+     "text": "A randomised A/B test",
+     "correct": true,
+     "why": "Right. Random assignment balances confounders on average."
+    },
+    {
+     "text": "A strong correlation between using it and ordering",
+     "correct": false,
+     "why": "Keen customers may both use features and order more."
+    },
+    {
+     "text": "A high R² in a regression",
+     "correct": false,
+     "why": "Fit does not establish cause."
+    }
+   ]
+  }
+ ]
+}

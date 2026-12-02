@@ -1,0 +1,35 @@
+---
+interface Step { title: string; note?: string }
+interface Props { steps: Step[]; caption: string; loop?: boolean }
+const { steps, caption, loop = false } = Astro.props;
+---
+
+<figure class="flow" aria-label={caption}>
+  <ol class:list={['flow-steps', { 'flow-steps--loop': loop }]} style={`--n:${steps.length}`}>
+    {
+      steps.map((s) => (
+        <li class="flow-step">
+          <span class="flow-title">{s.title}</span>
+          {s.note && <span class="flow-note">{s.note}</span>}
+        </li>
+      ))
+    }
+  </ol>
+  {loop && <p class="flow-loop">and back again, with an error bar</p>}
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  .flow { margin: var(--space-xl) 0; }
+  .flow-steps { display: grid; gap: var(--space-md); grid-template-columns: minmax(0, 1fr); list-style: none; padding: 0; margin: 0; counter-reset: step; }
+  .flow-step { position: relative; display: grid; gap: var(--space-2xs); padding: var(--space-md) var(--space-md) var(--space-md) var(--space-xl); border-radius: var(--radius-card); background: var(--color-cotton); box-shadow: var(--edge-stock), var(--cast-stock); counter-increment: step; }
+  .flow-step::before { content: counter(step); position: absolute; left: var(--space-md); top: var(--space-md); font-family: var(--font-outlier); font-size: var(--text-sm); color: var(--color-muted); }
+  .flow-title { font-weight: 600; color: var(--color-print); line-height: 1.3; }
+  .flow-note { font-size: var(--text-sm); color: var(--color-muted); line-height: 1.45; }
+  .flow-loop { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+  figcaption { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
+  @media (min-width: 48rem) {
+    .flow-steps { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+    .flow-step:not(:last-child)::after { content: ''; position: absolute; right: calc(var(--space-md) * -1); top: 50%; width: var(--space-md); border-top: 1px solid var(--color-rule-2); }
+  }
+</style>

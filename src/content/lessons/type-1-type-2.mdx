@@ -1,0 +1,28 @@
+---
+title: "Two kinds of mistakes"
+part: "part-5"
+order: 42
+number: "5.3"
+difficulty: "intermediate"
+minutes: 3
+playground: null
+kind: "lesson"
+sourceHeading: "5.3 Two kinds of mistakes"
+excerpt: "No test is perfect."
+---
+
+No test is perfect. You can make two kinds of mistake:
+
+| | Reality: no effect ($H_0$ true) | Reality: real effect ($H_0$ false) |
+|---|---|---|
+| **You say "effect!"** (reject $H_0$) | No **Type I error** (false alarm), probability $\alpha$ | Yes correct! probability = **power** |
+| **You say "no evidence"** | Yes correct | No **Type II error** (missed it), probability $\beta$ |
+
+**Courtroom version:** convicting an innocent person = Type I. Letting a guilty person walk free = Type II.
+
+**Medical version:** telling a healthy person they're sick = Type I. Missing a real disease = Type II.
+
+- **$\alpha$ (alpha), the significance level:** the false-alarm rate you accept *when nothing is going on*. Usually 0.05. Choose it **before** looking at data.
+- **Power = $1 - \beta$:** the chance of detecting an effect that really exists. Aim for at least 80%.
+
+> $\alpha = 0.05$ means $P(\text{reject } H_0 \mid H_0 \text{ true}) = 0.05$. It's **not** the probability that $H_0$ is true, and **not** "the chance my result is a fluke".

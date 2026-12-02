@@ -1,0 +1,50 @@
+{
+ "summary": "Permutations count arrangements where order matters; combinations count groups where it does not.",
+ "keyPoints": [
+  "Order matters (a podium, a PIN): permutations.",
+  "Order does not matter (a team, a lottery ticket): combinations.",
+  "n choose k = n! ÷ (k! (n − k)!)."
+ ],
+ "questions": [
+  {
+   "q": "How many ways can you choose 3 toppings from 10, if order does not matter?",
+   "options": [
+    {
+     "text": "120",
+     "correct": true,
+     "why": "Right. 10 choose 3 = 10 × 9 × 8 ÷ (3 × 2 × 1) = 120."
+    },
+    {
+     "text": "720",
+     "correct": false,
+     "why": "That is the number of ordered arrangements. A pizza does not care about topping order."
+    },
+    {
+     "text": "30",
+     "correct": false,
+     "why": "That is 10 × 3, which counts nothing in particular."
+    }
+   ]
+  },
+  {
+   "q": "Which situation needs permutations, not combinations?",
+   "options": [
+    {
+     "text": "Awarding gold, silver and bronze to 3 of 10 riders",
+     "correct": true,
+     "why": "Right. Swapping gold and silver is a different result, so order matters."
+    },
+    {
+     "text": "Picking 3 riders for a team",
+     "correct": false,
+     "why": "A team is the same team in any order: combinations."
+    },
+    {
+     "text": "Choosing 6 lottery numbers",
+     "correct": false,
+     "why": "Lottery tickets ignore order: combinations."
+    }
+   ]
+  }
+ ]
+}

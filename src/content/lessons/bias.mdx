@@ -1,0 +1,63 @@
+---
+title: "Bias and missing data"
+part: "part-4"
+order: 34
+number: "4.3"
+difficulty: "intermediate"
+minutes: 5
+playground: null
+kind: "lesson"
+sourceHeading: "4.3 Bias: the silent killer"
+excerpt: "Bias is a systematic error: it pushes your answer in one direction, and it does NOT shrink when you collect more data."
+---
+
+## What is it?
+
+**Bias is a systematic error: it pushes your answer in one direction, and it does NOT shrink when you collect more data.** Random error averages out. Bias doesn't. That makes it far more dangerous.
+
+![A two-by-two grid of targets: low bias with low variance hits the centre, high bias with low variance clusters tightly off-centre, low bias with high variance scatters around the centre, and high bias with high variance scatters off-centre](/figures/precision-vs-accuracy.svg)
+
+The top-right target is the sneaky one: **tight, confident, and wrong.** That's what a huge biased dataset looks like.
+
+## The most famous polling disaster
+
+In 1936, the *Literary Digest* magazine mailed millions of ballots to people listed in phone books and car registrations, got about **2.4 million** back, and confidently predicted that Roosevelt would lose the US presidential election. He won in a landslide.
+
+What went wrong? During the Great Depression, people with phones and cars were richer than average. And the people who bothered to mail back a ballot weren't typical either. A pollster with a **far smaller but fairly chosen** sample got it right.
+
+> **Lesson:** a huge biased sample just gives you the wrong answer with great confidence. **Big data doesn't fix bad data.**
+
+## Abraham Wald and the bullet holes (survivorship bias)
+
+During World War II, statistician Abraham Wald looked at planes returning from missions. The wings and body were full of bullet holes; the engines had few. The obvious idea: "add armour where the holes are."
+
+Wald said the opposite: **planes hit in the engine didn't come back.** The holes you see are the damage a plane can *survive*. Armour the places where returning planes have *no* holes.
+
+**Your dataset only contains the cases that survived whatever process created it.** Always ask: *who or what is missing, and would they look different?*
+
+## Types of bias you'll meet
+
+| Bias | What it is | Example |
+|---|---|---|
+| **Selection** | the sample differs from the population | surveying only gym members about diet |
+| **Survivorship** | only the "survivors" are in the data | studying successful startups to learn "how to succeed" |
+| **Non-response** | people who don't answer differ from those who do | the richest people skip income surveys → average looks too low |
+| **Response** | people answer inaccurately | under-reporting junk food, over-reporting exercise |
+| **Measurement** | a faulty instrument or definition | a GPS that adds 2 minutes to every delivery |
+| **Recall** | memory is imperfect | "How many times did you order last year?" |
+| **Voluntary response** | people choose whether to take part | app-store reviews: mostly the delighted and the furious |
+| **Confirmation** | looking only where you expect support | checking only the metrics that back your favourite idea |
+| **Data leakage** | the model sees information it won't have in real life | a "refund issued" column used to predict complaints |
+
+## Missing data matters too
+
+| Type | Meaning | Example | Is dropping rows OK? |
+|---|---|---|---|
+| **MCAR** (missing completely at random) | the gaps have nothing to do with anything | a server randomly lost some logs | mostly fine (you just lose data) |
+| **MAR** (missing at random) | gaps depend on *other things you recorded* | older customers skip the "age" question more, and you know their order history | can bias results; fill gaps using the other columns |
+| **MNAR** (missing not at random) | gaps depend on the *missing value itself* | very unhappy customers skip the rating question | biased; needs careful thought |
+
+`df.dropna()` quietly assumes MCAR. Two quick checks first:
+
+- `df.isna().mean()` shows the share missing in each column. A column that's 40% empty needs a decision, not a default.
+- Compare rows with and without the gap. If customers with no rating also order much less, the gaps are telling you something.

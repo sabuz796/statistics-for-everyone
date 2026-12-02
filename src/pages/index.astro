@@ -1,0 +1,198 @@
+---
+import { url } from '../lib/url';
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MeanMedian from '../components/playgrounds/MeanMedian.tsx';
+import LessonTour from '../components/landing/LessonTour.tsx';
+import catalog from '../data/catalog.json';
+
+const parts = catalog.parts.filter((p) => p.number !== null).map((p) => {
+  const ls = catalog.lessons.filter((l) => l.part === p.id);
+  return { ...p, count: ls.length, minutes: ls.reduce((a, l) => a + l.minutes, 0), first: ls[0]?.slug };
+});
+const firstThree = catalog.lessons.slice(0, 3);
+const levels: Record<string, string> = { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' };
+const tex = (s: string) => katex.renderToString(s, { displayMode: true, throwOnError: false });
+const sdFormula = tex(String.raw`s = \sqrt{\frac{\sum (x_i - \bar{x})^2}{n-1}}`);
+---
+
+<BaseLayout title="Statistics for Everyone" description="A calm, interactive statistics course for people who were told they are bad at maths. Lessons, playgrounds and quizzes, free.">
+  <section class="hero">
+    <div class="container hero-grid">
+      <h1 class="hero-title">Statistics isn’t scary.</h1>
+      <div class="hero-side">
+        <p class="lead">You just haven’t learned it the right way.</p>
+        <div class="hero-actions">
+          <a class="btn btn--ink" href={url('/learn')}>Start learning</a>
+          <a class="btn btn--card" href={url('/topics')}>Explore topics</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="try" aria-labelledby="try-title">
+    <div class="container">
+      <div class="split-head">
+        <h2 id="try-title">One lost rider, two averages</h2>
+        <p class="lead">This is lesson one’s playground. Drag the last delivery out to 95 minutes.</p>
+      </div>
+      <MeanMedian client:load />
+    </div>
+  </section>
+
+  <section class="map" aria-labelledby="map-title">
+    <div class="container map-grid">
+      <div class="map-head">
+        <h2 id="map-title">Nine parts, one delivery app</h2>
+        <p class="lead">Every example comes from QuickBite, a food delivery app that is not real.</p>
+      </div>
+      <ol class="map-list">
+        {
+          parts.map((p) => (
+            <li>
+              <a href={url(`/topics?part=${p.id}`)} class="map-row">
+                <span class="map-num fig">{p.number}</span>
+                <span class="map-name">{p.title}</span>
+                <span class="map-blurb">{p.blurb}</span>
+                <span class="map-count fig">
+                  {p.count} {p.count === 1 ? 'lesson' : 'lessons'}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="path desk" aria-labelledby="path-title">
+    <div class="container path-grid">
+      <div>
+        <h2 id="path-title">Plain words first, symbols last</h2>
+        <p class="lead">Every lesson walks the same path. Click through one.</p>
+      </div>
+      <LessonTour client:visible />
+    </div>
+  </section>
+
+  <section class="ba" aria-labelledby="ba-title">
+    <div class="container">
+      <h2 id="ba-title">The same formula, twice</h2>
+      <div class="ba-grid">
+        <figure class="ba-card ba-before">
+          <figcaption>How a textbook shows it</figcaption>
+          <div class="ba-math" set:html={sdFormula} />
+        </figure>
+        <figure class="ba-card ba-after stock">
+          <figcaption>How a lesson here shows it</figcaption>
+          <div class="ba-math" set:html={sdFormula} />
+          <dl class="ba-dl">
+            <div><dt class="fig">x̄</dt><dd>the mean of the 8 late deliveries, 5 minutes</dd></div>
+            <div><dt class="fig">xᵢ − x̄</dt><dd>how far each delivery sits from it</dd></div>
+            <div><dt class="fig">n − 1</dt><dd>7, because the mean already used up one value</dd></div>
+            <div><dt class="fig">s</dt><dd>2.14 minutes: a typical delivery is about 2 minutes off</dd></div>
+          </dl>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="close-title">
+    <div class="container close-grid">
+      <div>
+        <h2 id="close-title">Begin with three short lessons</h2>
+        <p class="lead">No sign-up. Your progress stays in this browser.</p>
+        <div class="hero-actions">
+          <a class="btn btn--ink" href={url(`/topics/${firstThree[0].slug}`)}>Open the first lesson</a>
+        </div>
+      </div>
+      <ol class="close-list">
+        {
+          firstThree.map((l) => (
+            <li class="stock close-card">
+              <a href={url(`/topics/${l.slug}`)}>
+                <span class="close-name">{l.title}</span>
+                <span class="close-meta">
+                  {l.minutes} min, {levels[l.difficulty].toLowerCase()}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero { padding-block: var(--space-3xl) var(--space-2xl); }
+  .hero-grid { display: grid; gap: var(--space-lg); grid-template-columns: minmax(0, 1fr); align-items: end; }
+  .hero-title { font-size: clamp(3rem, 6.4vw + 0.5rem, 6.5rem); line-height: 0.98; max-width: 12ch; }
+  .hero-side { display: grid; gap: var(--space-lg); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+  .split-head { display: grid; gap: var(--space-md); grid-template-columns: minmax(0, 1fr); align-items: end; }
+  .try { padding-top: var(--space-lg); }
+  .try :global(.pg) { margin-top: var(--space-lg); }
+  .map { padding-top: var(--section-gap); }
+  .map-grid { display: grid; gap: var(--space-2xl); grid-template-columns: minmax(0, 1fr); }
+  .map-head { display: grid; gap: var(--space-md); align-content: start; }
+  .map-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-rule-2); }
+  .map-list li { border-bottom: 1px solid var(--color-rule); }
+  .map-row { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; gap: var(--space-2xs) var(--space-md); align-items: baseline; padding: var(--space-md) var(--space-xs); text-decoration: none; color: var(--color-ink); border-radius: var(--radius-input); transition: background-color var(--dur-short) var(--ease-out); }
+  .map-row:hover { background: var(--color-paper-2); }
+  .map-row:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .map-num { color: var(--color-muted); font-size: var(--text-sm); }
+  .map-name { font-weight: 600; font-size: var(--text-lg); letter-spacing: -0.01em; }
+  .map-blurb { grid-column: 2; color: var(--color-ink-2); font-size: var(--text-sm); }
+  .map-count { grid-column: 3; grid-row: 1; font-size: var(--text-sm); color: var(--color-muted); white-space: nowrap; }
+  .path { margin-top: var(--section-gap-l); padding-block: var(--section-gap-s); }
+  .path-grid { display: grid; gap: var(--space-2xl); grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .path-grid > div:first-child { display: grid; gap: var(--space-md); }
+  .ba { padding-top: var(--section-gap); }
+  .ba-grid { display: grid; gap: var(--gap-columns); grid-template-columns: minmax(0, 1fr); margin-top: var(--space-2xl); }
+  .ba-card { margin: 0; padding: var(--space-xl); border-radius: var(--radius-card); display: grid; gap: var(--space-md); align-content: start; }
+  .ba-before { background: var(--color-paper-2); }
+  .ba-card figcaption { font-size: var(--text-sm); color: var(--color-muted); }
+  .ba-math { font-size: 1.5rem; color: var(--color-ink); overflow-x: auto; }
+  .ba-after .ba-math { color: var(--color-print); }
+  .ba-dl { display: grid; gap: var(--space-sm); margin: 0; }
+  .ba-dl div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: var(--space-md); padding-top: var(--space-sm); border-top: 1px solid var(--color-rule); }
+  .ba-dl dt { color: var(--color-accent-2); }
+  .ba-dl dd { margin: 0; color: var(--color-print); }
+  .close { padding-top: var(--section-gap-l); }
+  .close-grid { display: grid; gap: var(--space-2xl); grid-template-columns: minmax(0, 1fr); align-items: center; }
+  .close-grid > div { display: grid; gap: var(--space-md); }
+  .close-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-md); }
+  .close-card { transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
+  .close-card:hover { transform: translateY(-1px); box-shadow: var(--edge-stock), var(--cast-stock-lift); }
+  .close-card a { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); padding: var(--space-lg); text-decoration: none; color: var(--color-print); border-radius: inherit; }
+  .close-card a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .close-name { font-weight: 600; font-size: var(--text-lg); }
+  .close-meta { font-size: var(--text-sm); color: var(--color-muted); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { .close-card { transition: none; } }
+  @media (min-width: 60rem) {
+    .hero { padding-block: var(--space-3xl) var(--space-xl); }
+    .hero-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-3xl); }
+    .split-head { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-3xl); }
+    .split-head .lead { justify-self: start; }
+    .map-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-3xl); }
+    .map-head { position: sticky; top: 112px; }
+    .path-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-3xl); }
+    .ba-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    .close-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); }
+  }
+</style>
+
+<style is:global>
+  .tour { display: grid; gap: var(--space-lg); }
+  .tour .seg { flex-wrap: wrap; justify-self: start; }
+  .tour-sheet { padding: var(--space-xl); min-height: 300px; display: grid; gap: var(--space-md); align-content: start; }
+  .tour-kicker { font-size: var(--text-sm); color: var(--color-muted); }
+  .tour-big { font-size: var(--text-2xl); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; color: var(--color-print); max-width: 28ch; }
+  .tour-text { color: var(--color-print); max-width: 58ch; }
+  .tour-math { font-size: 1.4rem; color: var(--color-print); overflow-x: auto; }
+  .tour-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+  .tour-table th, .tour-table td { padding: var(--space-xs) var(--space-md) var(--space-xs) 0; border-bottom: 1px solid var(--color-rule); text-align: left; color: var(--color-print); }
+  .tour-table thead th { color: var(--color-muted); font-weight: 500; }
+</style>

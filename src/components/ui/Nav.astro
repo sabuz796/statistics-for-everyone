@@ -1,0 +1,104 @@
+---
+import { sitePath, url } from '../../lib/url';
+import { Menu, Moon, Sun } from 'lucide-react';
+
+const links = [
+  { href: '/learn', label: 'Learn' },
+  { href: '/topics', label: 'Topics' },
+  { href: '/progress', label: 'Progress' },
+  { href: '/about', label: 'About' },
+];
+const path = sitePath(Astro.url.pathname).replace(/\/$/, '') || '/';
+const isActive = (href: string) => path === href || path.startsWith(href + '/');
+---
+
+<header class="site-nav">
+  <div class="container nav-row">
+    <a href={url('/')} class="wordmark" aria-label="Statistics for Everyone, home">Statistics for Everyone</a>
+    <nav aria-label="Main" class="nav-links" id="nav-links">
+      <ul>
+        {
+          links.map((l) => (
+            <li>
+              <a href={url(l.href)} aria-current={isActive(l.href) ? 'page' : undefined}>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <button type="button" class="btn btn--card btn--icon" id="mode-toggle" aria-label="Switch colour mode">
+        <Sun size={18} aria-hidden="true" className="i-sun" />
+        <Moon size={18} aria-hidden="true" className="i-moon" />
+      </button>
+      <button type="button" class="btn btn--card btn--icon nav-menu" id="nav-menu" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+        <Menu size={18} aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const root = document.documentElement;
+  const toggle = document.getElementById('mode-toggle');
+  const prefersDark = () => window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const effective = () => (root.dataset.mode as 'light' | 'dark' | undefined) ?? (prefersDark() ? 'dark' : 'light');
+  const label = () => toggle?.setAttribute('aria-label', effective() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  label();
+  toggle?.addEventListener('click', () => {
+    const next = effective() === 'dark' ? 'light' : 'dark';
+    root.dataset.mode = next;
+    try {
+      localStorage.setItem('sfe:mode', next);
+    } catch {}
+    label();
+  });
+
+  const menu = document.getElementById('nav-menu');
+  const list = document.getElementById('nav-links');
+  menu?.addEventListener('click', () => {
+    const open = menu.getAttribute('aria-expanded') === 'true';
+    menu.setAttribute('aria-expanded', String(!open));
+    list?.classList.toggle('is-open', !open);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu?.getAttribute('aria-expanded') === 'true') {
+      menu.setAttribute('aria-expanded', 'false');
+      list?.classList.remove('is-open');
+      menu.focus();
+    }
+  });
+</script>
+
+<style>
+  .site-nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: color-mix(in oklab, var(--color-paper) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--color-rule); }
+  .nav-row { display: flex; align-items: center; gap: var(--space-lg); min-height: 64px; }
+  .wordmark { font-weight: 600; font-size: 1.0625rem; letter-spacing: -0.02em; text-decoration: none; color: var(--color-ink); white-space: nowrap; }
+  .wordmark:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; border-radius: 2px; }
+  .nav-links { margin-left: auto; }
+  .nav-links ul { display: flex; gap: var(--space-2xs); list-style: none; margin: 0; padding: 0; }
+  .nav-links a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--space-sm); border-radius: var(--radius-input); color: var(--color-muted); font-weight: 500; font-size: 0.9375rem; text-decoration: none; transition: color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
+  .nav-links a:hover { color: var(--color-ink); background: var(--color-paper-2); }
+  .nav-links a[aria-current='page'] { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent-2); text-decoration-thickness: 2px; text-underline-offset: 0.45em; }
+  .nav-links a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .nav-tools { display: flex; gap: var(--space-xs); }
+  .nav-menu { display: none; }
+  :global(.i-moon) { display: none; }
+  :global([data-mode='dark'] .i-sun) { display: none; }
+  :global([data-mode='dark'] .i-moon) { display: block; }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-mode]) .i-sun) { display: none; }
+    :global(:root:not([data-mode]) .i-moon) { display: block; }
+  }
+  @media (max-width: 47.99rem) {
+    .nav-menu { display: inline-flex; }
+    .nav-links { position: absolute; top: 100%; left: 0; right: 0; display: none; padding: var(--space-xs) var(--gutter) var(--space-md); background: var(--color-paper); border-bottom: 1px solid var(--color-rule); }
+    .nav-links:global(.is-open) { display: block; }
+    .nav-links ul { flex-direction: column; }
+    .nav-links a { min-height: 48px; width: 100%; font-size: 1.0625rem; }
+    .nav-tools { margin-left: auto; }
+  }
+  @media (max-width: 47.99rem) { :global(html:not(.js)) .nav-links { position: static; display: block; } }
+</style>

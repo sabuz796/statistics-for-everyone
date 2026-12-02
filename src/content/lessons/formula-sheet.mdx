@@ -1,0 +1,108 @@
+---
+title: "Formula sheet"
+part: "reference"
+order: 71
+number: null
+difficulty: "intermediate"
+minutes: 6
+playground: null
+kind: "reference"
+sourceHeading: "A. Formula Sheet (with translations)"
+excerpt: "Greek letters = population (the truth)."
+---
+
+*Greek letters = population (the truth). Latin letters = sample (your estimate).*
+
+## A.1 Describing data
+
+| Name | Formula | In plain English |
+|---|---|---|
+| Mean | $\bar{x} = \frac{1}{n}\sum x_i$ | add up, divide by the count |
+| Median | middle of the sorted data | half below, half above |
+| Range | $\max - \min$ | total width |
+| Sample variance | $s^2 = \frac{1}{n-1}\sum (x_i - \bar{x})^2$ | average squared distance from the mean |
+| Population variance | $\sigma^2 = \frac{1}{N}\sum (x_i - \mu)^2$ | same, when you have everyone |
+| Standard deviation | $s = \sqrt{s^2}$ | typical distance from the mean |
+| Coefficient of variation | $CV = s / \bar{x}$ | spread relative to size |
+| IQR | $Q_3 - Q_1$ | width of the middle half |
+| Outlier fences | $Q_1 - 1.5\,IQR,\;\; Q_3 + 1.5\,IQR$ | "look closer" beyond these |
+| z-score | $z = (x - \bar{x}) / s$ | SDs away from the mean |
+| Min-max scaling | $(x - \min)/(\max - \min)$ | squeeze into $[0, 1]$ |
+| Covariance | $\frac{1}{n-1}\sum (x_i - \bar{x})(y_i - \bar{y})$ | do they move together? (in units) |
+| Pearson $r$ | $\text{cov}(x,y) / (s_x s_y)$ | straight-line togetherness, −1 to 1 |
+
+## A.2 Probability
+
+| Rule | Formula |
+|---|---|
+| Complement | $P(\text{not } A) = 1 - P(A)$ |
+| At least one | $1 - P(\text{none})$ |
+| Addition (overlapping) | $P(A \cup B) = P(A) + P(B) - P(A \cap B)$ |
+| Conditional | $P(A \mid B) = P(A \cap B) / P(B)$ |
+| Independence | $P(A \cap B) = P(A)\,P(B)$ |
+| Total probability | $P(A) = \sum_i P(A \mid B_i)\,P(B_i)$ |
+| Bayes | $P(A \mid B) = P(B \mid A)\,P(A) / P(B)$ |
+| Expected value | $E[X] = \sum x\,P(x)$ |
+| Permutations | $n! / (n-r)!$ (order matters) |
+| Combinations | $n! / [r!\,(n-r)!]$ (order doesn't) |
+
+($\cup$ = "or", $\cap$ = "and".)
+
+## A.3 Distributions
+
+| Distribution | Probability | Mean | Variance |
+|---|---|---|---|
+| Bernoulli($p$) | $P(1) = p$ | $p$ | $p(1-p)$ |
+| Binomial($n,p$) | $\binom{n}{k}p^k(1-p)^{n-k}$ | $np$ | $np(1-p)$ |
+| Poisson($\lambda$) | $e^{-\lambda}\lambda^k / k!$ | $\lambda$ | $\lambda$ |
+| Geometric($p$) | $(1-p)^{k-1}p$ | $1/p$ | $(1-p)/p^2$ |
+| Uniform($a,b$) | $1/(b-a)$ | $(a+b)/2$ | $(b-a)^2/12$ |
+| Normal($\mu,\sigma^2$) | bell curve | $\mu$ | $\sigma^2$ |
+| Exponential($\lambda$) | $\lambda e^{-\lambda x}$ | $1/\lambda$ | $1/\lambda^2$ |
+| Beta($a,b$) | on $[0, 1]$ | $a/(a+b)$ | $\frac{ab}{(a+b)^2(a+b+1)}$ |
+| Log-normal | $\log X \sim N(\mu, \sigma^2)$ | $e^{\mu + \sigma^2/2}$ | $(e^{\sigma^2}-1)e^{2\mu+\sigma^2}$ |
+
+**Critical values:** 90% → 1.645 · 95% → **1.96** · 99% → 2.576 (two-sided). One-sided 95% → 1.645.
+
+**Empirical rule:** about 68% / 95% / 99.7% of normal data within 1 / 2 / 3 SDs.
+
+## A.4 Estimation
+
+| Name | Formula |
+|---|---|
+| Standard error of the mean | $SE = s / \sqrt{n}$ |
+| 95% CI for a mean | $\bar{x} \pm 1.96\,s/\sqrt{n}$ (small $n$: use $t_{0.975,\,n-1}$) |
+| 95% CI for a proportion (Wald) | $\hat{p} \pm 1.96\sqrt{\hat{p}(1-\hat{p})/n}$ (prefer Wilson for small $n$) |
+| CI for a difference in means | $(\bar{x}_1 - \bar{x}_2) \pm 1.96\sqrt{s_1^2/n_1 + s_2^2/n_2}$ |
+| Sample size, mean | $n = (1.96\,\sigma / E)^2$ |
+| Sample size, proportion | $n = 1.96^2\,p(1-p) / E^2$ |
+| A/B users per group (α 0.05, power 80%) | $n \approx 16\,p(1-p) / \delta^2$ |
+
+## A.5 Testing
+
+| Test | Statistic | df |
+|---|---|---|
+| One-sample t | $(\bar{x} - \mu_0) / (s/\sqrt{n})$ | $n - 1$ |
+| Welch two-sample t | $(\bar{x}_1 - \bar{x}_2) / \sqrt{s_1^2/n_1 + s_2^2/n_2}$ | Welch-Satterthwaite |
+| Paired t | $\bar{d} / (s_d / \sqrt{n})$ | $n - 1$ |
+| ANOVA | $F = \frac{SS_{between}/(k-1)}{SS_{within}/(N-k)}$ | $k-1,\; N-k$ |
+| Chi-square | $\sum (O - E)^2 / E$ | $(r-1)(c-1)$ |
+| Correlation | $r\sqrt{(n-2)/(1-r^2)}$ | $n - 2$ |
+
+## A.6 Regression and effect sizes
+
+| Name | Formula |
+|---|---|
+| Slope | $b_1 = \frac{\sum (x_i-\bar{x})(y_i-\bar{y})}{\sum (x_i-\bar{x})^2} = r\,s_y/s_x$ |
+| Intercept | $b_0 = \bar{y} - b_1\bar{x}$ |
+| Residual | $e = y - \hat{y}$ |
+| R² | $1 - SSE/SST$ |
+| Adjusted R² | $1 - (1-R^2)(n-1)/(n-p-1)$ |
+| VIF | $1 / (1 - R_j^2)$ |
+| Logistic model | $p = 1 / (1 + e^{-(b_0 + b_1 x)})$ |
+| Odds ratio from a coefficient | $e^{b}$ |
+| Cohen's d | $(\bar{x}_1 - \bar{x}_2) / s_{pooled}$ |
+| Relative risk / lift | $p_1 / p_0$ and $p_1/p_0 - 1$ |
+| NNT | $1 / \lvert p_0 - p_1 \rvert$ |
+| Cramér's V | $\sqrt{\chi^2 / (n \cdot \min(r-1, c-1))}$ |
+| MAD and robust z ($\tilde{x}$ = median) | $\text{median}\lvert x_i - \tilde{x}\rvert$; $\;(x_i - \tilde{x}) / (1.4826\,MAD)$ |

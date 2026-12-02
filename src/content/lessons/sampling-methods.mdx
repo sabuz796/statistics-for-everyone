@@ -1,0 +1,36 @@
+---
+title: "Sampling methods"
+part: "part-4"
+order: 33
+number: "4.2"
+difficulty: "beginner"
+minutes: 3
+playground: null
+kind: "lesson"
+sourceHeading: "4.2 Sampling methods"
+excerpt: "In data science: you already use stratified sampling if you've written train_test_split(..., stratify=y)."
+---
+
+| Method | How it works | Good for | Watch out for |
+|---|---|---|---|
+| **Simple random** | everyone has an equal chance (like a lottery draw) | the gold standard | can be unlucky by chance |
+| **Systematic** | pick every k-th person ($k = N/n$) from a list | easy on lists | a hidden repeating pattern in the list; randomise the start |
+| **Stratified** | split into groups (city, plan…), then sample randomly *within each* | guaranteeing every group is represented; usually more precise | you need to know the groups beforehand |
+| **Cluster** | randomly pick whole groups (5 schools), survey *everyone* in them | cheap when individuals are hard to reach | less precise: 5 schools ≈ 5 chunks of information |
+| **Convenience** | whoever is easy to reach (friends, your Twitter followers) | nothing serious | **biased**: the most common fatal flaw in student projects |
+| **Voluntary response** | people choose to answer (online polls, review forms) | nothing serious | people with strong opinions answer far more |
+
+> **Rule of thumb:** stratified for **accuracy**, cluster for **cost**. Never convenience for conclusions. A survey of your classmates is not a study of "young people", however many classmates you have.
+
+**In data science:** you already use stratified sampling if you've written `train_test_split(..., stratify=y)`. It keeps the share of each class equal in training and test sets, which matters most when one class is rare (fraud, churn).
+
+```python
+import numpy as np, pandas as pd
+rng = np.random.default_rng(0)
+df = pd.DataFrame({"city": rng.choice(["Delhi", "Mumbai", "Pune"], 10_000, p=[0.6, 0.3, 0.1])})
+
+srs = df.sample(n=200, random_state=1)                          # simple random
+strat = df.groupby("city").sample(frac=0.02, random_state=1)    # 2% from EACH city
+print(srs["city"].value_counts(normalize=True).round(2).to_dict())    # close to 0.6/0.3/0.1, by luck
+print(strat["city"].value_counts(normalize=True).round(2).to_dict())  # 0.6/0.3/0.1 by design
+```

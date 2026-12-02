@@ -1,0 +1,50 @@
+{
+ "summary": "Correlation measures how tightly two columns move together along a straight line, from −1 to +1.",
+ "keyPoints": [
+  "r near ±1 is a tight straight line; near 0 is no straight-line pattern.",
+  "r misses curves and is pulled hard by outliers. Always plot first.",
+  "Correlation is never proof of causation."
+ ],
+ "questions": [
+  {
+   "q": "Distance and delivery time have r = 0.99. What can you conclude?",
+   "options": [
+    {
+     "text": "They rise together along a nearly straight line",
+     "correct": true,
+     "why": "Right. That is all r says."
+    },
+    {
+     "text": "Distance causes every minute of delay",
+     "correct": false,
+     "why": "r alone cannot prove causation, though here it is plausible."
+    },
+    {
+     "text": "99% of deliveries are late",
+     "correct": false,
+     "why": "r is not a percentage of anything."
+    }
+   ]
+  },
+  {
+   "q": "A scatter plot shows a perfect U shape, and r is about 0. What is true?",
+   "options": [
+    {
+     "text": "There is a strong relationship, just not a straight-line one",
+     "correct": true,
+     "why": "Right. r only measures straight-line togetherness."
+    },
+    {
+     "text": "The two columns are unrelated",
+     "correct": false,
+     "why": "The U shape is a strong relationship that r cannot see."
+    },
+    {
+     "text": "The calculation must be wrong",
+     "correct": false,
+     "why": "r ≈ 0 is the correct answer for a symmetric U; the lesson is to plot."
+    }
+   ]
+  }
+ ]
+}

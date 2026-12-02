@@ -1,0 +1,117 @@
+---
+title: "Mean, median and mode"
+part: "part-1"
+order: 9
+number: "1.1"
+difficulty: "beginner"
+minutes: 10
+playground: "MeanMedian"
+kind: "lesson"
+sourceHeading: "1.1 The \"typical value\": mean, median and mode"
+excerpt: "Three different ways to answer \"what's normal here?\""
+---
+
+import Playground_MeanMedian from '../../components/playgrounds/MeanMedian.tsx';
+
+*Your first week at QuickBite. Your boss asks: "So, how long do our deliveries take?" Here's how to answer like a pro.*
+
+**By the end of this part you can:** describe any column with a centre and a spread, spot weird values two different ways, read a box plot in seconds, and tell whether two columns move together.
+
+## What is it?
+
+Three different ways to answer *"what's normal here?"*
+
+- **Mean:** add everything up, divide by how many. (The everyday "average".)
+- **Median:** line everything up from smallest to largest and pick the middle one.
+- **Mode:** the value that shows up most often.
+
+## Why should I care?
+
+Because they can give *wildly* different answers, and picking the wrong one is how news headlines lie to you without technically lying.
+
+## Real-life example: five deliveries
+
+Five QuickBite deliveries took **22, 23, 24, 25 and 26 minutes**.
+
+- Mean: $(22+23+24+25+26) / 5 = 120 / 5 = 24$ minutes
+- Median: sorted, the middle (3rd) value is **24** minutes
+
+Same answer. Life is good.
+
+Now one rider gets lost and a delivery takes **95** minutes instead of 26:
+
+| | Data | Mean | Median |
+|---|---|---|---|
+| Normal day | 22, 23, 24, 25, 26 | 24 | 24 |
+| One disaster | 22, 23, 24, 25, **95** | **37.8** | **24** |
+
+The mean jumped to 37.8 minutes. **Not a single customer waited anywhere near 37.8 minutes.** Four waited about 24, one waited 95. The median didn't even flinch.
+
+<Playground_MeanMedian client:visible />
+
+## See it: the salary version
+
+Five people earn (in thousands): **30, 35, 40, 45, 2000**. One of them is the CEO.
+
+![Dot plot of five salaries 30, 35, 40, 45, 2000, showing the mean at 430 far from the cluster and the median at 40 inside it](/figures/outlier-mean-vs-median.svg)
+
+The mean is **430 thousand**. Nobody earns that. The median is **40 thousand**, which actually describes four of the five people.
+
+> **Think of it this way:** The **mean** is what everyone would get if you pooled all the money and shared it equally. The **median** is the person standing in the middle when everyone lines up by bank balance. When a billionaire walks into a bar, the *mean* wealth in the bar skyrockets. The *median* customer is still just a person with a drink.
+
+## The math (don't panic!)
+
+$$\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$$
+
+| Symbol | Read it as | Meaning |
+|---|---|---|
+| $\bar{x}$ | "x-bar" | the sample mean |
+| $n$ | "n" | how many values you have |
+| $x_i$ | "x-i" | the $i$-th value (the 1st, the 2nd, …) |
+| $\sum_{i=1}^{n}$ | "sum from 1 to n" | add them all up |
+
+So the formula says exactly what you already do: **add all values, divide by how many.** (For a whole population the same formula is written with $\mu$ and $N$.)
+
+**Median recipe:** sort the data. If $n$ is odd, take the middle value. If $n$ is even, average the two middle values.
+
+> Example with 4 values: 10, 12, 15, 20 → median $= (12 + 15)/2 = 13.5$.
+
+**Mode:** just count. Sizes ordered today: S, M, M, L, M, S, M → mode = **M**. The mode is the **only one of the three that works on categories** (you can't average "M" and "L").
+
+## Which one should I use?
+
+| | Mean | Median | Mode |
+|---|---|---|---|
+| Uses every value | Yes | No (only the order) | No |
+| Gets dragged by outliers | Yes, a lot | Barely | No |
+| Works on categories | No | No (Yes for ordered ones) | Yes |
+| Best for | symmetric data with no wild values | skewed data: salaries, house prices, delivery times | categories, "most popular" |
+
+> **Rule of thumb:** If your data has a long tail (a few huge values), report the **median**. That's why salary reports, house prices and app response times use it.
+
+**Two peaks?** If a column has two modes (say, delivery times cluster at 20 *and* 45 minutes), you've probably mixed two groups, like bike deliveries and car deliveries. Split them before going further.
+
+## In data science
+
+- **Exploring a dataset:** `df.describe()` shows mean *and* median (the "50%" row). If they're far apart, the column is skewed or has outliers. That's your first clue.
+- **Filling missing values:** filling gaps with the median is safer than the mean on skewed columns.
+- **Model errors:** "mean squared error" and "mean absolute error" are both means. Models live and die by them.
+
+```python
+import pandas as pd
+
+times = pd.Series([22, 23, 24, 25, 95])
+print(times.mean())    # 37.8
+print(times.median())  # 24.0
+print(pd.Series(["S", "M", "M", "L", "M", "S", "M"]).mode()[0])  # M
+```
+
+## Common mistakes
+
+- Reporting the mean of skewed data (income, prices, wait times) as "typical".
+- Thinking the median "ignores" data. It uses every value's *position*; it just doesn't care how extreme the extremes are.
+- Averaging codes: "average city = 2.4" is nonsense.
+
+## Quick takeaway
+
+The mean is the fair-share average and is sensitive to outliers. The median is the middle value and shrugs at outliers. The mode is the most common value and the only one for categories.

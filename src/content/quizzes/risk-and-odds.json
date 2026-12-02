@@ -1,0 +1,50 @@
+{
+ "summary": "Relative risk, absolute difference, NNT and odds ratios describe how big a yes or no effect is.",
+ "keyPoints": [
+  "“Cuts risk by 50%” from 2% to 1% is a 1-point absolute drop.",
+  "NNT = 1 ÷ absolute difference: how many people must be treated for one to benefit.",
+  "Always report the baseline next to any relative number."
+ ],
+ "questions": [
+  {
+   "q": "A drug cuts risk from 2% to 1%. What is the number needed to treat?",
+   "options": [
+    {
+     "text": "100",
+     "correct": true,
+     "why": "Right. The absolute drop is 1 point, and 1 ÷ 0.01 = 100."
+    },
+    {
+     "text": "2",
+     "correct": false,
+     "why": "That would need a 50-point drop."
+    },
+    {
+     "text": "50",
+     "correct": false,
+     "why": "Half of 100 relates to the 50% relative cut, not to NNT."
+    }
+   ]
+  },
+  {
+   "q": "When do the odds ratio and relative risk roughly agree?",
+   "options": [
+    {
+     "text": "When the outcome is rare",
+     "correct": true,
+     "why": "Right. For common outcomes the odds ratio exaggerates."
+    },
+    {
+     "text": "Always",
+     "correct": false,
+     "why": "They diverge more as the outcome gets common."
+    },
+    {
+     "text": "When the sample is large",
+     "correct": false,
+     "why": "Sample size does not make them agree."
+    }
+   ]
+  }
+ ]
+}

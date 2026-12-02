@@ -1,0 +1,44 @@
+---
+title: "The bootstrap"
+part: "part-7"
+order: 68
+number: "7.6"
+difficulty: "advanced"
+minutes: 3
+playground: null
+kind: "lesson"
+sourceHeading: "7.6 The bootstrap: error bars for anything"
+excerpt: "A way to estimate how much a statistic would wobble, using only your one sample, by resampling it."
+---
+
+## What is it?
+
+A way to estimate how much a statistic would wobble, **using only your one sample**, by resampling it.
+
+```text
+1. From your n values, draw n values WITH replacement
+   (some appear twice, some not at all)
+2. Compute your statistic (mean, median, 90th percentile, AUC...)
+3. Repeat 10,000 times
+4. The middle 95% of those 10,000 results ≈ a 95% confidence interval
+```
+
+> **Think of it this way:** you have one hand of cards, not the whole deck. Write each card on a slip, put the slips in a hat, draw a full hand *with replacement*, note the result, and repeat thousands of times. How much the results wobble tells you how uncertain your one real hand is.
+
+## Why should I care?
+
+There's no neat formula for the CI of a **median**, a **ratio of two means**, a **90th percentile delivery time**, or a model's **AUC**. The bootstrap handles them all with the same recipe.
+
+```python
+import numpy as np
+rng = np.random.default_rng(30)
+orders = rng.lognormal(mean=6, sigma=0.8, size=400)    # 400 skewed order values (₹)
+
+boot = [np.median(rng.choice(orders, size=len(orders), replace=True)) for _ in range(10_000)]
+lo, hi = np.percentile(boot, [2.5, 97.5])
+print(f"median = {np.median(orders):.0f}, 95% CI = ({lo:.0f}, {hi:.0f})")
+```
+
+(Or in one line: `scipy.stats.bootstrap((orders,), np.median)`.)
+
+**Its limits:** it still assumes independent rows and a representative sample, and it struggles with tiny samples and extreme statistics like the maximum. It's not magic, just very handy.

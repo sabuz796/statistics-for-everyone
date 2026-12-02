@@ -1,0 +1,50 @@
+{
+ "summary": "Logistic regression predicts a yes or no outcome as a probability, through an S-shaped curve.",
+ "keyPoints": [
+  "Odds = p ÷ (1 − p). Coefficients are log-odds.",
+  "e^b gives an odds ratio: 2.0 doubles the odds, not the probability.",
+  "Judge it on held-out data, not on the training set."
+ ],
+ "questions": [
+  {
+   "q": "A probability of 0.75 corresponds to what odds?",
+   "options": [
+    {
+     "text": "3 to 1",
+     "correct": true,
+     "why": "Right. 0.75 ÷ 0.25 = 3."
+    },
+    {
+     "text": "0.75",
+     "correct": false,
+     "why": "That is the probability, not the odds."
+    },
+    {
+     "text": "1.33",
+     "correct": false,
+     "why": "That is 1 ÷ 0.75. Odds are p ÷ (1 − p)."
+    }
+   ]
+  },
+  {
+   "q": "An odds ratio of 2.0 for “late delivery” on churn means…",
+   "options": [
+    {
+     "text": "A late delivery doubles the odds of churning",
+     "correct": true,
+     "why": "Right. The odds, not the probability."
+    },
+    {
+     "text": "A late delivery doubles the probability of churning",
+     "correct": false,
+     "why": "Doubling odds is not doubling probability, except approximately when p is small."
+    },
+    {
+     "text": "2% more customers churn",
+     "correct": false,
+     "why": "An odds ratio is a multiplier, not a percentage point change."
+    }
+   ]
+  }
+ ]
+}

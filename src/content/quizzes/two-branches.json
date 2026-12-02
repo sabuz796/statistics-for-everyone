@@ -1,0 +1,50 @@
+{
+ "summary": "Descriptive statistics summarises the data you have; inferential statistics reasons about the world beyond it.",
+ "keyPoints": [
+  "Descriptive: what does my data look like?",
+  "Inferential: what can I conclude about the bigger group?",
+  "Inference always comes with uncertainty attached."
+ ],
+ "questions": [
+  {
+   "q": "“Our 500 deliveries averaged 32 minutes.” Which branch is this?",
+   "options": [
+    {
+     "text": "Descriptive",
+     "correct": true,
+     "why": "Right. It only summarises the 500 deliveries you actually have."
+    },
+    {
+     "text": "Inferential",
+     "correct": false,
+     "why": "Inference would generalise beyond the 500, for example to all deliveries."
+    },
+    {
+     "text": "Neither",
+     "correct": false,
+     "why": "Summarising your own data is exactly what descriptive statistics does."
+    }
+   ]
+  },
+  {
+   "q": "“So all our deliveries probably average between 31 and 33 minutes.” Which branch is this?",
+   "options": [
+    {
+     "text": "Inferential",
+     "correct": true,
+     "why": "Right. It reaches from a sample to every delivery, with a range for the uncertainty."
+    },
+    {
+     "text": "Descriptive",
+     "correct": false,
+     "why": "Descriptive work stays inside the data you have. This claim reaches beyond it."
+    },
+    {
+     "text": "Neither",
+     "correct": false,
+     "why": "Going from a sample to the bigger world is the definition of inference."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "summary": "Bias is a systematic error that more data cannot fix: who gets measured, who answers, and what goes missing.",
+ "keyPoints": [
+  "Selection, survivorship and non-response bias distort who is in the data.",
+  "More data from a biased process gives a more confident wrong answer.",
+  "Ask why values are missing before filling them in."
+ ],
+ "questions": [
+  {
+   "q": "You study only customers still active today to learn why customers leave. What bias is this?",
+   "options": [
+    {
+     "text": "Survivorship bias",
+     "correct": true,
+     "why": "Right. The customers who left are exactly the ones missing."
+    },
+    {
+     "text": "Measurement error",
+     "correct": false,
+     "why": "The measurements may be fine. The problem is who is included."
+    },
+    {
+     "text": "No bias, the data is real",
+     "correct": false,
+     "why": "Real data can still be a skewed slice of the population."
+    }
+   ]
+  },
+  {
+   "q": "Your sample is biased. Will collecting ten times more data the same way fix it?",
+   "options": [
+    {
+     "text": "No; you get a more precise estimate of the wrong thing",
+     "correct": true,
+     "why": "Right. Bias does not shrink with n. Fix how the data is collected."
+    },
+    {
+     "text": "Yes, big data cancels bias",
+     "correct": false,
+     "why": "More data shrinks random error, not systematic error."
+    },
+    {
+     "text": "Only if you use the median",
+     "correct": false,
+     "why": "Changing the summary cannot fix who was sampled."
+    }
+   ]
+  }
+ ]
+}

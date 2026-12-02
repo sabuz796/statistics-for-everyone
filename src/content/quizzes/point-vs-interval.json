@@ -1,0 +1,50 @@
+{
+ "summary": "A point estimate is one number; an interval estimate admits the uncertainty around it.",
+ "keyPoints": [
+  "A single number hides its error.",
+  "An interval lets you see whether two results really differ.",
+  "Maximum likelihood picks the value that makes your data most likely."
+ ],
+ "questions": [
+  {
+   "q": "B converted 12.4% ± 1.5 points; A converted 11.8%. Did B win?",
+   "options": [
+    {
+     "text": "Not clearly; A’s rate sits inside B’s interval",
+     "correct": true,
+     "why": "Right. The difference is smaller than the uncertainty."
+    },
+    {
+     "text": "Yes, 12.4 is bigger",
+     "correct": false,
+     "why": "Without the uncertainty you cannot tell luck from a real gain."
+    },
+    {
+     "text": "No, A won",
+     "correct": false,
+     "why": "The data does not show A winning either."
+    }
+   ]
+  },
+  {
+   "q": "A coin lands heads 63 times in 100. What is the maximum likelihood estimate of its heads probability?",
+   "options": [
+    {
+     "text": "0.63",
+     "correct": true,
+     "why": "Right. The observed share makes the data most likely."
+    },
+    {
+     "text": "0.5",
+     "correct": false,
+     "why": "That is a fair coin’s value, not the estimate from this data."
+    },
+    {
+     "text": "0.37",
+     "correct": false,
+     "why": "That is the share of tails."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "summary": "One-sample, Welch and paired t-tests compare averages against a target, between groups, or before and after.",
+ "keyPoints": [
+  "One-sample: is our average different from a target?",
+  "Welch: two separate groups. It does not assume equal spreads, so use it by default.",
+  "Paired: the same subjects twice. Test the differences."
+ ],
+ "questions": [
+  {
+   "q": "The same 30 riders are timed before and after training. Which test?",
+   "options": [
+    {
+     "text": "Paired t-test",
+     "correct": true,
+     "why": "Right. Each rider is compared with themselves."
+    },
+    {
+     "text": "Welch’s t-test",
+     "correct": false,
+     "why": "Welch is for two separate groups. These are the same riders."
+    },
+    {
+     "text": "Chi-square",
+     "correct": false,
+     "why": "Chi-square is for counts in categories, not averages."
+    }
+   ]
+  },
+  {
+   "q": "Why prefer Welch’s t-test over the classic equal-variance version?",
+   "options": [
+    {
+     "text": "It stays reliable when the two groups have different spreads",
+     "correct": true,
+     "why": "Right. And it loses almost nothing when spreads are equal."
+    },
+    {
+     "text": "It always gives smaller p-values",
+     "correct": false,
+     "why": "It gives honest p-values, not smaller ones."
+    },
+    {
+     "text": "It works on categories",
+     "correct": false,
+     "why": "Both compare averages of numbers."
+    }
+   ]
+  },
+  {
+   "q": "Cohen’s d of 0.2 means…",
+   "options": [
+    {
+     "text": "The averages differ by about 0.2 standard deviations, a small effect",
+     "correct": true,
+     "why": "Right. d measures the size of a difference in SD units."
+    },
+    {
+     "text": "p = 0.2",
+     "correct": false,
+     "why": "d is an effect size, not a p-value."
+    },
+    {
+     "text": "20% of users improved",
+     "correct": false,
+     "why": "d is not a percentage of users."
+    }
+   ]
+  }
+ ]
+}

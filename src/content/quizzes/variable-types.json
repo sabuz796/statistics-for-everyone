@@ -1,0 +1,50 @@
+{
+ "summary": "Every column is nominal, ordinal, discrete or continuous, and the type decides which tools are allowed.",
+ "keyPoints": [
+  "Categorical data is labels: nominal has no order, ordinal does.",
+  "Numerical data is quantities: discrete you count, continuous you measure.",
+  "Never average codes that stand for categories."
+ ],
+ "questions": [
+  {
+   "q": "“Number of items in an order” is which type?",
+   "options": [
+    {
+     "text": "Discrete",
+     "correct": true,
+     "why": "Right. You count items; you cannot order 2.7 burgers."
+    },
+    {
+     "text": "Continuous",
+     "correct": false,
+     "why": "Continuous values are measured on a smooth scale, like time or weight."
+    },
+    {
+     "text": "Ordinal",
+     "correct": false,
+     "why": "Ordinal is an ordered category. Item counts are real quantities."
+    }
+   ]
+  },
+  {
+   "q": "A colleague reports “average payment method = 2.3”. What went wrong?",
+   "options": [
+    {
+     "text": "Payment method is nominal, so averaging its codes means nothing",
+     "correct": true,
+     "why": "Right. Report counts or percentages for each method instead."
+    },
+    {
+     "text": "They should have used the median",
+     "correct": false,
+     "why": "The median of arbitrary codes is just as meaningless."
+    },
+    {
+     "text": "Nothing, 2.3 is between card and UPI",
+     "correct": false,
+     "why": "The codes are labels. Their average is not a payment method."
+    }
+   ]
+  }
+ ]
+}

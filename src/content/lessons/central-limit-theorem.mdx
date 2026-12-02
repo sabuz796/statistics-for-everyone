@@ -1,0 +1,50 @@
+---
+title: "The central limit theorem"
+part: "part-4"
+order: 35
+number: "4.4"
+difficulty: "intermediate"
+minutes: 6
+playground: "CLT"
+kind: "lesson"
+sourceHeading: "4.4 The Central Limit Theorem (the magic trick of statistics)"
+excerpt: "Take lots of samples, compute each one's average, and those averages form a bell curve, even if the original data is not bell-shaped at all."
+---
+
+import Playground_CLT from '../../components/playgrounds/CLT.tsx';
+
+## What is it?
+
+**Take lots of samples, compute each one's average, and those averages form a bell curve, even if the original data is not bell-shaped at all.**
+
+## Why should I care?
+
+It's the reason we can put error bars on averages without knowing the population's shape. Most of Part 5 runs on this one idea.
+
+## Real-life example
+
+Individual delivery times are skewed: most are 20 to 30 minutes, a few are 90. But if you take the **average of 50 deliveries**, again and again, those averages pile up in a neat, narrow bell around the true mean. The extremes get diluted by everything else in the batch.
+
+This is also why two well-run polls of 1,000 people land close to each other, even though individual opinions are all over the place.
+
+![Four panels showing a right-skewed population and the distribution of its sample mean at n = 1, 5, 30 and 200, which becomes bell-shaped and narrower as n grows](/figures/clt-panels.svg)
+
+Watch the spread: **2.22 → 0.99 → 0.40 → 0.16** as the sample size goes 1 → 5 → 30 → 200. Exactly in step with $1/\sqrt{n}$.
+
+<Playground_CLT client:visible />
+
+## The math
+
+If you draw $n$ independent values from a population with mean $\mu$ and SD $\sigma$, then for large enough $n$:
+
+$$\bar{X} \;\approx\; N\!\left(\mu,\; \frac{\sigma^2}{n}\right) \qquad \text{so the SD of the average is} \qquad SE = \frac{\sigma}{\sqrt{n}}$$
+
+Three things to remember:
+
+1. **Works for (almost) any shape**: skewed, lumpy, flat. It needs independent draws and a finite variance.
+2. **The centre stays at the truth** ($\mu$). Averages aren't biased.
+3. **The spread shrinks like $1/\sqrt{n}$.** More data → more precise averages, predictably.
+
+> **Two caveats worth saying in any interview:**
+> 1. "Large enough" is usually $n \ge 30$ for mild skew, but **much more** for very skewed data or data with wild outliers.
+> 2. It's about the **average**, not the raw data. Collecting more data never makes the *data itself* normal. Only the distribution of the average becomes normal.

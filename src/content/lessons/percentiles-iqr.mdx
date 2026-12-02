@@ -1,0 +1,54 @@
+---
+title: "Percentiles, quartiles and IQR"
+part: "part-1"
+order: 11
+number: "1.3"
+difficulty: "beginner"
+minutes: 3
+playground: null
+kind: "lesson"
+sourceHeading: "1.3 Percentiles, quartiles and the IQR"
+excerpt: "A percentile tells you what share of the data sits below a value."
+---
+
+## What is it?
+
+A **percentile** tells you what share of the data sits below a value. "The 90th percentile delivery time is 42 minutes" means **90% of deliveries arrived within 42 minutes**, and 10% took longer.
+
+**Quartiles** are the three special percentiles that cut the sorted data into four equal chunks:
+
+```text
+ smallest |--- 25% ---|--- 25% ---|--- 25% ---|--- 25% ---| largest
+                      Q1          Q2           Q3
+                (25th pct)    (median)     (75th pct)
+                      |<---- IQR = Q3 − Q1 ---->|
+                         "the middle half lives here"
+```
+
+## Why should I care?
+
+- **Service promises** are written in percentiles: "95% of deliveries within 40 minutes."
+- The **IQR** (interquartile range) measures spread while **ignoring the extremes**, so one lost rider can't wreck it.
+- It gives you a simple, popular rule for flagging outliers.
+
+## The outlier fences
+
+$$\text{lower fence} = Q_1 - 1.5 \times IQR \qquad\qquad \text{upper fence} = Q_3 + 1.5 \times IQR$$
+
+Anything outside the fences is "worth a closer look". Not automatically wrong. Just suspicious.
+
+**Worked example** (our lateness data, sorted): 2, 4, 4, 4, 5, 5, 7, 9
+
+```text
+Q1 = 4,   median = 4.5,   Q3 = 5.5,   IQR = 5.5 − 4 = 1.5
+lower fence = 4   − 1.5 × 1.5 = 1.75
+upper fence = 5.5 + 1.5 × 1.5 = 7.75
+→ 9 is above 7.75, so it gets flagged
+```
+
+> **Heads-up:** there are several slightly different ways to compute quartiles, and on small datasets they disagree a little. The numbers here match NumPy's default (`np.percentile`). A textbook might give Q3 = 6 for this data. Both are fine; just say which tool you used.
+
+## Common mistakes
+
+- Deleting every flagged point. Outliers can be typos… or your most important customers. Investigate first.
+- Saying "90th percentile = 90% score". A percentile is a *position*, not a grade.

@@ -1,0 +1,48 @@
+---
+title: "Correlation is not causation"
+part: "part-6"
+order: 58
+number: "6.7"
+difficulty: "intermediate"
+minutes: 3
+playground: null
+kind: "lesson"
+sourceHeading: "6.7 Correlation is not causation (and exactly why)"
+excerpt: "Four ways a correlation can trick you:"
+---
+
+Four ways a correlation can trick you:
+
+**1. A hidden third variable (a "confounder")**
+
+![A triangle diagram where hot weather causes both ice-cream sales and drownings, producing a fake correlation between the two](/figures/confounding-ice-cream.svg)
+
+Ice cream sales and drownings rise together. Banning ice cream won't save swimmers: **hot weather** drives both. QuickBite version: "customers who use coupons order more". Maybe coupons work… or maybe your most loyal customers simply notice coupons more.
+
+**2. Reverse causation:** does more website traffic bring more inbound links, or do more links bring more traffic? The correlation looks identical either way.
+
+**3. Selection bias:** remember Wald's planes (Part 4). Who got into your data?
+
+**4. Pure chance:** test 20 variables and one will correlate "significantly" by luck (Part 5). There are famous websites full of real data showing things like cheese consumption tracking deaths by bedsheet tangling.
+
+## Simpson's paradox: the winner flips when you split
+
+A real medical study compared two kidney-stone treatments:
+
+| Patients | Treatment A | Treatment B | Winner |
+|---|---|---|---|
+| Small stones | 81/87 = **93%** | 234/270 = 87% | A |
+| Large stones | 192/263 = **73%** | 55/80 = 69% | A |
+| **All together** | 273/350 = 78% | 289/350 = **83%** | **B?!** |
+
+A wins in **both** groups but loses overall. How? Doctors gave B mostly to the easy small-stone cases, and A to the hard large-stone ones. Stone size affects both the treatment choice and recovery: a confounder. Pooling hides it because the groups are mixed so unevenly.
+
+**Lesson:** before comparing rates, split by the big background variable (device, country, customer type, severity). This bites in A/B tests, hiring funnels and medicine all the time.
+
+## So how DO you show causation?
+
+- A **randomised experiment** (an A/B test): randomness breaks every hidden link.
+- A **natural experiment**: a policy change, a lottery, a cut-off that acts like randomisation (techniques like difference-in-differences).
+- Observational data with clearly **stated** causal assumptions, openly discussed.
+
+> **Correlation screens. It never concludes.**

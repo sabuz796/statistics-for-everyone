@@ -1,0 +1,55 @@
+---
+title: "Overfitting and underfitting"
+part: "part-6"
+order: 60
+number: "6.9"
+difficulty: "intermediate"
+minutes: 3
+playground: null
+kind: "lesson"
+sourceHeading: "6.9 Overfitting and underfitting"
+excerpt: "That last student scores 100% on last year's paper and fails this year's."
+---
+
+import Flow from '../../components/diagrams/Flow.astro';
+
+![Three fits of increasing flexibility to the same curved data: a straight line underfits, a smooth curve fits well, and a wiggly curve overfits the noise, with training and new-data R-squared under each](/figures/overfitting.svg)
+
+| | Underfitting | Good fit | Overfitting |
+|---|---|---|---|
+| What it does | misses the real pattern | captures the pattern | memorises the noise too |
+| Training score | bad | good | **amazing** |
+| New-data score | bad | good | **bad** |
+| Like a student who… | didn't study | understood the material | memorised last year's answer key |
+
+That last student scores 100% on last year's paper and fails this year's. Nothing was learned, only memorised.
+
+```python
+import numpy as np
+rng = np.random.default_rng(13)
+x_tr = rng.uniform(0, 1, 15);  y_tr = 3.1 * x_tr + 0.23 + rng.normal(0, 0.3, 15)
+x_te = rng.uniform(0, 1, 200); y_te = 3.1 * x_te + 0.23 + rng.normal(0, 0.3, 200)
+r2 = lambda y, yh: 1 - ((y - yh) ** 2).sum() / ((y - y.mean()) ** 2).sum()
+for deg in [1, 3, 9]:
+    c = np.polyfit(x_tr, y_tr, deg)
+    print(deg, round(r2(y_tr, np.polyval(c, x_tr)), 2), round(r2(y_te, np.polyval(c, x_te)), 2))
+# 1 0.89 0.85   ← simple and honest
+# 3 0.92 0.81
+# 9 0.98 0.64   ← best on training, worst on new data
+```
+
+**The cures:** more data, a simpler model, regularisation, early stopping, pruning trees, and above all **cross-validation**.
+
+## Cross-validation in one picture
+
+<Flow caption="Five-fold cross-validation: every block is the test set exactly once." steps={[{"title":"Split","note":"Cut the training data into 5 blocks."},{"title":"Rotate","note":"Round 1 tests on block 1 and trains on blocks 2 to 5. Rounds 2 to 5 do the same with the next block."},{"title":"Average","note":"The mean of the 5 test scores is an honest estimate for new data."}]} />
+
+**The honest workflow:**
+
+1. **Split:** training / validation / test (e.g. 70 / 15 / 15).
+2. **Train** on training data.
+3. **Tune** settings using validation data (or cross-validation).
+4. **Report** the test score **once**, at the very end.
+5. If you keep peeking at the test set and tweaking, it silently becomes a validation set, and your reported score is too optimistic.
+
+> Training scores show **memory**. Held-out scores show **learning**. Only the second one counts.

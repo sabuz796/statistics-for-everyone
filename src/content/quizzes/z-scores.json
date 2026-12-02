@@ -1,0 +1,50 @@
+{
+ "summary": "A z-score says how many standard deviations a value sits from the mean.",
+ "keyPoints": [
+  "z = (value − mean) ÷ SD.",
+  "Beyond about ±2 is unusual, beyond ±3 very unusual, if the data is roughly bell-shaped.",
+  "Standardising puts different scales on one ruler, which many models need."
+ ],
+ "questions": [
+  {
+   "q": "Mean lateness is 5 minutes with SD 2.14. A delivery is 9 minutes late. What is its z-score?",
+   "options": [
+    {
+     "text": "About 1.87",
+     "correct": true,
+     "why": "Right. (9 − 5) ÷ 2.14 ≈ 1.87."
+    },
+    {
+     "text": "4",
+     "correct": false,
+     "why": "That is the raw distance in minutes. Divide by the SD to get z."
+    },
+    {
+     "text": "About 0.53",
+     "correct": false,
+     "why": "That divides the SD by the distance. It is distance ÷ SD."
+    }
+   ]
+  },
+  {
+   "q": "What does a z-score of −1 mean?",
+   "options": [
+    {
+     "text": "The value is one standard deviation below the mean",
+     "correct": true,
+     "why": "Right. Negative means below."
+    },
+    {
+     "text": "The value is negative",
+     "correct": false,
+     "why": "z describes position relative to the mean. The value itself may well be positive."
+    },
+    {
+     "text": "The value is an error",
+     "correct": false,
+     "why": "z = −1 is perfectly ordinary for bell-shaped data."
+    }
+   ]
+  }
+ ]
+}

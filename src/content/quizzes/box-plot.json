@@ -1,0 +1,50 @@
+{
+ "summary": "A box plot shows the median, the middle half, the whiskers and any flagged outliers in one picture.",
+ "keyPoints": [
+  "The box runs from Q1 to Q3; the line inside is the median.",
+  "Whiskers reach the furthest points inside the 1.5 × IQR fences.",
+  "Box plots are best for comparing groups side by side."
+ ],
+ "questions": [
+  {
+   "q": "What does the length of the box show?",
+   "options": [
+    {
+     "text": "The IQR, the spread of the middle 50%",
+     "correct": true,
+     "why": "Right. The box covers Q1 to Q3."
+    },
+    {
+     "text": "The range of all the data",
+     "correct": false,
+     "why": "The whiskers and outlier dots show the full spread, not the box."
+    },
+    {
+     "text": "The standard deviation",
+     "correct": false,
+     "why": "A box plot is built from quartiles, not from the SD."
+    }
+   ]
+  },
+  {
+   "q": "A dot appears beyond the right whisker. What should you do with that delivery?",
+   "options": [
+    {
+     "text": "Investigate it: is it a mistake or a real rare event?",
+     "correct": true,
+     "why": "Right. The fence flags it for a look. Real rare events are data too."
+    },
+    {
+     "text": "Delete it automatically",
+     "correct": false,
+     "why": "Deleting real values hides real problems, like a rider who got lost."
+    },
+    {
+     "text": "Ignore the box plot",
+     "correct": false,
+     "why": "The flag is the useful part. Look at the value, then decide."
+    }
+   ]
+  }
+ ]
+}

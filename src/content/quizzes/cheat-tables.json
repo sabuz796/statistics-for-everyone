@@ -1,0 +1,8 @@
+{
+ "summary": "Which tool to use: summaries, charts, distributions and tests, chosen by your question and your data.",
+ "keyPoints": [
+  "Start from the question, then the data type.",
+  "The interactive chooser walks you to a test one question at a time."
+ ],
+ "questions": []
+}

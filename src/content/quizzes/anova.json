@@ -1,0 +1,50 @@
+{
+ "summary": "ANOVA tests whether three or more group averages differ, in one go instead of many t-tests.",
+ "keyPoints": [
+  "F = variation between group averages ÷ variation within groups.",
+  "A significant F says at least one group differs, not which one.",
+  "Follow up with Tukey’s HSD; use Kruskal-Wallis for messy data."
+ ],
+ "questions": [
+  {
+   "q": "Why not run t-tests on every pair of five cities?",
+   "options": [
+    {
+     "text": "Ten tests inflate the chance of a false alarm",
+     "correct": true,
+     "why": "Right. ANOVA asks one question with one α."
+    },
+    {
+     "text": "t-tests cannot compare cities",
+     "correct": false,
+     "why": "They can compare two cities. The problem is doing many at once."
+    },
+    {
+     "text": "It takes too long to compute",
+     "correct": false,
+     "why": "Speed is not the issue; false alarms are."
+    }
+   ]
+  },
+  {
+   "q": "ANOVA gives p = 0.001. What do you know?",
+   "options": [
+    {
+     "text": "At least one city’s average differs from the others",
+     "correct": true,
+     "why": "Right. A post-hoc test like Tukey says which."
+    },
+    {
+     "text": "Every city differs from every other",
+     "correct": false,
+     "why": "ANOVA cannot say that."
+    },
+    {
+     "text": "The city with the highest average is best",
+     "correct": false,
+     "why": "ANOVA does not rank the groups."
+    }
+   ]
+  }
+ ]
+}

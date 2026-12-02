@@ -1,0 +1,19 @@
+---
+title: "Point and interval estimates"
+part: "part-4"
+order: 37
+number: "4.6"
+difficulty: "intermediate"
+minutes: 3
+playground: null
+kind: "lesson"
+sourceHeading: "4.6 Point estimates vs interval estimates"
+excerpt: "Where do estimates come from?"
+---
+
+- **Point estimate:** one number. "Average delivery time: 32.4 minutes." Sounds precise, gives no idea of the error.
+- **Interval estimate:** a range. "32.4 minutes, give or take 1.2." Honest about the uncertainty.
+
+> An A/B test reported as "version B converted 12.4%" is useless on its own. With an error of ±1.5 points, you can't tell whether B beat A's 11.8%. **You need the interval.**
+
+**Where do estimates come from? (Maximum likelihood in one minute.)** A coin lands heads 63 times in 100 flips. What's the best guess for its heads probability $p$? Choose the $p$ that makes what you saw **most likely**. Calculus (or trial and error) says that's $\hat{p} = 63/100 = 0.63$, just the sample share. The same recipe gives "use the sample mean" for many other cases. This idea, **maximum likelihood**, is what `.fit()` is doing inside logistic regression and many other models: searching for the parameter values that make the data most probable.

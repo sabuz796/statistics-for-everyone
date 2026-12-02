@@ -1,0 +1,48 @@
+---
+title: "Logistic regression"
+part: "part-6"
+order: 61
+number: "6.10"
+difficulty: "advanced"
+minutes: 3
+playground: null
+kind: "lesson"
+sourceHeading: "6.10 Logistic regression: when the answer is yes or no"
+excerpt: "A regression for yes/no outcomes: will this customer cancel?"
+---
+
+## What is it?
+
+A regression for **yes/no** outcomes: will this customer cancel? Will this order be late? Will this user click? It predicts a **probability** between 0 and 1.
+
+## Why not just use a straight line?
+
+A straight line on 0/1 data happily predicts a "115% chance" or a "−15% chance". Logistic regression fits a straight line on a different scale (the **log-odds**), then squashes the result into the 0-to-1 range with an S-shaped curve called the **sigmoid**:
+
+$$\log\frac{p}{1-p} = b_0 + b_1 x \qquad\Longleftrightarrow\qquad p = \frac{1}{1 + e^{-(b_0 + b_1 x)}}$$
+
+![The S-shaped logistic curve squashing any number into a probability between 0 and 1, crossing 0.5 at zero](/figures/logistic-sigmoid.svg)
+
+## Odds vs probability (quick detour)
+
+**Odds** $= p / (1 - p)$. A probability of 0.75 is odds of 3 (to 1): "three times more likely to happen than not".
+
+## Reading the coefficients: odds ratios
+
+Raw coefficients are in "log-odds", which nobody thinks in. Take $e^{b_1}$ to get an **odds ratio** (OR):
+
+| OR | Meaning |
+|---|---|
+| 2.0 | each +1 in $x$ **doubles the odds** (not the probability!) |
+| 1.0 | no association |
+| 0.6 | 40% lower odds |
+
+**Example:** a model of exam passing vs study hours gives a coefficient of 0.935 per hour, so $e^{0.935} \approx 2.55$: each extra hour multiplies the **odds** of passing by about 2.55. In probability terms that's a big jump near the middle (from 2 to 3 hours: +6 points; from 5 to 6 hours: +22 points), and a small one near 0% or 100%.
+
+> "Doubles the odds" ≈ "doubles the chance" **only when the outcome is rare**. For common outcomes they're very different (Part 7 shows the numbers).
+
+## What changes from linear regression
+
+- **Fitting:** no simple formula. The software searches for the coefficients that make the data most likely (maximum likelihood, Part 4).
+- **Scoring:** R² doesn't apply. Use **AUC** (the chance the model ranks a random "yes" above a random "no"; 0.5 = coin flip, 1.0 = perfect) or **log loss**, on held-out data.
+- **Check class balance first:** if 5% of customers cancel, a model that always says "stays" is 95% accurate and completely useless.

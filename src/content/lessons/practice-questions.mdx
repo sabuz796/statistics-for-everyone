@@ -1,0 +1,153 @@
+---
+title: "Mixed practice questions"
+part: "reference"
+order: 73
+number: null
+difficulty: "intermediate"
+minutes: 5
+playground: null
+kind: "reference"
+sourceHeading: "C. Mixed Practice Questions"
+excerpt: "Every part has its own quiz."
+---
+
+Every part has its own quiz. These mix topics, for revision once you've finished.
+
+**Q1.** Ten students scored 45, 50, 52, 53, 55, 55, 58, 60, 65, 72. Find the mean, median, mode, range and SD.
+
+<details>
+<summary>Answer</summary>
+
+```text
+sum = 565  →  mean = 56.5
+median = (55 + 55) / 2 = 55      mode = 55      range = 72 − 45 = 27
+squared distances from 56.5: 132.25, 42.25, 20.25, 12.25, 2.25, 2.25, 2.25, 12.25, 72.25, 240.25
+sum = 538.5   →   s² = 538.5 / 9 = 59.83   →   s ≈ 7.74
+```
+
+</details>
+
+**Q2.** Salaries (thousands): 45, 47, 50, 52, 55, 5000. Mean or median?
+
+<details>
+<summary>Answer</summary>
+
+**Median (51).** The mean is 874.8, which no employee earns. Report "median 51, IQR 6.5".
+
+</details>
+
+**Q3.** Can a standard deviation be negative?
+
+<details>
+<summary>Answer</summary>
+
+**No.** It's the square root of an average of squares, so it's always ≥ 0. It's 0 only when every value is identical.
+
+</details>
+
+**Q4.** A bag has 4 red and 6 blue balls. Draw two without replacement. P(both red)?
+
+<details>
+<summary>Answer</summary>
+
+$\frac{4}{10} \times \frac{3}{9} = \frac{12}{90} \approx 0.133$. The second draw is 3/9, not 4/10, because the first red ball is gone.
+
+</details>
+
+**Q5.** A test is 99% sensitive and 99% specific, for a disease affecting 1% of people. You test positive. Chance you're sick?
+
+<details>
+<summary>Answer</summary>
+
+**About 50%.** Out of 100,000 people: 1,000 are sick and 990 test positive; 99,000 are healthy and 1% of them (990) also test positive. So $990 / 1980 = 0.5$. A positive moves you from 1% to 50%: a huge update, but still a coin flip. That's why confirmatory tests exist. **The base rate matters as much as the accuracy.**
+
+</details>
+
+**Q6.** A call centre gets 4 calls per minute on average. P(no calls in a minute)?
+
+<details>
+<summary>Answer</summary>
+
+Poisson: $e^{-4} \approx 0.018$, about **1.8%**.
+
+</details>
+
+**Q7.** A sample of 64 values has mean 50 and SD 8. 95% CI for the population mean?
+
+<details>
+<summary>Answer</summary>
+
+SE = 8/8 = 1, so CI = 50 ± 1.96 = **(48.04, 51.96)**.
+
+</details>
+
+**Q8.** How big a sample for a margin of error of 2, if the SD is about 10?
+
+<details>
+<summary>Answer</summary>
+
+$n = (1.96 \times 10 / 2)^2 = 96.04$ → round **up** to **97**.
+
+</details>
+
+**Q9.** A t-test gives p = 0.20. Does that prove the groups are identical?
+
+<details>
+<summary>Answer</summary>
+
+**No.** Failing to reject isn't accepting. The study may have been too small. To claim "no meaningful difference" you'd need an **equivalence test** with a pre-chosen margin and enough power.
+
+</details>
+
+**Q10.** A/B test: B converts 5.2% vs A's 5.0%, with 50,000 users each. Is B better?
+
+<details>
+<summary>Answer</summary>
+
+```text
+difference = 0.2 points
+SE ≈ sqrt(0.05×0.95/50000 + 0.052×0.948/50000) ≈ 0.00139
+z = 0.002 / 0.00139 ≈ 1.44   →   p ≈ 0.15   →   not significant
+```
+
+Even 50,000 per group can't reliably detect a 0.2-point lift. The rule of thumb gives about 194,000 per group for 80% power. Plan sample sizes **before** the test.
+
+</details>
+
+**Q11.** $r = -0.85$ between screen time and exam marks. Does screen time reduce marks?
+
+<details>
+<summary>Answer</summary>
+
+**Can't conclude that.** Correlation isn't causation; a confounder (poor sleep → more scrolling *and* lower marks) or reverse causation could explain it. Also, $r^2 = 0.72$: about 72% of the variation lines up, not 85%.
+
+</details>
+
+**Q12.** Training error 0.01, test error 0.25. Diagnosis?
+
+<details>
+<summary>Answer</summary>
+
+**Overfitting.** The model memorised the training data. Try more data, regularisation, a simpler model, early stopping, and cross-validation.
+
+</details>
+
+**Short-answer practice (write these out in full):**
+
+1. Explain the Central Limit Theorem and two of its uses.
+2. Explain Type I and Type II errors with an example of each.
+3. What is a p-value? Name three things it is **not**.
+4. Why do we usually report the SD rather than the variance?
+5. Why does $n - 1$ appear in the sample variance?
+6. Describe the four regression assumptions and how to check each.
+7. What is multicollinearity, how do you detect it, and how do you fix it?
+8. Statistical vs practical significance: explain with an example.
+9. SD vs SE: what's the difference, and when do you report each?
+10. Explain the base-rate fallacy with numbers.
+
+<details>
+<summary>Sample answer for #3</summary>
+
+A p-value is the probability of data at least as extreme as yours, **assuming the null hypothesis is true**. It is **not** the probability that the null is true, **not** the probability your result is a coincidence, **not** the probability your alternative is correct, and **not** a measure of how big or important the effect is.
+
+</details>

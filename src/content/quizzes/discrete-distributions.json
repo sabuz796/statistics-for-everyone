@@ -1,0 +1,70 @@
+{
+ "summary": "Bernoulli, binomial, Poisson, geometric and hypergeometric: the shapes counts like to make.",
+ "keyPoints": [
+  "Binomial: successes in a fixed number of independent tries.",
+  "Poisson: events in a time window with no upper limit; mean = variance.",
+  "For “at least k”, use sf(k − 1) in scipy."
+ ],
+ "questions": [
+  {
+   "q": "200 visitors each order with chance 5%. Which distribution models the number of orders?",
+   "options": [
+    {
+     "text": "Binomial(200, 0.05)",
+     "correct": true,
+     "why": "Right. A fixed number of independent tries, each with the same chance."
+    },
+    {
+     "text": "Poisson",
+     "correct": false,
+     "why": "Poisson fits events in a window with no fixed maximum. Here the maximum is 200."
+    },
+    {
+     "text": "Normal",
+     "correct": false,
+     "why": "A normal curve can approximate it, but the count itself is binomial."
+    }
+   ]
+  },
+  {
+   "q": "Your manager wants P(at least 10 successes). Which scipy call is right?",
+   "options": [
+    {
+     "text": "stats.binom.sf(9, n, p)",
+     "correct": true,
+     "why": "Right. sf(x) is P(X > x), so P(X ≥ 10) is sf(9)."
+    },
+    {
+     "text": "stats.binom.sf(10, n, p)",
+     "correct": false,
+     "why": "That gives P(X > 10), which is P(at least 11). A classic off-by-one."
+    },
+    {
+     "text": "stats.binom.pmf(10, n, p)",
+     "correct": false,
+     "why": "pmf gives exactly 10, not at least 10."
+    }
+   ]
+  },
+  {
+   "q": "Orders per minute have mean 4 and variance 15. What does that suggest?",
+   "options": [
+    {
+     "text": "Overdispersion: orders come in clumps, so a plain Poisson fits badly",
+     "correct": true,
+     "why": "Right. A Poisson needs mean ≈ variance; a negative binomial handles clumps."
+    },
+    {
+     "text": "A perfect Poisson",
+     "correct": false,
+     "why": "A Poisson has variance equal to its mean, here 4, not 15."
+    },
+    {
+     "text": "A binomial with n = 4",
+     "correct": false,
+     "why": "A binomial has variance below its mean."
+    }
+   ]
+  }
+ ]
+}

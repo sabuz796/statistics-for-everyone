@@ -1,0 +1,29 @@
+---
+title: "Part 4 review"
+part: "part-4"
+order: 39
+number: null
+difficulty: "intermediate"
+minutes: 5
+playground: null
+kind: "review"
+sourceHeading: "Test yourself (Part 4)"
+excerpt: ""
+---
+
+1. A food app shows a pop-up survey to users who open the app this week. Name two biases.
+2. 400 delivery times have mean 32 minutes and SD 10. What's the SE? The 95% CI?
+3. A colleague says "the SD is 10, so our average is accurate to about 10 minutes." What's wrong?
+4. You want a conversion rate within ±2 points, 95% confidence, no prior idea of the rate. How many users? Does it matter if you have 1 lakh (100,000) or 1 crore (10 million) users?
+5. True or false: "95% CI (30, 34) means 95% of deliveries take 30 to 34 minutes."
+
+<details>
+<summary>Show answers</summary>
+
+1. **Selection/survivorship bias:** only active users are asked; people who quit unhappy are missing. **Voluntary response bias:** people who bother answering pop-ups aren't typical.
+2. SE $= 10/\sqrt{400} = 0.5$. CI $= 32 \pm 1.96 \times 0.5 =$ **(31.02, 32.98)**.
+3. The SD describes **single** deliveries. The **average** is much more stable: its SE is only 0.5 minutes with 400 orders.
+4. $n = 0.9604 / 0.02^2 =$ **2,401**. The total number of users **doesn't matter**, as long as it's much bigger than the sample.
+5. **False.** It's about the *average* delivery time. Individual deliveries spread much wider.
+
+</details>

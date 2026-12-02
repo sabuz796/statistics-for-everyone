@@ -1,0 +1,115 @@
+---
+title: "Discrete distributions"
+part: "part-3"
+order: 27
+number: "3.2"
+difficulty: "intermediate"
+minutes: 9
+playground: "Binomial"
+kind: "lesson"
+sourceHeading: "3.2 Discrete distributions (for counting things)"
+excerpt: "What: a single trial with two outcomes: success (1) with probability , failure (0) with probability ."
+---
+
+import Playground_Binomial from '../../components/playgrounds/Binomial.tsx';
+
+<Playground_Binomial client:visible />
+
+## Bernoulli: one yes/no trial
+
+**What:** a single trial with two outcomes: success (1) with probability $p$, failure (0) with probability $1-p$.
+
+**Examples:** does *this* visitor place an order? Does *this* email get opened?
+
+$$E[X] = p \qquad \text{Var}(X) = p(1-p)$$
+
+It's the atom that bigger yes/no models are made of. Logistic regression (Part 6) predicts the $p$ of a Bernoulli.
+
+## Binomial: count successes in $n$ tries
+
+**What:** run $n$ independent Bernoulli trials with the same $p$, and count the successes.
+
+**Examples:** orders from 200 app visitors; defective items in a batch of 100; heads in 10 tosses.
+
+**The math:**
+
+$$P(X = k) = \binom{n}{k}\, p^k\, (1-p)^{n-k} \qquad E[X] = np \qquad \text{Var}(X) = np(1-p)$$
+
+| Piece | Meaning |
+|---|---|
+| $\binom{n}{k}$ | number of ways to choose which $k$ of the $n$ trials are successes ("n choose k", from 2.3) |
+| $p^k$ | the $k$ successes each happen |
+| $(1-p)^{n-k}$ | the other $n-k$ trials each fail |
+
+**Worked example:** exactly 3 heads in 10 fair tosses?
+
+$$\binom{10}{3} (0.5)^3 (0.5)^7 = 120 \times 0.0009765625 \approx 0.117$$
+
+About 11.7%. Sanity check: on average you'd expect $np = 5$ heads, give or take $\sqrt{2.5} \approx 1.6$, so 3 is a bit low but not shocking. Yes
+
+**QuickBite example and the off-by-one bug :** the menu page converts 5% of visitors. Today 200 people visited. What's the chance of **15 or more** orders on a perfectly normal day?
+
+```python
+from scipy import stats
+
+n, p = 200, 0.05
+print(stats.binom.mean(n, p), round(stats.binom.std(n, p), 2))  # 10.0 3.08
+print(round(stats.binom.sf(14, n, p), 4))   # 0.0781  ✅ P(X >= 15)
+print(round(stats.binom.sf(15, n, p), 4))   # 0.0444  ❌ this is P(X >= 16)!
+```
+
+`sf(k)` means "strictly **more than** k". For "at least k", pass `k - 1`. Getting this wrong nearly halves the answer here.
+
+**So what?** 15 orders would happen by pure luck on about 8% of ordinary days. Not proof that anything changed. (Part 5 turns this exact reasoning into a formal test.)
+
+## Poisson: counting events in a time window
+
+**What:** the number of events in a fixed window (an hour, a page, a square kilometre), when events happen independently at a steady average rate $\lambda$ ("lambda").
+
+**Examples:** orders per minute, server errors per hour, typos per page, goals per football match.
+
+$$P(X = k) = \frac{e^{-\lambda}\, \lambda^k}{k!} \qquad E[X] = \lambda \qquad \text{Var}(X) = \lambda$$
+
+($e \approx 2.718$ is a math constant, like $\pi$.)
+
+**Worked example:** QuickBite gets on average 3 orders per minute at peak time. Chance of exactly 2 in the next minute?
+
+$$P(X=2) = \frac{e^{-3}\, 3^2}{2!} = \frac{0.0498 \times 9}{2} \approx 0.224$$
+
+About 22%.
+
+- **λ scales with the window:** 3 per minute = 180 per hour, so for an hour use Poisson(180).
+- **The Poisson's fingerprint:** mean = variance. If your counts have a variance **much bigger** than their mean, events come in clumps (viral posts, rainy evenings). That's called **overdispersion**, and the usual fix is a *negative binomial* model.
+- **Shortcut:** a binomial with many trials and a tiny $p$ looks like a Poisson with $\lambda = np$. (200 visitors × 5% ≈ Poisson(10): P(at least 15) is 0.078 vs 0.083.)
+
+## Geometric: how many tries until the first success?
+
+$$P(X = k) = (1-p)^{k-1}\, p \qquad E[X] = \frac{1}{p}$$
+
+How many rolls until the first six? On average $1/p = 6$. But luck varies a lot: the chance of a six within 3 rolls is $1 - (5/6)^3 \approx 0.42$ (complement trick again!).
+
+**Examples:** customers you must call before the first sale; retries before a server request succeeds.
+
+## Hypergeometric: sampling *without* putting back
+
+**What:** like the binomial, but you're drawing from a small, fixed group and **not putting things back**, so the odds change after every draw.
+
+$$P(X = k) = \frac{\binom{K}{k}\binom{N-K}{n-k}}{\binom{N}{n}}$$
+
+$N$ = population size, $K$ = "successes" in it, $n$ = how many you draw.
+
+**Quality control:** a batch of 1,000 meal boxes contains 50 damaged ones. You inspect 20. On average you'll find $20 \times 50/1000 = 1$ damaged box. But the chance of finding **none** is about 0.355: **one inspection in three looks perfect** even though 5% of the batch is bad.
+
+**Rule of thumb:** if your sample is less than about 5% of the population, the binomial gives nearly the same answer (0.358 here) and is simpler.
+
+## Discrete cheat sheet
+
+| Distribution | Counts… | Mean | Variance | Use for |
+|---|---|---|---|---|
+| Bernoulli($p$) | one yes/no | $p$ | $p(1-p)$ | one click, one order |
+| Binomial($n, p$) | successes in $n$ fixed tries | $np$ | $np(1-p)$ | orders from 200 visitors |
+| Poisson($\lambda$) | events in a window (no upper limit) | $\lambda$ | $\lambda$ | orders per minute |
+| Geometric($p$) | tries until first success | $1/p$ | $(1-p)/p^2$ | calls until first sale |
+| Hypergeometric | successes drawn without replacement | $nK/N$ | $n\frac{K}{N}\left(1-\frac{K}{N}\right)\frac{N-n}{N-1}$ | inspecting a batch |
+
+**Keep them apart:** Binomial = "how many out of $n$?" Poisson = "how many in this time?" (no fixed maximum). Hypergeometric = "binomial, but I don't put things back".

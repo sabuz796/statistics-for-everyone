@@ -1,0 +1,67 @@
+---
+import { url } from '../lib/url';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import catalog from '../data/catalog.json';
+
+const lessons = catalog.lessons.length;
+const playgrounds = catalog.lessons.filter((l) => l.playground).length;
+---
+
+<BaseLayout title="About" description="Why this course exists, how each lesson is built, and where your data goes (nowhere).">
+  <div class="container about">
+    <header class="about-head">
+      <h1>About this course</h1>
+      <p class="lead">A free statistics course for anyone who was told they are “not a numbers person”.</p>
+    </header>
+
+    <div class="about-body prose">
+      <h2>Why it exists</h2>
+      <p>
+        Most statistics teaching starts with symbols and hopes the meaning shows up later. This course starts with a delivery that took 95 minutes and asks what “typical” should mean.
+        The symbols arrive last, each one translated.
+      </p>
+
+      <h2>How a lesson works</h2>
+      <ol>
+        <li><strong>The idea</strong> in one or two plain sentences, and why you should care.</li>
+        <li><strong>A real example</strong> from QuickBite, an invented food delivery app that runs through the whole course.</li>
+        <li><strong>A playground</strong> in {playgrounds} of the lessons: drag, slide and simulate until the idea clicks.</li>
+        <li><strong>The formula</strong>, with every symbol read aloud, plus a short Python snippet where it helps.</li>
+        <li><strong>A quick check</strong>: every answer, right or wrong, explains itself.</li>
+        <li><strong>What to keep</strong>: the few points worth remembering, then the next lesson.</li>
+      </ol>
+
+      <h2>What is in it</h2>
+      <p>
+        {lessons} lessons across nine parts, from “what is a variable?” to logistic regression and the bootstrap, plus a formula sheet, cheat tables, practice
+        questions and a glossary. Topics marked “coming soon” in the library are not written yet; nothing behind them is pretended.
+      </p>
+
+      <h2>Your data</h2>
+      <p>
+        There is no account. Finished lessons, quiz scores, XP and badges are saved in this browser’s local storage and never sent anywhere. Clear your browser data and they go
+        with it, so the <a href={url('/progress')}>progress page</a> lets you save a copy to a file.
+      </p>
+
+      <h2>Streaks without guilt</h2>
+      <p>
+        Days in a row are counted, never punished. Miss a day and the count quietly starts again; your best run is kept. The “steady habit” badge counts seven different days, not seven
+        in a row.
+      </p>
+
+      <h2>Made with</h2>
+      <p>
+        Astro, React, TypeScript, Tailwind CSS, Motion, Recharts, D3 and KaTeX. Type is Geist and Geist Mono, both free under the SIL Open Font License and served from this site itself. The lesson text, figures and code come
+        from one Markdown guide, <code>statistics-for-everyone.md</code>, and every Python block in it was run to check its output. Released under the MIT licence.
+      </p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .about { padding-top: var(--space-2xl); }
+  .about-head { display: grid; gap: var(--space-sm); padding-bottom: var(--space-xl); border-bottom: 1px solid var(--color-rule); max-width: 46rem; }
+  .about-head h1 { font-size: var(--text-display-s); }
+  .about-body { max-width: 46rem; }
+  .about-body > h2:first-child { margin-top: var(--space-2xl); }
+</style>

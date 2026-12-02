@@ -1,0 +1,50 @@
+---
+title: "The idea of regression"
+part: "part-6"
+order: 52
+number: "6.1"
+difficulty: "beginner"
+minutes: 3
+playground: null
+kind: "lesson"
+sourceHeading: "6.1 The idea"
+excerpt: "Linear regression draws the best straight line through a cloud of points, so you can predict one number () from another ()."
+---
+
+*Your boss asks: "Can we tell customers how long their delivery will take, before they order?" You need a model that turns distance into a predicted time.*
+
+**By the end of this part you can:** fit a line and explain its slope in plain words, check whether the line is the right shape, spot the one data point that's bullying your model, explain why correlation isn't causation, model yes/no outcomes, and tell a model that *learned* from one that *memorised*.
+
+## What is it?
+
+**Linear regression** draws the best straight line through a cloud of points, so you can predict one number ($y$) from another ($x$).
+
+![A scatter of points with the least-squares regression line through them](/figures/regression-fit.svg)
+
+## Real-life example
+
+Remember the five deliveries from Part 1?
+
+| Distance $x$ (km) | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Time $y$ (min) | 15 | 18 | 20 | 25 | 27 |
+
+Regression gives the line: **time ≈ 11.7 + 3.1 × distance**.
+
+- **Slope (3.1):** each extra kilometre adds about **3.1 minutes**, on average.
+- **Intercept (11.7):** the "baseline" at 0 km: roughly the time to cook, pack and hand over the food.
+- **Prediction:** a 6 km order → $11.7 + 3.1 \times 6 = 30.3$ minutes.
+
+## The model
+
+$$y = b_0 + b_1 x + e$$
+
+| Symbol | Name | Plain meaning |
+|---|---|---|
+| $y$ | response / dependent variable | what you want to predict (delivery time) |
+| $x$ | predictor / independent variable / feature | what you know (distance) |
+| $b_0$ | intercept | predicted $y$ when $x = 0$ |
+| $b_1$ | slope | change in $y$ for each +1 in $x$ |
+| $e$ | error / residual | what the line couldn't explain (traffic, rain, a slow lift) |
+
+> **Intercept trap:** the intercept only means something if $x = 0$ is realistic. "Monthly spend at age 0" is nonsense; it just anchors the line. And always say **per what unit**: "3.1 minutes *per km*".

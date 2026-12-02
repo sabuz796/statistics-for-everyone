@@ -1,0 +1,50 @@
+{
+ "summary": "Check the tools for messy data: logs, rank tests, robust statistics, risk measures, time order and the bootstrap.",
+ "keyPoints": [
+  "Transform or use ranks before forcing a normal-theory test.",
+  "Report absolute and relative effects together.",
+  "Respect time order when testing models."
+ ],
+ "questions": [
+  {
+   "q": "Your data is skewed and has outliers. Which summary pair is safest?",
+   "options": [
+    {
+     "text": "Median and MAD",
+     "correct": true,
+     "why": "Right. Both are robust."
+    },
+    {
+     "text": "Mean and SD",
+     "correct": false,
+     "why": "Both are dragged by outliers."
+    },
+    {
+     "text": "Max and min",
+     "correct": false,
+     "why": "They are the outliers."
+    }
+   ]
+  },
+  {
+   "q": "A headline says “risk doubled”. What should you ask first?",
+   "options": [
+    {
+     "text": "Doubled from what baseline?",
+     "correct": true,
+     "why": "Right. 1 in a million to 2 in a million is doubled and still tiny."
+    },
+    {
+     "text": "Was it a t-test?",
+     "correct": false,
+     "why": "The test matters less than the size of the absolute change."
+    },
+    {
+     "text": "Nothing; doubled is clear",
+     "correct": false,
+     "why": "A relative change without a baseline can mislead."
+    }
+   ]
+  }
+ ]
+}

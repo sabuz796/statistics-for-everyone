@@ -1,0 +1,50 @@
+{
+ "summary": "Rank-based tests like Mann-Whitney and Wilcoxon compare groups without assuming normal data.",
+ "keyPoints": [
+  "Replace values with their ranks, then test the ranks.",
+  "Mann-Whitney for two groups, Wilcoxon signed-rank for pairs, Kruskal-Wallis for three or more.",
+  "A permutation test lets shuffling show what chance alone would do."
+ ],
+ "questions": [
+  {
+   "q": "Spend per order is heavily skewed with outliers. Which test compares two groups safely?",
+   "options": [
+    {
+     "text": "Mann-Whitney U",
+     "correct": true,
+     "why": "Right. Ranks are not thrown by extreme values."
+    },
+    {
+     "text": "Paired t-test",
+     "correct": false,
+     "why": "The groups are separate, and t-tests are sensitive to outliers in small samples."
+    },
+    {
+     "text": "Chi-square",
+     "correct": false,
+     "why": "Chi-square needs counts in categories."
+    }
+   ]
+  },
+  {
+   "q": "What does a permutation test do?",
+   "options": [
+    {
+     "text": "Shuffles the group labels many times to see how big a difference chance alone makes",
+     "correct": true,
+     "why": "Right. Then it asks where the real difference falls."
+    },
+    {
+     "text": "Sorts the data from smallest to largest",
+     "correct": false,
+     "why": "Sorting is how ranks are built, not a permutation test."
+    },
+    {
+     "text": "Removes outliers",
+     "correct": false,
+     "why": "It keeps every value and only reshuffles labels."
+    }
+   ]
+  }
+ ]
+}

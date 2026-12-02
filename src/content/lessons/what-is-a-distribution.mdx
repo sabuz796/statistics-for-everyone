@@ -1,0 +1,38 @@
+---
+title: "What a distribution is"
+part: "part-3"
+order: 26
+number: "3.1"
+difficulty: "beginner"
+minutes: 3
+playground: null
+kind: "lesson"
+sourceHeading: "3.1 What is a distribution?"
+excerpt: "A distribution is a full list (or curve) of every possible value and how likely each one is."
+---
+
+*Your boss asks: "How many orders should we expect between 8 and 9 pm, and how bad could a busy night get?" You need to know the* shape *of uncertainty, not just one number.*
+
+**By the end of this part you can:** pick the right distribution for a count, a waiting time or a rate, answer "what's the chance of at least k?" in one line of code (without the classic off-by-one bug), and check by eye whether data is close to a bell curve.
+
+## What is it?
+
+A **distribution** is a full list (or curve) of *every possible value and how likely each one is*. It shows the centre, the spread, the shape and the tails all at once.
+
+> **Think of it this way:** A mean is a single photo. A distribution is the whole movie.
+
+There are two families:
+
+| | **Discrete** | **Continuous** |
+|---|---|---|
+| Values | countable: 0, 1, 2, 3… | anything in a range: 27.38 minutes |
+| Examples | orders per hour, clicks, defects | delivery time, height, weight |
+| Probabilities | each value has its own probability | a single exact value has probability **0**; only **ranges** have probability |
+| Called | PMF (probability *mass* function) | PDF (probability *density* function) |
+| Drawn as | bars | a smooth curve |
+
+**Wait, probability zero?!** What's the chance someone is *exactly* 172.000000… cm tall? Zero: there are infinitely many possible heights. But the chance of being *between* 162 and 178 cm is a real number: the **area under the curve** over that range.
+
+![A normal curve of heights with the area between 162 and 178 cm shaded, labelled 0.68](/figures/probability-area.svg)
+
+**Notation you'll see:** $X \sim \text{Normal}(\mu, \sigma^2)$ reads "X follows a normal distribution with mean $\mu$ and variance $\sigma^2$". $X$ is a **random variable**: a quantity whose value comes from chance.

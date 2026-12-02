@@ -1,0 +1,66 @@
+---
+title: "Time series"
+part: "part-7"
+order: 67
+number: "7.5"
+difficulty: "advanced"
+minutes: 3
+playground: null
+kind: "lesson"
+sourceHeading: "7.5 Time series: when order matters"
+excerpt: "A time series is data where the order carries information: daily orders, hourly server load, monthly revenue."
+---
+
+A **time series** is data where the **order** carries information: daily orders, hourly server load, monthly revenue.
+
+![A time series split into its upward trend, its repeating seasonal component, and leftover noise](/figures/time-series-decomp.svg)
+
+$$\text{observed} = \text{trend} + \text{seasonality} + \text{noise}$$
+
+| Ingredient | Meaning | QuickBite example |
+|---|---|---|
+| **Trend** | the long-run direction | orders growing month after month |
+| **Seasonality** | a pattern that repeats | Friday-night spikes, festival-season peaks |
+| **Noise** | everything else | a random rainy Tuesday |
+
+## Why time series break ordinary statistics
+
+**Rows are not independent.** Today's orders look a lot like yesterday's. That breaks the independence assumption of t-tests, regression standard errors and confidence intervals: they become too narrow and too confident, and a long trend can look like a "significant" effect.
+
+> **The #1 time-series mistake:** a **random** train/test split. It lets the model train on Wednesday and "predict" Tuesday, which is impossible in real life. **Split by time:** train on the past, test on the future (a "walk-forward" evaluation).
+
+## Stationarity, in plain words
+
+A series is **stationary** if its average level and its wiggle size stay about the same over time. Many classic forecasting methods (like ARIMA) need this.
+
+![A stationary series with constant level and spread next to a trending series whose level and spread both grow](/figures/stationarity.svg)
+
+A common formal check is the **ADF test** (`adfuller` in statsmodels), whose null hypothesis is "not stationary": a small p-value suggests the series is stationary.
+
+**Standard fix: differencing.** Model the *change* instead of the level:
+
+```text
+orders:   100, 103, 101, 108, 112
+change:     –,  +3,  −2,  +7,  +4     ← the upward trend is gone
+```
+
+## Autocorrelation: does today predict tomorrow?
+
+**Autocorrelation** is the correlation of a series with itself, shifted by some number of steps (a "lag").
+
+![An autocorrelation plot starting near 1 at lag 0 and decaying smoothly](/figures/acf.svg)
+
+| Pattern in the autocorrelation plot | Means |
+|---|---|
+| high at lag 1, slowly fading | short-term memory, or a trend |
+| spike at lag 7 (daily data) | a **weekly** cycle |
+| spike at lag 12 (monthly data) | a **yearly** cycle |
+| everything near 0 | no memory: unpredictable noise |
+
+(The figure above shows only the slow fade. A weekly cycle would add a bump at lag 7.)
+
+## Practical rules
+
+- Plot the series before doing anything.
+- **Always compare with a naive baseline**: "tomorrow = today", and "same day last week". In a QuickBite-style simulation with a weekly cycle, the one-line "same day last week" forecast beat an ARIMA model that ignored the cycle. A fancy model that loses to a one-liner shouldn't ship.
+- Beware leakage through time: "average of the last 7 days" is fine; anything computed using future days is not.

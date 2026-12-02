@@ -1,0 +1,870 @@
+{
+ "parts": [
+  {
+   "id": "start",
+   "number": null,
+   "title": "Before we start",
+   "short": "Start here",
+   "blurb": "What you already know, and the delivery app that runs through every lesson."
+  },
+  {
+   "id": "part-0",
+   "number": 0,
+   "title": "What statistics is",
+   "short": "Foundations",
+   "blurb": "Deciding things when you are not sure, and the words you need first."
+  },
+  {
+   "id": "part-1",
+   "number": 1,
+   "title": "Describing data",
+   "short": "Describing data",
+   "blurb": "Centres, spreads, box plots, z-scores and correlation."
+  },
+  {
+   "id": "part-2",
+   "number": 2,
+   "title": "Probability",
+   "short": "Probability",
+   "blurb": "The maths of maybe: rules, conditional probability and Bayes."
+  },
+  {
+   "id": "part-3",
+   "number": 3,
+   "title": "Distributions",
+   "short": "Distributions",
+   "blurb": "The shapes data likes to make, and how to pick one."
+  },
+  {
+   "id": "part-4",
+   "number": 4,
+   "title": "Sampling and estimation",
+   "short": "Sampling",
+   "blurb": "Guessing big from small, with honest error bars."
+  },
+  {
+   "id": "part-5",
+   "number": 5,
+   "title": "Hypothesis testing",
+   "short": "Testing",
+   "blurb": "Is it real, or is it luck? p-values, t-tests and their traps."
+  },
+  {
+   "id": "part-6",
+   "number": 6,
+   "title": "Regression",
+   "short": "Regression",
+   "blurb": "Drawing the line, and knowing when it lies."
+  },
+  {
+   "id": "part-7",
+   "number": 7,
+   "title": "When real data misbehaves",
+   "short": "Messy data",
+   "blurb": "Skew, outliers, time order and the bootstrap."
+  },
+  {
+   "id": "part-8",
+   "number": 8,
+   "title": "One whole project",
+   "short": "Project",
+   "blurb": "Everything at once: should QuickBite pay to keep customers?"
+  },
+  {
+   "id": "reference",
+   "number": null,
+   "title": "Reference",
+   "short": "Reference",
+   "blurb": "Formula sheet, cheat tables, practice, glossary and the top mistakes."
+  }
+ ],
+ "lessons": [
+  {
+   "slug": "meet-quickbite",
+   "title": "Meet QuickBite",
+   "part": "start",
+   "number": null,
+   "kind": "lesson",
+   "difficulty": "beginner",
+   "minutes": 4,
+   "playground": null
+  },
+  {
+   "slug": "what-is-statistics",
+   "title": "Deciding when you are not sure",
+   "part": "part-0",
+   "number": "0.1",
+   "kind": "lesson",
+   "difficulty": "beginner",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "why-data-science-needs-it",
+   "title": "Why data science needs statistics",
+   "part": "part-0",
+   "number": "0.2",
+   "kind": "lesson",
+   "difficulty": "beginner",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "two-branches",
+   "title": "Descriptive and inferential",
+   "part": "part-0",
+   "number": "0.3",
+   "kind": "lesson",
+   "difficulty": "beginner",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "seven-words",
+   "title": "Seven words to learn first",
+   "part": "part-0",
+   "number": "0.4",
+   "kind": "lesson",
+   "difficulty": "beginner",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "variable-types",
+   "title": "Types of variables",
+   "part": "part-0",
+   "number": "0.5",
+   "kind": "lesson",
+   "difficulty": "beginner",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "measurement-scales",
+   "title": "The four measurement scales",
+   "part": "part-0",
+   "number": "0.6",
+   "kind": "lesson",
+   "difficulty": "beginner",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "part-0-review",
+   "title": "Part 0 review",
+   "part": "part-0",
+   "number": null,
+   "kind": "review",
+   "difficulty": "beginner",
+   "minutes": 4,
+   "playground": null
+  },
+  {
+   "slug": "mean-median-mode",
+   "title": "Mean, median and mode",
+   "part": "part-1",
+   "number": "1.1",
+   "kind": "lesson",
+   "difficulty": "beginner",
+   "minutes": 10,
+   "playground": "MeanMedian"
+  },
+  {
+   "slug": "spread",
+   "title": "Spread, variance and SD",
+   "part": "part-1",
+   "number": "1.2",
+   "kind": "lesson",
+   "difficulty": "beginner",
+   "minutes": 10,
+   "playground": "Spread"
+  },
+  {
+   "slug": "percentiles-iqr",
+   "title": "Percentiles, quartiles and IQR",
+   "part": "part-1",
+   "number": "1.3",
+   "kind": "lesson",
+   "difficulty": "beginner",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "skew",
+   "title": "Skew",
+   "part": "part-1",
+   "number": "1.4",
+   "kind": "lesson",
+   "difficulty": "beginner",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "box-plot",
+   "title": "The box plot",
+   "part": "part-1",
+   "number": "1.5",
+   "kind": "lesson",
+   "difficulty": "beginner",
+   "minutes": 4,
+   "playground": "BoxPlot"
+  },
+  {
+   "slug": "z-scores",
+   "title": "Z-scores",
+   "part": "part-1",
+   "number": "1.6",
+   "kind": "lesson",
+   "difficulty": "beginner",
+   "minutes": 6,
+   "playground": "ZScore"
+  },
+  {
+   "slug": "correlation",
+   "title": "Correlation",
+   "part": "part-1",
+   "number": "1.7",
+   "kind": "lesson",
+   "difficulty": "intermediate",
+   "minutes": 8,
+   "playground": "Correlation"
+  },
+  {
+   "slug": "part-1-review",
+   "title": "Part 1 review",
+   "part": "part-1",
+   "number": null,
+   "kind": "review",
+   "difficulty": "beginner",
+   "minutes": 6,
+   "playground": null
+  },
+  {
+   "slug": "what-is-probability",
+   "title": "What probability means",
+   "part": "part-2",
+   "number": "2.1",
+   "kind": "lesson",
+   "difficulty": "beginner",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "probability-rules",
+   "title": "The rules of probability",
+   "part": "part-2",
+   "number": "2.2",
+   "kind": "lesson",
+   "difficulty": "beginner",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "counting",
+   "title": "Permutations and combinations",
+   "part": "part-2",
+   "number": "2.3",
+   "kind": "lesson",
+   "difficulty": "intermediate",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "conditional-probability",
+   "title": "Conditional probability",
+   "part": "part-2",
+   "number": "2.4",
+   "kind": "lesson",
+   "difficulty": "intermediate",
+   "minutes": 4,
+   "playground": null
+  },
+  {
+   "slug": "bayes-theorem",
+   "title": "Bayes' theorem",
+   "part": "part-2",
+   "number": "2.5",
+   "kind": "lesson",
+   "difficulty": "intermediate",
+   "minutes": 7,
+   "playground": "Bayes"
+  },
+  {
+   "slug": "independence",
+   "title": "Independence",
+   "part": "part-2",
+   "number": "2.6",
+   "kind": "lesson",
+   "difficulty": "intermediate",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "expected-value",
+   "title": "Expected value",
+   "part": "part-2",
+   "number": "2.7",
+   "kind": "lesson",
+   "difficulty": "beginner",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "probability-traps",
+   "title": "Common probability traps",
+   "part": "part-2",
+   "number": "2.8",
+   "kind": "lesson",
+   "difficulty": "beginner",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "part-2-review",
+   "title": "Part 2 review",
+   "part": "part-2",
+   "number": null,
+   "kind": "review",
+   "difficulty": "intermediate",
+   "minutes": 5,
+   "playground": null
+  },
+  {
+   "slug": "what-is-a-distribution",
+   "title": "What a distribution is",
+   "part": "part-3",
+   "number": "3.1",
+   "kind": "lesson",
+   "difficulty": "beginner",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "discrete-distributions",
+   "title": "Discrete distributions",
+   "part": "part-3",
+   "number": "3.2",
+   "kind": "lesson",
+   "difficulty": "intermediate",
+   "minutes": 9,
+   "playground": "Binomial"
+  },
+  {
+   "slug": "continuous-distributions",
+   "title": "Continuous distributions",
+   "part": "part-3",
+   "number": "3.3",
+   "kind": "lesson",
+   "difficulty": "intermediate",
+   "minutes": 12,
+   "playground": "Normal"
+  },
+  {
+   "slug": "choosing-a-distribution",
+   "title": "Choosing a distribution",
+   "part": "part-3",
+   "number": "3.4",
+   "kind": "lesson",
+   "difficulty": "intermediate",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "scipy-functions",
+   "title": "The five scipy functions",
+   "part": "part-3",
+   "number": "3.5",
+   "kind": "lesson",
+   "difficulty": "intermediate",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "part-3-review",
+   "title": "Part 3 review",
+   "part": "part-3",
+   "number": null,
+   "kind": "review",
+   "difficulty": "intermediate",
+   "minutes": 5,
+   "playground": null
+  },
+  {
+   "slug": "population-vs-sample",
+   "title": "Population and sample",
+   "part": "part-4",
+   "number": "4.1",
+   "kind": "lesson",
+   "difficulty": "beginner",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "sampling-methods",
+   "title": "Sampling methods",
+   "part": "part-4",
+   "number": "4.2",
+   "kind": "lesson",
+   "difficulty": "beginner",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "bias",
+   "title": "Bias and missing data",
+   "part": "part-4",
+   "number": "4.3",
+   "kind": "lesson",
+   "difficulty": "intermediate",
+   "minutes": 5,
+   "playground": null
+  },
+  {
+   "slug": "central-limit-theorem",
+   "title": "The central limit theorem",
+   "part": "part-4",
+   "number": "4.4",
+   "kind": "lesson",
+   "difficulty": "intermediate",
+   "minutes": 6,
+   "playground": "CLT"
+  },
+  {
+   "slug": "sd-vs-se",
+   "title": "SD and SE",
+   "part": "part-4",
+   "number": "4.5",
+   "kind": "lesson",
+   "difficulty": "intermediate",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "point-vs-interval",
+   "title": "Point and interval estimates",
+   "part": "part-4",
+   "number": "4.6",
+   "kind": "lesson",
+   "difficulty": "intermediate",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "confidence-intervals",
+   "title": "Confidence intervals",
+   "part": "part-4",
+   "number": "4.7",
+   "kind": "lesson",
+   "difficulty": "intermediate",
+   "minutes": 8,
+   "playground": "ConfidenceInterval"
+  },
+  {
+   "slug": "part-4-review",
+   "title": "Part 4 review",
+   "part": "part-4",
+   "number": null,
+   "kind": "review",
+   "difficulty": "intermediate",
+   "minutes": 5,
+   "playground": null
+  },
+  {
+   "slug": "courtroom-logic",
+   "title": "The courtroom logic",
+   "part": "part-5",
+   "number": "5.1",
+   "kind": "lesson",
+   "difficulty": "beginner",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "two-hypotheses",
+   "title": "The two hypotheses",
+   "part": "part-5",
+   "number": "5.2",
+   "kind": "lesson",
+   "difficulty": "beginner",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "type-1-type-2",
+   "title": "Two kinds of mistakes",
+   "part": "part-5",
+   "number": "5.3",
+   "kind": "lesson",
+   "difficulty": "intermediate",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "power",
+   "title": "Power and sample size",
+   "part": "part-5",
+   "number": "5.4",
+   "kind": "lesson",
+   "difficulty": "advanced",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "p-value",
+   "title": "The p-value",
+   "part": "part-5",
+   "number": "5.5",
+   "kind": "lesson",
+   "difficulty": "intermediate",
+   "minutes": 6,
+   "playground": "PValue"
+  },
+  {
+   "slug": "five-step-recipe",
+   "title": "The five-step recipe",
+   "part": "part-5",
+   "number": "5.6",
+   "kind": "lesson",
+   "difficulty": "intermediate",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "t-tests",
+   "title": "t-tests",
+   "part": "part-5",
+   "number": "5.7",
+   "kind": "lesson",
+   "difficulty": "intermediate",
+   "minutes": 4,
+   "playground": null
+  },
+  {
+   "slug": "chi-square",
+   "title": "The chi-square test",
+   "part": "part-5",
+   "number": "5.8",
+   "kind": "lesson",
+   "difficulty": "intermediate",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "anova",
+   "title": "ANOVA",
+   "part": "part-5",
+   "number": "5.9",
+   "kind": "lesson",
+   "difficulty": "advanced",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "testing-correlation",
+   "title": "Testing a correlation",
+   "part": "part-5",
+   "number": "5.10",
+   "kind": "lesson",
+   "difficulty": "intermediate",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "multiple-testing",
+   "title": "Multiple testing and p-hacking",
+   "part": "part-5",
+   "number": "5.11",
+   "kind": "lesson",
+   "difficulty": "advanced",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "part-5-review",
+   "title": "Part 5 review",
+   "part": "part-5",
+   "number": null,
+   "kind": "review",
+   "difficulty": "intermediate",
+   "minutes": 6,
+   "playground": null
+  },
+  {
+   "slug": "regression-idea",
+   "title": "The idea of regression",
+   "part": "part-6",
+   "number": "6.1",
+   "kind": "lesson",
+   "difficulty": "beginner",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "least-squares",
+   "title": "Least squares",
+   "part": "part-6",
+   "number": "6.2",
+   "kind": "lesson",
+   "difficulty": "intermediate",
+   "minutes": 5,
+   "playground": "Regression"
+  },
+  {
+   "slug": "r-squared",
+   "title": "R squared",
+   "part": "part-6",
+   "number": "6.3",
+   "kind": "lesson",
+   "difficulty": "intermediate",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "residual-plots",
+   "title": "Residual plots",
+   "part": "part-6",
+   "number": "6.4",
+   "kind": "lesson",
+   "difficulty": "intermediate",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "leverage-influence",
+   "title": "Leverage and influence",
+   "part": "part-6",
+   "number": "6.5",
+   "kind": "lesson",
+   "difficulty": "advanced",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "regression-assumptions",
+   "title": "The four assumptions",
+   "part": "part-6",
+   "number": "6.6",
+   "kind": "lesson",
+   "difficulty": "intermediate",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "correlation-not-causation",
+   "title": "Correlation is not causation",
+   "part": "part-6",
+   "number": "6.7",
+   "kind": "lesson",
+   "difficulty": "intermediate",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "multiple-regression",
+   "title": "Multiple regression",
+   "part": "part-6",
+   "number": "6.8",
+   "kind": "lesson",
+   "difficulty": "advanced",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "overfitting",
+   "title": "Overfitting and underfitting",
+   "part": "part-6",
+   "number": "6.9",
+   "kind": "lesson",
+   "difficulty": "intermediate",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "logistic-regression",
+   "title": "Logistic regression",
+   "part": "part-6",
+   "number": "6.10",
+   "kind": "lesson",
+   "difficulty": "advanced",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "part-6-review",
+   "title": "Part 6 review",
+   "part": "part-6",
+   "number": null,
+   "kind": "review",
+   "difficulty": "intermediate",
+   "minutes": 6,
+   "playground": null
+  },
+  {
+   "slug": "log-transform",
+   "title": "The log transform",
+   "part": "part-7",
+   "number": "7.1",
+   "kind": "lesson",
+   "difficulty": "intermediate",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "rank-tests",
+   "title": "Rank-based tests",
+   "part": "part-7",
+   "number": "7.2",
+   "kind": "lesson",
+   "difficulty": "advanced",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "robust-statistics",
+   "title": "Robust statistics",
+   "part": "part-7",
+   "number": "7.3",
+   "kind": "lesson",
+   "difficulty": "advanced",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "risk-and-odds",
+   "title": "Risk, odds and honest reporting",
+   "part": "part-7",
+   "number": "7.4",
+   "kind": "lesson",
+   "difficulty": "advanced",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "time-series",
+   "title": "Time series",
+   "part": "part-7",
+   "number": "7.5",
+   "kind": "lesson",
+   "difficulty": "advanced",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "bootstrap",
+   "title": "The bootstrap",
+   "part": "part-7",
+   "number": "7.6",
+   "kind": "lesson",
+   "difficulty": "advanced",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "part-7-review",
+   "title": "Part 7 review",
+   "part": "part-7",
+   "number": null,
+   "kind": "review",
+   "difficulty": "advanced",
+   "minutes": 5,
+   "playground": null
+  },
+  {
+   "slug": "churn-project",
+   "title": "Should QuickBite pay to keep customers?",
+   "part": "part-8",
+   "number": null,
+   "kind": "lesson",
+   "difficulty": "advanced",
+   "minutes": 6,
+   "playground": null
+  },
+  {
+   "slug": "formula-sheet",
+   "title": "Formula sheet",
+   "part": "reference",
+   "number": null,
+   "kind": "reference",
+   "difficulty": "intermediate",
+   "minutes": 6,
+   "playground": null
+  },
+  {
+   "slug": "cheat-tables",
+   "title": "Which tool do I use?",
+   "part": "reference",
+   "number": null,
+   "kind": "reference",
+   "difficulty": "intermediate",
+   "minutes": 3,
+   "playground": null
+  },
+  {
+   "slug": "practice-questions",
+   "title": "Mixed practice questions",
+   "part": "reference",
+   "number": null,
+   "kind": "reference",
+   "difficulty": "intermediate",
+   "minutes": 5,
+   "playground": null
+  },
+  {
+   "slug": "glossary",
+   "title": "Glossary in plain English",
+   "part": "reference",
+   "number": null,
+   "kind": "reference",
+   "difficulty": "beginner",
+   "minutes": 8,
+   "playground": null
+  },
+  {
+   "slug": "top-20-mistakes",
+   "title": "The top 20 mistakes",
+   "part": "reference",
+   "number": null,
+   "kind": "reference",
+   "difficulty": "intermediate",
+   "minutes": 3,
+   "playground": null
+  }
+ ],
+ "upcoming": [
+  {
+   "slug": "bayesian-ab-testing",
+   "part": "part-5",
+   "title": "Bayesian A/B testing",
+   "difficulty": "advanced",
+   "summary": "Posterior probabilities instead of p-values for experiments."
+  },
+  {
+   "slug": "experimental-design",
+   "part": "part-4",
+   "title": "Designing experiments",
+   "difficulty": "intermediate",
+   "summary": "Randomisation, blocking and stratification before any data arrives."
+  },
+  {
+   "slug": "survival-analysis",
+   "part": "part-7",
+   "title": "Survival analysis",
+   "difficulty": "advanced",
+   "summary": "Time until an event, when some customers have not churned yet."
+  },
+  {
+   "slug": "causal-diagrams",
+   "part": "part-6",
+   "title": "Causal diagrams",
+   "difficulty": "advanced",
+   "summary": "Drawing what causes what, so you know what to control for."
+  },
+  {
+   "slug": "mixed-models",
+   "part": "part-6",
+   "title": "Mixed-effects models",
+   "difficulty": "advanced",
+   "summary": "Regression when rows come in groups, like orders per city."
+  }
+ ]
+}

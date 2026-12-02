@@ -1,0 +1,26 @@
+---
+title: "Residual plots"
+part: "part-6"
+order: 55
+number: "6.4"
+difficulty: "intermediate"
+minutes: 3
+playground: null
+kind: "lesson"
+sourceHeading: "6.4 Residual plots: did the model miss a pattern?"
+excerpt: "A good model leaves no pattern in its residuals, just random scatter."
+---
+
+A good model leaves **no pattern** in its residuals, just random scatter. A pattern means there's information you're throwing away.
+
+![Three residual plots against fitted values: random scatter around zero, a U-shaped curve, and a funnel whose spread grows with the fitted value](/figures/residual-patterns.svg)
+
+| You see | It means | Try |
+|---|---|---|
+| Random cloud around 0 | good | nothing |
+| A curve (U or hump) | wrong shape: the relationship bends | a log transform, a squared term |
+| A funnel (spread grows) | **heteroscedasticity**: errors get bigger for bigger predictions | log-transform $y$, robust standard errors (`cov_type="HC3"` in statsmodels), quantile regression |
+
+**Heteroscedasticity** (hetero-skeh-das-TISS-ity, "uneven spread") is common: a ₹50 error on a ₹100 order is huge, but on a ₹5,000 catering order it's nothing. If you ignore a funnel, your confidence intervals and p-values become unreliable (usually too optimistic).
+
+> **R² can't see shape problems.** A straight line through gently curved data can score R² = 0.82 and still systematically under-predict the middle and over-predict both ends. Only the residual plot shows it.

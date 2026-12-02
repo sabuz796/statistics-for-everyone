@@ -1,0 +1,50 @@
+{
+ "summary": "Skew tells you which way the long tail points, and which centre to trust.",
+ "keyPoints": [
+  "Right skew: a long tail of big values, and the mean sits above the median.",
+  "Left skew: a long tail of small values, and the mean sits below the median.",
+  "Money, times and counts are usually right-skewed."
+ ],
+ "questions": [
+  {
+   "q": "Delivery times have mean 38 and median 28. What shape is likely?",
+   "options": [
+    {
+     "text": "Right-skewed",
+     "correct": true,
+     "why": "Right. A tail of very long deliveries pulls the mean above the median."
+    },
+    {
+     "text": "Left-skewed",
+     "correct": false,
+     "why": "Left skew would put the mean below the median."
+    },
+    {
+     "text": "Perfectly symmetric",
+     "correct": false,
+     "why": "In a symmetric shape the mean and median would be close."
+    }
+   ]
+  },
+  {
+   "q": "Which of these is most likely right-skewed?",
+   "options": [
+    {
+     "text": "Customer spending per order",
+     "correct": true,
+     "why": "Right. Most orders are modest and a few are huge."
+    },
+    {
+     "text": "Heights of adults",
+     "correct": false,
+     "why": "Heights are close to symmetric."
+    },
+    {
+     "text": "Scores on an easy test where most people get nearly full marks",
+     "correct": false,
+     "why": "A ceiling near full marks makes the tail point left."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "summary": "Least squares picks the line that makes the total of the squared residuals as small as possible.",
+ "keyPoints": [
+  "Residual = actual − predicted.",
+  "b1 = covariance(x, y) ÷ variance(x); b0 = ȳ − b1 x̄.",
+  "Squaring makes far-off points count a lot, so outliers pull the line."
+ ],
+ "questions": [
+  {
+   "q": "A delivery took 20 minutes but the line predicted 21. What is its residual?",
+   "options": [
+    {
+     "text": "−1 minute",
+     "correct": true,
+     "why": "Right. Actual minus predicted: 20 − 21."
+    },
+    {
+     "text": "+1 minute",
+     "correct": false,
+     "why": "That is predicted minus actual. The convention is actual minus predicted."
+    },
+    {
+     "text": "21 minutes",
+     "correct": false,
+     "why": "That is the prediction."
+    }
+   ]
+  },
+  {
+   "q": "Why can one extreme point drag a least squares line?",
+   "options": [
+    {
+     "text": "Its squared residual is huge, so the line bends to shrink it",
+     "correct": true,
+     "why": "Right. Squaring gives far-off points outsized weight."
+    },
+    {
+     "text": "Because the line must pass through every point",
+     "correct": false,
+     "why": "The line passes through none of them necessarily."
+    },
+    {
+     "text": "It cannot; least squares ignores outliers",
+     "correct": false,
+     "why": "It is very sensitive to them."
+    }
+   ]
+  }
+ ]
+}
