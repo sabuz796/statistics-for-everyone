@@ -111,6 +111,8 @@ When you visit a copy that someone has put online, their hosting company may kee
 
 ## 🚀 Run it on your own computer
 
+> 💡 **Just want to learn? This is the easiest way:** open **[sabuz796.github.io/statistics-for-everyone](https://sabuz796.github.io/statistics-for-everyone/)** in any browser and start. Nothing to install. The steps below are only for people who want to change the code.
+
 Never used a terminal before? That's fine. Follow these steps in order and copy each command exactly.
 
 ### Step 1: Install the two tools you need
