@@ -27,7 +27,7 @@ Thank you for wanting to help! 💙 This course exists to help people get over t
 | | Contribution | Skill needed |
 |---|---|---|
 | 🔤 | Fix a typo or a broken link | None |
-| 🤔 | Tell us which explanation confused you | None, just [open an issue](https://github.com/sabuz796/statistics-for-everyone/issues) |
+| 🤔 | Tell us which explanation confused you | None, just [open an issue](https://github.com/stats-for-everyone/stats-for-everyone.github.io/issues) |
 | ✍️ | Rewrite a paragraph to be clearer | Writing |
 | 🧮 | Check a number or formula | Some statistics |
 | ✅ | Add or improve quiz questions | Writing, basic Python |
@@ -80,11 +80,11 @@ On the GitHub page, click **Fork** (top right). This makes your own copy.
 Replace `YOUR-USERNAME` with your GitHub username:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/statistics-for-everyone.git
+git clone https://github.com/YOUR-USERNAME/stats-for-everyone.github.io.git
 ```
 
 ```bash
-cd statistics-for-everyone
+cd stats-for-everyone.github.io
 ```
 
 ```bash
@@ -276,7 +276,7 @@ Keep each pull request to **one topic**. Two small pull requests get reviewed mu
 
 ## 🐛 Reporting a bug
 
-[Open an issue](https://github.com/sabuz796/statistics-for-everyone/issues) and include:
+[Open an issue](https://github.com/stats-for-everyone/stats-for-everyone.github.io/issues) and include:
 
 1. 📍 **Where**: the page address, such as `/topics/z-scores`.
 2. 🔁 **Steps**: what you clicked or typed.

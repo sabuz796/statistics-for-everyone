@@ -10,7 +10,7 @@ You follow **QuickBite**, an invented food delivery app, from "what is a variabl
 ![Free forever](https://img.shields.io/badge/price-free%20forever-blue)
 ![No tracking](https://img.shields.io/badge/tracking-none-brightgreen)
 
-### 🌐 [Start learning now: sabuz796.github.io/statistics-for-everyone](https://sabuz796.github.io/statistics-for-everyone/)
+### 🌐 [Start learning now: stats-for-everyone.github.io](https://stats-for-everyone.github.io/)
 
 Nothing to install, no sign-up. Open it and go.
 
@@ -111,7 +111,7 @@ When you visit a copy that someone has put online, their hosting company may kee
 
 ## 🚀 Run it on your own computer
 
-> 💡 **Just want to learn? This is the easiest way:** open **[sabuz796.github.io/statistics-for-everyone](https://sabuz796.github.io/statistics-for-everyone/)** in any browser and start. Nothing to install. The steps below are only for people who want to change the code.
+> 💡 **Just want to learn? This is the easiest way:** open **[stats-for-everyone.github.io](https://stats-for-everyone.github.io/)** in any browser and start. Nothing to install. The steps below are only for people who want to change the code.
 
 Never used a terminal before? That's fine. Follow these steps in order and copy each command exactly.
 
@@ -143,11 +143,11 @@ You should see `v22.23.0` or higher (for example `v24.x.x`). If you see "command
 **Option A, with Git (recommended):**
 
 ```bash
-git clone https://github.com/sabuz796/statistics-for-everyone.git
+git clone https://github.com/stats-for-everyone/stats-for-everyone.github.io.git
 ```
 
 ```bash
-cd statistics-for-everyone
+cd stats-for-everyone.github.io
 ```
 
 **Option B, without Git:** on the GitHub page click the green **Code** button, then **Download ZIP**. Unzip it, then in your terminal type `cd ` (with a space) and drag the unzipped folder into the terminal window, then press Enter.
@@ -254,16 +254,18 @@ Quizzes are written in small Python files so they're easy to read and review. Th
 
 ### GitHub Pages (already set up)
 
-This repository includes a workflow, `.github/workflows/deploy.yml`, that publishes the site on every push to `main`.
+The live site is published by `.github/workflows/deploy.yml` on every push to `main`. Because the repository is named `stats-for-everyone.github.io`, GitHub serves it at the root of **https://stats-for-everyone.github.io/**.
+
+To publish your own fork:
 
 1. On GitHub, open your repository's **Settings → Pages**.
 2. Under **Source**, choose **GitHub Actions**.
 3. Push to `main`. After a minute or two the site is live at `https://<your-username>.github.io/<repository-name>/`.
 
-A GitHub project site lives under `/<repository-name>/`, so the workflow builds with `BASE_PATH=/<repository-name>` and every link gets that prefix automatically. To try the same build yourself:
+A fork with any other name lives under `/<repository-name>/`, so the workflow builds with `BASE_PATH=/<repository-name>` and every link gets that prefix automatically. To try that kind of build yourself:
 
 ```bash
-BASE_PATH=/statistics-for-everyone npm run build
+BASE_PATH=/my-fork npm run build
 ```
 
 ### Other free hosts
@@ -302,7 +304,7 @@ npm run dev -- --port 4322
 `public/figures` is a symbolic link to the `figures/` folder, and Git on Windows may save it as a plain text file. Turn on **Developer Mode** in Windows settings, then clone again with symlinks enabled:
 
 ```bash
-git clone -c core.symlinks=true https://github.com/sabuz796/statistics-for-everyone.git
+git clone -c core.symlinks=true https://github.com/stats-for-everyone/stats-for-everyone.github.io.git
 ```
 
 Or simply copy the `figures` folder into `public/`.
@@ -323,7 +325,7 @@ Delete `node_modules` and reinstall:
 rm -rf node_modules && npm install
 ```
 
-On Windows PowerShell, use `Remove-Item -Recurse -Force node_modules` and then `npm install`. Still stuck? [Open an issue](https://github.com/sabuz796/statistics-for-everyone/issues) with the full error message.
+On Windows PowerShell, use `Remove-Item -Recurse -Force node_modules` and then `npm install`. Still stuck? [Open an issue](https://github.com/stats-for-everyone/stats-for-everyone.github.io/issues) with the full error message.
 </details>
 
 ---

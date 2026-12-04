@@ -28,8 +28,8 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          # a project site lives under /<repo-name>/
-          BASE_PATH: /${{ github.event.repository.name }}
+          # a <owner>.github.io repo is served at the domain root; any other repo under /<repo-name>/
+          BASE_PATH: ${{ !endsWith(github.event.repository.name, '.github.io') && format('/{0}', github.event.repository.name) || '' }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
